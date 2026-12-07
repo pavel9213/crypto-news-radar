@@ -68,14 +68,20 @@ def rss_date(value: object) -> str:
     return format_datetime(parsed) if parsed else ""
 
 
-def rss_feed(events: list[dict]) -> bytes:
+def rss_feed(events: list[dict], topic: str | None = None) -> bytes:
+    topic_label = clean_text(topic).replace("-", " ").title() if topic else ""
+    feed_title = f"Crypto News Radar — {topic_label}" if topic_label else "Crypto News Radar"
     root = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(root, "channel")
-    ET.SubElement(channel, "title").text = "Crypto News Radar"
-    ET.SubElement(channel, "link").text = SITE_URL
-    ET.SubElement(channel, "description").text = (
+    ET.SubElement(channel, "title").text = feed_title
+    feed_path = f"feeds/{quote(topic, safe='')}.xml" if topic else "feed.xml"
+    ET.SubElement(channel, "link").text = SITE_URL + feed_path if topic else SITE_URL
+    description = (
+        f"Crypto News Radar updates about {topic_label}."
+        if topic_label else
         "Independent crypto news, blockchain updates, DeFi research and Web3 signals."
     )
+    ET.SubElement(channel, "description").text = description
     ET.SubElement(channel, "language").text = "en"
     build_dates = [
         parse_datetime(event.get("collected_at") or event.get("published_at"))
@@ -89,6 +95,13 @@ def rss_feed(events: list[dict]) -> bytes:
         event for event in events
         if isinstance(event, dict) and ID_PATTERN.fullmatch(clean_text(event.get("id")))
     ]
+    if topic:
+        topic_key = clean_text(topic).casefold()
+        valid_events = [
+            event for event in valid_events
+            if any(clean_text(value).casefold() == topic_key
+                   for value in (event.get("topics") if isinstance(event.get("topics"), list) else []))
+        ]
     valid_events.sort(
         key=lambda event: parse_datetime(event.get("published_at") or event.get("collected_at"))
         or datetime.min.replace(tzinfo=timezone.utc),
@@ -267,6 +280,56 @@ def generate(output_dir: Path) -> tuple[int, int]:
     ET.fromstring(sitemap)
     (output_dir / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     (output_dir / "feed.xml").write_bytes(rss_feed(events))
+    topic_counts: dict[str, int] = {}
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        topics = event.get("topics") if isinstance(event.get("topics"), list) else []
+        for value in topics:
+            topic = clean_text(value).casefold()
+            if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", topic):
+                topic_counts[topic] = topic_counts.get(topic, 0) + 1
+
+    feeds_dir = output_dir / "feeds"
+    feeds_dir.mkdir(parents=True, exist_ok=True)
+    for topic in sorted(topic_counts):
+        (feeds_dir / f"{topic}.xml").write_bytes(rss_feed(events, topic))
+
+    feed_links = "".join(
+        '<li><a href="feeds/' + html.escape(topic, quote=True) + '.xml">' +
+        html.escape(topic.replace("-", " ").title()) + ' RSS</a> <span>(' +
+        str(topic_counts[topic]) + ' stories)</span></li>'
+        for topic in sorted(topic_counts)
+    )
+    feeds_page = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSS Feeds | Crypto News Radar</title>
+  <meta name="description" content="Subscribe to Crypto News Radar's complete or topic-specific crypto news feeds.">
+  <link rel="canonical" href="https://pavel9213.github.io/crypto-news-radar/feeds.html">
+  <link rel="alternate" type="application/rss+xml" title="Crypto News Radar RSS" href="feed.xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="article-page">
+  <header class="topbar"><div class="container topbar-inner">
+    <a class="brand" href="./" aria-label="Crypto News Radar home"><span class="brand-mark">CR</span><span class="brand-name">CRYPTO<span>NEWS RADAR</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="./">Home</a><a href="./#news">Latest news</a><a href="feed.xml">All RSS</a></nav>
+  </div></header>
+  <main class="container article-main"><article class="article-content">
+    <a class="article-back" href="./">← Back to Crypto News Radar</a>
+    <div class="article-kicker"><span>CRYPTO NEWS RADAR / SUBSCRIPTIONS</span><span>RSS DIRECTORY</span></div>
+    <h1>Follow the topics that matter</h1>
+    <p>Subscribe to the complete feed or choose a focused stream. Topic feeds include stories tagged by the source registry.</p>
+    <h2>All news</h2><p><a href="feed.xml">Subscribe to the complete Crypto News Radar feed ↗</a></p>
+    <h2>Topic feeds</h2><ul>""" + feed_links + """</ul>
+  </article></main>
+  <footer><div class="container footer-inner"><span class="footer-brand">CRYPTO NEWS RADAR</span><span>Built in public · Open-source project</span><a href="https://github.com/pavel9213/crypto-news-radar">View on GitHub ↗</a></div></footer>
+</body>
+</html>
+"""
+    (output_dir / "feeds.html").write_text(feeds_page, encoding="utf-8")
     (output_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "sitemap.xml\n",
         encoding="utf-8",
