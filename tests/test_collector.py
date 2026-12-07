@@ -84,6 +84,54 @@ class CollectorTests(unittest.TestCase):
         html = b'<meta property="og:image" content="javascript:alert(1)">'
         self.assertEqual(collector.extract_article_image(html, "https://example.org/story"), "")
 
+    def test_groups_similar_headlines_from_different_sources(self):
+        events = [
+            {
+                "id": "source-a", "source_id": "coindesk",
+                "title": "Major Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-07T10:00:00+00:00",
+            },
+            {
+                "id": "source-b", "source_id": "decrypt",
+                "title": "Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-07T11:00:00+00:00",
+            },
+        ]
+        collector.group_related_events(events)
+        self.assertEqual(events[0]["story_group_id"], events[1]["story_group_id"])
+        self.assertEqual(events[0]["story_group_size"], 2)
+
+    def test_does_not_group_same_source_or_old_stories(self):
+        same_source = [
+            {
+                "id": "same-a", "source_id": "coindesk",
+                "title": "Major Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-07T10:00:00+00:00",
+            },
+            {
+                "id": "same-b", "source_id": "coindesk",
+                "title": "Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-07T11:00:00+00:00",
+            },
+        ]
+        old_story = [
+            {
+                "id": "old-a", "source_id": "coindesk",
+                "title": "Major Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-01T10:00:00+00:00",
+            },
+            {
+                "id": "old-b", "source_id": "decrypt",
+                "title": "Bitcoin Exchange Announces New ETF Approval",
+                "published_at": "2026-12-07T11:00:00+00:00",
+            },
+        ]
+        collector.group_related_events(same_source)
+        collector.group_related_events(old_story)
+        self.assertNotIn("story_group_id", same_source[0])
+        self.assertNotIn("story_group_id", old_story[0])
+        self.assertNotIn("story_group_id", old_story[1])
+
     def test_invalid_date_is_unknown_not_guessed(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
 
