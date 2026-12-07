@@ -81,6 +81,34 @@ function escapeHtml(value) {
 
 function storyHref(event) { return `story.html?id=${encodeURIComponent(event.id || "")}`; }
 
+function groupRelatedStories(events) {
+  const groups = new Map();
+  events.forEach(event => {
+    const key = event.story_group_id || `single:${event.id || event.url}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(event);
+  });
+  return [...groups.values()].map(members => {
+    const sorted = [...members].sort((a, b) =>
+      new Date(b.published_at || b.collected_at || 0) - new Date(a.published_at || a.collected_at || 0)
+    );
+    const representative = [...members].sort((a, b) =>
+      (b.source_trust === "primary" ? 1 : 0) - (a.source_trust === "primary" ? 1 : 0)
+      || Number(Boolean(b.summary)) - Number(Boolean(a.summary))
+      || Number(Boolean(b.image_url)) - Number(Boolean(a.image_url))
+    )[0];
+    return { event: representative, members: sorted, timestamp: new Date(sorted[0].published_at || sorted[0].collected_at || 0).getTime() };
+  }).sort((a, b) => b.timestamp - a.timestamp);
+}
+
+function renderCoverage(members) {
+  if (!members || members.length < 2) return "";
+  const links = members.map(member =>
+    `<a href="${escapeHtml(member.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(member.source_name || "Source")}</a>`
+  ).join("");
+  return `<div class="coverage-row"><span>ALSO COVERED BY</span>${links}</div>`;
+}
+
 function renderStoryImage(event, variant = "") {
   const image = event.image_url
     ? `<img src="${escapeHtml(event.image_url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
@@ -147,17 +175,15 @@ function radarPickScore(event) {
 
 function renderRadarPicks(events) {
   const host = $("#radar-picks-grid");
-  const unique = [...new Map(events.map(event => [event.url || event.id || event.title, event])).values()];
-  const picks = unique
-    .map(event => ({ event, score: radarPickScore(event) }))
-    .sort((a, b) => b.score - a.score
-      || new Date(b.event.published_at || b.event.collected_at || 0) - new Date(a.event.published_at || a.event.collected_at || 0))
+  const picks = groupRelatedStories(events)
+    .map(group => ({ ...group, score: Math.max(...group.members.map(radarPickScore)) }))
+    .sort((a, b) => b.score - a.score || b.timestamp - a.timestamp)
     .slice(0, 3);
   if (!picks.length) {
     host.innerHTML = '<p class="radar-picks-empty">No stories match the current filters.</p>';
     return;
   }
-  host.innerHTML = picks.map(({ event, score }, index) => {
+  host.innerHTML = picks.map(({ event, members, score }, index) => {
     const signals = getSignals(event);
     const badges = signals.length
       ? signals.map(signal => `<span class="signal-pill signal-${escapeHtml(signal)}">${escapeHtml(signalLabel(signal))}</span>`).join("")
@@ -169,7 +195,7 @@ function renderRadarPicks(events) {
       <h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3>
       ${event.summary ? `<p class="radar-pick-summary">${escapeHtml(event.summary)}</p>` : ""}
       <div class="radar-pick-signals">${badges}</div>
-      <div class="radar-pick-footer"><strong>${escapeHtml(event.source_name || "News source")}</strong><span>· ${trust}</span><span>· ${escapeHtml(safeDate(event.published_at || event.collected_at))}</span><a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">Original ↗</a></div>
+      <div class="radar-pick-footer"><strong>${escapeHtml(event.source_name || "News source")}</strong><span>· ${trust}</span><span>· ${escapeHtml(safeDate(event.published_at || event.collected_at))}</span><a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">Original ↗</a></div>${renderCoverage(members)}
     </article>`;
   }).join("");
 }
@@ -180,24 +206,27 @@ function renderTopStories(events) {
     host.innerHTML = '<p class="loading-note">No headlines match the current filters.</p>';
     return;
   }
-  const top = events.slice(0, 4);
-  const lead = top[0];
+  const top = groupRelatedStories(events).slice(0, 4);
+  const leadGroup = top[0];
+  const lead = leadGroup.event;
   const leadTopic = (lead.topics || ["Market"])[0] || "Market";
   const leadSummary = lead.summary ? escapeHtml(lead.summary) : "Open the original report for the full story and source context.";
-  const side = top.slice(1).map((event) => {
+  const side = top.slice(1).map((group) => {
+    const event = group.event;
     const topic = (event.topics || ["Latest"])[0] || "Latest";
-    return `<article class="top-side-item">${renderStoryImage(event, "story-image-side")}<div class="top-side-copy"><span class="story-category">${escapeHtml(topic)}</span><h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3><p>${escapeHtml(event.source_name || "News source")} · ${escapeHtml(safeDate(event.published_at || event.collected_at))}</p></div></article>`;
+    return `<article class="top-side-item">${renderStoryImage(event, "story-image-side")}<div class="top-side-copy"><span class="story-category">${escapeHtml(topic)}</span><h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3><p>${escapeHtml(event.source_name || "News source")} · ${escapeHtml(safeDate(event.published_at || event.collected_at))}</p>${renderCoverage(group.members)}</div></article>`;
   }).join("");
-  host.innerHTML = `<article class="top-feature">${renderStoryImage(lead, "story-image-feature")}<span class="story-category">${escapeHtml(leadTopic)} · TOP STORY</span><h3><a href="${escapeHtml(storyHref(lead))}">${escapeHtml(lead.title)}</a></h3><p>${leadSummary}</p><div class="top-byline">${escapeHtml(lead.source_name || "News source")} · ${escapeHtml(safeDate(lead.published_at || lead.collected_at))} · <a href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div></article><div class="top-side">${side || '<p class="loading-note">More headlines are on the way.</p>'}</div>`;
+  host.innerHTML = `<article class="top-feature">${renderStoryImage(lead, "story-image-feature")}<span class="story-category">${escapeHtml(leadTopic)} · TOP STORY</span><h3><a href="${escapeHtml(storyHref(lead))}">${escapeHtml(lead.title)}</a></h3><p>${leadSummary}</p><div class="top-byline">${escapeHtml(lead.source_name || "News source")} · ${escapeHtml(safeDate(lead.published_at || lead.collected_at))} · <a href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div>${renderCoverage(leadGroup.members)}</article><div class="top-side">${side || '<p class="loading-note">More headlines are on the way.</p>'}</div>`;
 }
 
 function render() {
   const events = getFilteredEvents();
+  const grouped = groupRelatedStories(events);
   renderTopStories(events);
   renderRadarPicks(events);
   renderMarketPulse(events);
-  $("#result-count").textContent = `${events.length} of ${state.events.length} stories`;
-  $("#news-grid").innerHTML = events.map((event) => {
+  $("#result-count").textContent = `${grouped.length} story groups · ${events.length} source reports`;
+  $("#news-grid").innerHTML = grouped.map(({ event, members }) => {
     const topic = (event.topics || ["other"])[0] || "other";
     const published = safeDate(event.published_at);
     const summary = event.summary ? `<p class="story-summary">${escapeHtml(event.summary)}</p>` : "";
@@ -219,6 +248,7 @@ function render() {
       <h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3>
       ${summary}
       <div class="story-footer"><span>${escapeHtml(event.source_name || "Unknown source")} <span class="trust-label ${trustClass}">${trustLabel}</span></span><a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">Read source ↗</a></div>
+      ${renderCoverage(members)}
     </article>`;
   }).join("");
   $("#empty-state").hidden = events.length !== 0;
