@@ -76,6 +76,40 @@ class SeoGenerationTests(unittest.TestCase):
         self.assertEqual(items[1].findtext("category"), "defi")
         self.assertIn("lastBuildDate", [node.tag for node in root.find("channel")])
 
+    def test_generates_topic_rss_feeds_and_directory(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp)
+            data_dir = seo.ROOT / "data"
+            original = data_dir / "news.json"
+            original_content = original.read_text(encoding="utf-8")
+            try:
+                original.write_text(json.dumps({"events": [
+                    {
+                        "id": "defi001", "title": "DeFi protocol update",
+                        "topics": ["defi", "blockchain"],
+                        "published_at": "2026-11-04T10:00:00+00:00",
+                    },
+                    {
+                        "id": "security001", "title": "Security incident report",
+                        "topics": ["security"],
+                        "published_at": "2026-11-04T09:00:00+00:00",
+                    },
+                ]}), encoding="utf-8")
+                seo.generate(output)
+            finally:
+                original.write_text(original_content, encoding="utf-8")
+
+            defi_root = ET.parse(output / "feeds" / "defi.xml").getroot()
+            defi_items = defi_root.findall("./channel/item")
+            self.assertEqual(len(defi_items), 1)
+            self.assertEqual(defi_items[0].findtext("title"), "DeFi protocol update")
+            self.assertEqual(defi_root.findtext("./channel/title"), "Crypto News Radar — Defi")
+            security_root = ET.parse(output / "feeds" / "security.xml").getroot()
+            self.assertEqual(len(security_root.findall("./channel/item")), 1)
+            directory = (output / "feeds.html").read_text(encoding="utf-8")
+            self.assertIn('href="feeds/defi.xml"', directory)
+            self.assertIn('href="feeds/security.xml"', directory)
+
     def test_rejects_unsafe_story_ids(self):
         with self.assertRaises(ValueError):
             seo.article_html({"id": "../escape", "title": "Unsafe"})
