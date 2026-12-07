@@ -217,6 +217,75 @@ def fetch_article_image(article_url: str) -> str:
     return extract_article_image(body, article_url)
 
 
+TITLE_STOPWORDS = {
+    "about", "after", "amid", "and", "are", "as", "at", "a", "an", "by",
+    "for", "from", "how", "in", "into", "is", "its", "of", "on", "or",
+    "over", "says", "said", "the", "their", "this", "to", "today", "what",
+    "when", "with", "will", "crypto", "blockchain", "news", "report",
+    "reports", "update", "updates", "latest", "market", "markets",
+}
+
+
+def title_tokens(title: str) -> set[str]:
+    """Return meaningful normalized words for conservative headline matching."""
+    return {
+        token for token in re.findall(r"[a-z0-9]{3,}", title.casefold())
+        if token not in TITLE_STOPWORDS
+    }
+
+
+def title_similarity(left: str, right: str) -> bool:
+    left_tokens = title_tokens(left)
+    right_tokens = title_tokens(right)
+    if min(len(left_tokens), len(right_tokens)) < 3:
+        return False
+    shared = len(left_tokens & right_tokens)
+    return shared >= 3 and shared / min(len(left_tokens), len(right_tokens)) >= 0.75
+
+
+def group_related_events(events: list[dict[str, Any]]) -> None:
+    """Tag likely cross-publisher coverage without merging or deleting source records."""
+    dated_events = []
+    for event in events:
+        published = parse_date(event.get("published_at") or event.get("collected_at"))
+        if published:
+            try:
+                timestamp = datetime.fromisoformat(published)
+            except ValueError:
+                continue
+            dated_events.append((timestamp, event))
+
+    dated_events.sort(key=lambda pair: pair[0], reverse=True)
+    clusters: list[list[tuple[datetime, dict[str, Any]]]] = []
+    window_seconds = 36 * 60 * 60
+
+    for timestamp, event in dated_events:
+        source_id = event.get("source_id")
+        destination = None
+        for cluster in clusters:
+            if abs((cluster[0][0] - timestamp).total_seconds()) > window_seconds:
+                continue
+            if any(member.get("source_id") == source_id for _, member in cluster):
+                continue
+            if any(title_similarity(event.get("title", ""), member.get("title", ""))
+                   for _, member in cluster):
+                destination = cluster
+                break
+        if destination is None:
+            clusters.append([(timestamp, event)])
+        else:
+            destination.append((timestamp, event))
+
+    for cluster in clusters:
+        if len(cluster) < 2:
+            continue
+        member_ids = sorted(str(event.get("id", "")) for _, event in cluster)
+        group_id = hashlib.sha256("|".join(member_ids).encode("utf-8")).hexdigest()[:16]
+        for _, event in cluster:
+            event["story_group_id"] = group_id
+            event["story_group_size"] = len(cluster)
+
+
 def enrich_event_images(events: list[dict[str, Any]]) -> None:
     """Reuse cached image metadata and enrich a bounded number of new articles."""
     previous_by_id: dict[str, dict[str, Any]] = {}
@@ -405,6 +474,7 @@ def collect() -> dict[str, Any]:
 
     events = list(events_by_id.values())
     events.sort(key=lambda event: event.get("published_at") or "", reverse=True)
+    group_related_events(events)
     enrich_event_images(events)
     payload = {
         "schema_version": 1,
