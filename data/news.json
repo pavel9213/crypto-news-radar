@@ -920,7 +920,9 @@
       "summary": "The AI firms say their discoveries don't affect post-quantum standards, as Bitcoin holders lock in a record $9 billion in losses in two days.",
       "status": "unreviewed",
       "collected_at": "2026-12-07T15:11:10+00:00",
-      "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/AI-decrypt-style-03-gID_7.png"
+      "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/AI-decrypt-style-03-gID_7.png",
+      "story_group_id": "related-9bbe59b06c200d6a9f28-f7518f4a1cda123591b5",
+      "story_group_size": 2
     },
     {
       "id": "58c030b9b2968db1e2b9",
@@ -960,7 +962,9 @@
       "summary": "The AI companies said mathematical weaknesses have always existed and backed faster transition to post-quantum cryptography.",
       "status": "unreviewed",
       "collected_at": "2026-12-07T15:11:09+00:00",
-      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M954KMKS9XK886C4016VPJN1/16codemonitor2.jpg"
+      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M954KMKS9XK886C4016VPJN1/16codemonitor2.jpg",
+      "story_group_id": "related-9bbe59b06c200d6a9f28-f7518f4a1cda123591b5",
+      "story_group_size": 2
     },
     {
       "id": "1999da63f4d54f0637dd",
@@ -1293,7 +1297,9 @@
       "status": "unreviewed",
       "collected_at": "2026-12-07T15:11:10+00:00",
       "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/10/Pics-22.jpg",
-      "image_checked_at": "2026-12-05T10:38:32+00:00"
+      "image_checked_at": "2026-12-05T10:38:32+00:00",
+      "story_group_id": "related-aaa9f292ad21a7fa6e14-fefc53f39ee0d501c934",
+      "story_group_size": 2
     },
     {
       "id": "e3b985aae093bac53ecb",
@@ -1350,7 +1356,9 @@
       "summary": "Trump Media borrowed $200 million from Blockchain.com earlier this week, but bitcoin's steep plunge since triggered a $25 million margin call on Friday evening, Reuters reported.",
       "status": "unreviewed",
       "collected_at": "2026-12-07T15:11:09+00:00",
-      "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/bdc3e99d8e18ce0244ef24e5c52d4f58eb05f3cc-5242x3496.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
+      "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/bdc3e99d8e18ce0244ef24e5c52d4f58eb05f3cc-5242x3496.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip",
+      "story_group_id": "related-aaa9f292ad21a7fa6e14-fefc53f39ee0d501c934",
+      "story_group_size": 2
     },
     {
       "id": "683641dec724a8f923ab",
