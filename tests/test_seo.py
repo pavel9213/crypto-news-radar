@@ -110,6 +110,43 @@ class SeoGenerationTests(unittest.TestCase):
             self.assertIn('href="feeds/defi.xml"', directory)
             self.assertIn('href="feeds/security.xml"', directory)
 
+
+    def test_event_page_has_social_metadata_and_collection_structured_data(self):
+        members = [
+            {
+                "id": "report001",
+                "title": "First publisher headline",
+                "summary": "A concise event overview.",
+                "source_name": "Publisher One",
+                "url": "https://example.org/one",
+                "published_at": "2026-12-06T07:40:00+00:00",
+                "topics": ["security", "research"],
+            },
+            {
+                "id": "report002",
+                "title": "Second publisher headline",
+                "source_name": "Publisher Two",
+                "url": "https://example.net/two",
+                "published_at": "2026-12-06T11:37:58+00:00",
+            },
+        ]
+        page = seo.event_html(members, "group001")
+        self.assertIn('rel="canonical" href="https://pavel9213.github.io/crypto-news-radar/events/group001.html"', page)
+        self.assertIn('property="og:title" content="First publisher headline"', page)
+        self.assertIn("Publisher One", page)
+        self.assertIn("Publisher Two", page)
+        self.assertIn("Read original publication", page)
+        marker = '<script type="application/ld+json">'
+        structured = json.loads(page.split(marker, 1)[1].split("</script>", 1)[0])
+        self.assertEqual(structured["@type"], "CollectionPage")
+        self.assertEqual(structured["mainEntity"]["numberOfItems"], 2)
+
+    def test_event_page_rejects_unsafe_group_ids_and_single_report(self):
+        with self.assertRaises(ValueError):
+            seo.event_html([{"title": "A"}, {"title": "B"}], "../escape")
+        with self.assertRaises(ValueError):
+            seo.event_html([{"title": "Only one"}], "group001")
+
     def test_rejects_unsafe_story_ids(self):
         with self.assertRaises(ValueError):
             seo.article_html({"id": "../escape", "title": "Unsafe"})
@@ -122,14 +159,15 @@ class SeoGenerationTests(unittest.TestCase):
             original_content = original.read_text(encoding="utf-8")
             try:
                 original.write_text(json.dumps({"events": [
-                    {"id": "story001", "title": "Story one", "url": "https://example.org/one"},
-                    {"id": "story002", "title": "Story two", "url": "https://example.org/two"},
+                    {"id": "story001", "title": "Story one", "url": "https://example.org/one", "story_group_id": "group001", "story_group_size": 2},
+                    {"id": "story002", "title": "Story two", "url": "https://example.org/two", "story_group_id": "group001", "story_group_size": 2},
                 ]}), encoding="utf-8")
                 count, urls = seo.generate(output)
             finally:
                 original.write_text(original_content, encoding="utf-8")
-            self.assertEqual((count, urls), (2, 3))
+            self.assertEqual((count, urls), (2, 4))
             self.assertTrue((output / "stories" / "story001.html").exists())
+            self.assertTrue((output / "events" / "group001.html").exists())
             self.assertIn("sitemap.xml", (output / "robots.txt").read_text(encoding="utf-8"))
             root = ET.parse(output / "sitemap.xml").getroot()
             self.assertEqual(len(root), 3)
