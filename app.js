@@ -79,7 +79,7 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function storyHref(event) { return `story.html?id=${encodeURIComponent(event.id || "")}`; }
+function storyHref(event) { return event.story_group_id && Number(event.story_group_size) > 1 ? `story.html?group=${encodeURIComponent(event.story_group_id)}` : `story.html?id=${encodeURIComponent(event.id || "")}`; }
 
 function groupRelatedStories(events) {
   const groups = new Map();
@@ -106,7 +106,9 @@ function renderCoverage(members) {
   const links = members.map(member =>
     `<a href="${escapeHtml(member.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(member.source_name || "Source")}</a>`
   ).join("");
-  return `<div class="coverage-row"><span>ALSO COVERED BY</span>${links}</div>`;
+  const groupId = members[0].story_group_id;
+  const detail = groupId ? `<a class="coverage-detail-link" href="story.html?group=${encodeURIComponent(groupId)}">View full coverage →</a>` : "";
+  return `<div class="coverage-row"><span>ALSO COVERED BY</span>${links}${detail}</div>`;
 }
 
 function renderStoryImage(event, variant = "") {
