@@ -447,10 +447,11 @@ def generate(output_dir: Path) -> tuple[int, int]:
         events_dir = output_dir / "events"
         events_dir.mkdir(parents=True, exist_ok=True)
         (events_dir / f"{group_id}.html").write_text(event_html(members, group_id), encoding="utf-8")
-        latest = max(
-            (parse_datetime(item.get("collected_at") or item.get("published_at")) for item in members),
-            default=None,
-        )
+        latest_dates = [
+            parsed for item in members
+            if (parsed := parse_datetime(item.get("collected_at") or item.get("published_at"))) is not None
+        ]
+        latest = max(latest_dates) if latest_dates else None
         lastmod_tag = f"<lastmod>{html.escape(latest.date().isoformat())}</lastmod>" if latest else ""
         sitemap_rows.append(f"<url><loc>{html.escape(event_url)}</loc>{lastmod_tag}</url>")
         urls.append(event_url)
@@ -540,7 +541,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=ROOT / "_site")
     args = parser.parse_args()
     count, urls = generate(args.output)
-    print(f"Generated {count} static story pages and {urls - count - 1} additional event/feed URLs in the sitemap, plus RSS feeds.")
+    print(f"Generated {count} static story pages and {urls - count - 1} static event pages in the sitemap, plus RSS feeds.")
 
 
 if __name__ == "__main__":
