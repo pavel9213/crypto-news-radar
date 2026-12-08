@@ -170,7 +170,7 @@ class SeoGenerationTests(unittest.TestCase):
             self.assertTrue((output / "events" / "group001.html").exists())
             self.assertIn("sitemap.xml", (output / "robots.txt").read_text(encoding="utf-8"))
             root = ET.parse(output / "sitemap.xml").getroot()
-            self.assertEqual(len(root), 3)
+            self.assertEqual(len(root), 4)
 
 
 if __name__ == "__main__":
