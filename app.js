@@ -221,11 +221,53 @@ function renderTopStories(events) {
   host.innerHTML = `<article class="top-feature">${renderStoryImage(lead, "story-image-feature")}<span class="story-category">${escapeHtml(leadTopic)} · TOP STORY</span><h3><a href="${escapeHtml(storyHref(lead))}">${escapeHtml(lead.title)}</a></h3><p>${leadSummary}</p><div class="top-byline">${escapeHtml(lead.source_name || "News source")} · ${escapeHtml(safeDate(lead.published_at || lead.collected_at))} · <a href="${escapeHtml(lead.url)}" target="_blank" rel="noopener noreferrer">Read original report ↗</a></div>${renderCoverage(leadGroup.members)}</article><div class="top-side">${side || '<p class="loading-note">More headlines are on the way.</p>'}</div>`;
 }
 
+function renderTrendingEvents(events) {
+  const section = $("#trending-events");
+  const host = $("#trending-events-grid");
+  const trending = groupRelatedStories(events)
+    .filter(group => group.members.length > 1)
+    .map(group => {
+      const publishers = [...new Map(group.members.map(member => [
+        member.source_id || member.source_name || member.url,
+        member.source_name || "News source"
+      ])).values()];
+      return { ...group, publishers };
+    })
+    .filter(group => group.publishers.length > 1)
+    .sort((a, b) => b.publishers.length - a.publishers.length || b.timestamp - a.timestamp)
+    .slice(0, 3);
+
+  section.hidden = trending.length === 0;
+  if (!trending.length) {
+    host.replaceChildren();
+    return;
+  }
+
+  host.innerHTML = trending.map(({ event, members, publishers, timestamp }, index) => {
+    const sourceChips = publishers.slice(0, 4)
+      .map(name => `<span class="trending-source">${escapeHtml(name)}</span>`).join("");
+    const extraSources = publishers.length > 4
+      ? `<span class="trending-source trending-source-extra">+${publishers.length - 4}</span>` : "";
+    const summary = event.summary
+      ? escapeHtml(event.summary)
+      : "Open the event file to compare the original reports and their timelines.";
+    const updated = timestamp ? safeDate(new Date(timestamp).toISOString()) : "Date unavailable";
+    return `<article class="trending-event">
+      <div class="trending-event-top"><span>0${index + 1} / MULTI-SOURCE</span><strong>${publishers.length} publishers</strong></div>
+      <h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3>
+      <p class="trending-event-summary">${summary}</p>
+      <div class="trending-sources">${sourceChips}${extraSources}</div>
+      <div class="trending-event-footer"><span>${members.length} reports · Updated ${escapeHtml(updated)}</span><a href="${escapeHtml(storyHref(event))}">Explore coverage ↗</a></div>
+    </article>`;
+  }).join("");
+}
+
 function render() {
   const events = getFilteredEvents();
   const grouped = groupRelatedStories(events);
   renderTopStories(events);
   renderRadarPicks(events);
+  renderTrendingEvents(events);
   renderMarketPulse(events);
   $("#result-count").textContent = `${grouped.length} story groups · ${events.length} source reports`;
   $("#news-grid").innerHTML = grouped.map(({ event, members }) => {
