@@ -135,3 +135,23 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .event-headline-grid h3{margin:7px 0 0;font:700 15px/1.4 Manrope,sans-serif}
 .coverage-detail-link{font-weight:800;color:var(--red)!important}
 @media(max-width:650px){.event-report{grid-template-columns:30px minmax(0,1fr);gap:8px}.event-report-meta{flex-direction:column;gap:2px}.event-report-meta time{text-align:left}.event-headline-grid{grid-template-columns:1fr}.event-headline-grid article,.event-headline-grid article:first-child{padding:12px 0;border-right:0;border-bottom:1px solid var(--line)}.event-headline-grid article:last-child{border-bottom:0}}
+
+
+/* Trending Events — cross-publisher coverage, not audience popularity */
+.trending-events-section{padding-top:30px}
+.trending-events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:1px solid var(--line)}
+.trending-event{display:flex;flex-direction:column;min-width:0;padding:15px 17px 14px;border-right:1px solid var(--line)}
+.trending-event:first-child{padding-left:0}
+.trending-event:last-child{border-right:0}
+.trending-event-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;color:var(--red);font-size:8px;font-weight:800;letter-spacing:.1em}
+.trending-event-top strong{padding:4px 6px;background:#f5f5f5;color:#555;font-size:9px;letter-spacing:0}
+.trending-event h3{margin:0 0 8px;font:800 16px/1.32 Manrope,sans-serif;letter-spacing:-.03em}
+.trending-event h3 a{text-decoration:none}
+.trending-event h3 a:hover{color:var(--red)}
+.trending-event-summary{display:-webkit-box;overflow:hidden;margin:0 0 12px;color:#777;font-size:10px;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.trending-sources{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.trending-source{padding:3px 6px;border:1px solid #e6e6e6;color:#666;font-size:8px;font-weight:700}
+.trending-source-extra{border-color:transparent;background:#f5f5f5}
+.trending-event-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid #eee;color:#999;font-size:8px}
+.trending-event-footer a{color:var(--red);font-weight:800;text-decoration:none}
+@media(max-width:700px){.trending-events-grid{grid-template-columns:1fr}.trending-event,.trending-event:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.trending-event:last-child{border-bottom:0}}
