@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=20261208-2" defer></script>
+  <script src="app.js?v=20261209-1" defer></script>
 </head>
 <body>
   <div class="edition-bar"><div class="container edition-inner"><span>INDEPENDENT CRYPTO NEWS &amp; RESEARCH</span><span id="edition-date">THE DAILY BRIEFING</span><span class="edition-live"><i></i> LIVE RADAR</span></div></div>
@@ -31,7 +31,7 @@
     <div class="container topbar-inner">
       <a class="brand" href="./" aria-label="Crypto News Radar home"><span class="brand-mark">CR</span><span class="brand-name">CRYPTO<span>NEWS RADAR</span></span></a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#top-stories">Top stories</a><a href="#news">Latest</a><a href="#project-monitor">Projects</a><a href="#sources">Sources</a><a href="feeds.html">RSS</a>
+        <a href="#top-stories">Top stories</a><a href="#news">Latest</a><a href="#trending-events">Events</a><a href="#project-monitor">Projects</a><a href="#sources">Sources</a><a href="feeds.html">RSS</a>
       </nav>
       <div class="header-status"><span class="live-dot"></span><span>LIVE UPDATES</span></div>
     </div>
@@ -65,20 +65,26 @@
       <div id="radar-picks-grid" class="radar-picks-grid" aria-live="polite"><p class="loading-note">Radar picks will appear when the feed loads.</p></div>
     </section>
 
+    <section id="trending-events" class="trending-events-section" aria-labelledby="trending-events-heading" hidden>
+      <div class="section-kicker"><span>03 / CROSS-SOURCE DESK</span><h2 id="trending-events-heading">Trending events</h2><span class="section-rule"></span><span class="section-summary">Stories covered by multiple publishers</span></div>
+      <p class="section-intro">Ranked by the number of distinct publishers covering each story — not by views, clicks or social engagement.</p>
+      <div id="trending-events-grid" class="trending-events-grid" aria-live="polite"></div>
+    </section>
+
     <section id="project-monitor" class="project-monitor-section" aria-labelledby="project-monitor-heading">
-      <div class="section-kicker"><span>02 / WATCHLIST</span><h2 id="project-monitor-heading">Web3 project monitor</h2><span class="section-rule"></span></div>
+      <div class="section-kicker"><span>04 / WATCHLIST</span><h2 id="project-monitor-heading">Web3 project monitor</h2><span class="section-rule"></span></div>
       <p class="section-intro">Official-source health and the latest matching stories for projects on your watchlist.</p>
       <div id="project-monitor-grid" class="project-monitor-grid" aria-live="polite"><p class="project-monitor-empty">Project data will appear after the news feed loads.</p></div>
     </section>
 
     <section id="sources" class="source-health-section" aria-labelledby="source-health-heading">
-      <div class="section-kicker"><span>03 / TRANSPARENCY</span><h2 id="source-health-heading">Source health</h2><span class="section-rule"></span><span id="source-health-summary" class="section-summary">Waiting for checks…</span></div>
+      <div class="section-kicker"><span>05 / TRANSPARENCY</span><h2 id="source-health-heading">Source health</h2><span class="section-rule"></span><span id="source-health-summary" class="section-summary">Waiting for checks…</span></div>
       <div id="source-health-grid" class="source-health-grid" aria-live="polite"><p class="source-health-empty">Source checks will appear after the feed loads.</p></div>
       <p id="source-health-updated" class="source-health-updated"></p>
     </section>
 
     <section class="official-section" aria-labelledby="official-heading">
-      <div class="section-kicker"><span>04 / PRIMARY SOURCES</span><h2 id="official-heading">Go straight to the source</h2><span class="section-rule"></span></div>
+      <div class="section-kicker"><span>06 / PRIMARY SOURCES</span><h2 id="official-heading">Go straight to the source</h2><span class="section-rule"></span></div>
       <div class="official-grid">
         <a class="official-card" href="https://inkonchain.com/" target="_blank" rel="noopener noreferrer"><strong>INK</strong><span>Official website ↗</span></a>
         <a class="official-card" href="https://soneium.org/en/blog" target="_blank" rel="noopener noreferrer"><strong>Soneium</strong><span>Official blog ↗</span></a>
@@ -90,7 +96,7 @@
     </section>
 
     <section id="news" class="news-section" aria-labelledby="news-heading">
-      <div class="section-kicker"><span>05 / NEWSROOM</span><h2 id="news-heading">Latest headlines</h2><span class="section-rule"></span><span id="result-count" class="section-summary">Preparing feed…</span></div>
+      <div class="section-kicker"><span>07 / NEWSROOM</span><h2 id="news-heading">Latest headlines</h2><span class="section-rule"></span><span id="result-count" class="section-summary">Preparing feed…</span></div>
       <section class="toolbar" aria-label="News filters">
         <label class="search-wrap"><span class="sr-only">Search stories</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search headlines, topics or sources…"></label>
         <label><span class="sr-only">Filter by project</span><select id="project"><option value="">All projects</option></select></label>
