@@ -104,6 +104,7 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .coverage-row>span{font-size:7px;font-weight:800;letter-spacing:.08em;color:#999}
 .coverage-row a{display:inline-flex;padding:2px 5px;border:1px solid #e8e8e8;background:#fafafa;color:#555;text-decoration:none}
 .coverage-row a:hover{border-color:var(--red);color:var(--red)}
+.coverage-growth{display:inline-flex;align-items:center;padding:2px 6px;background:#fff2f0;color:var(--red);font-size:7px;font-weight:800;letter-spacing:.04em}
 
 
 /* Cross-source event pages */
