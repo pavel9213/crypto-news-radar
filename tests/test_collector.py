@@ -101,6 +101,36 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(events[0]["story_group_id"], events[1]["story_group_id"])
         self.assertEqual(events[0]["story_group_size"], 2)
 
+    def test_marks_a_new_publisher_added_to_an_existing_story(self):
+        previous = {"events": [
+            {"id": "source-a", "source_id": "coindesk", "source_name": "CoinDesk", "story_group_id": "old-group"},
+            {"id": "source-b", "source_id": "decrypt", "source_name": "Decrypt", "story_group_id": "old-group"},
+        ]}
+        current = [
+            {"id": "source-a", "source_id": "coindesk", "source_name": "CoinDesk", "title": "Major Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T10:00:00+00:00"},
+            {"id": "source-b", "source_id": "decrypt", "source_name": "Decrypt", "title": "Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T11:00:00+00:00"},
+            {"id": "source-c", "source_id": "cointelegraph", "source_name": "Cointelegraph", "title": "Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T12:00:00+00:00"},
+        ]
+        collector.group_related_events(current)
+        collector.annotate_coverage_growth(current, previous)
+        self.assertEqual(current[0]["coverage_growth_count"], 1)
+        self.assertEqual(current[0]["coverage_growth_sources"], ["Cointelegraph"])
+        self.assertEqual(current[2]["coverage_growth_sources"], ["Cointelegraph"])
+
+    def test_does_not_count_an_existing_publisher_as_new_coverage(self):
+        previous = {"events": [
+            {"id": "source-a", "source_id": "coindesk", "source_name": "CoinDesk", "story_group_id": "old-group"},
+            {"id": "source-b", "source_id": "decrypt", "source_name": "Decrypt", "story_group_id": "old-group"},
+        ]}
+        current = [
+            {"id": "source-a", "source_id": "coindesk", "source_name": "CoinDesk", "title": "Major Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T10:00:00+00:00"},
+            {"id": "source-b", "source_id": "decrypt", "source_name": "Decrypt", "title": "Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T11:00:00+00:00"},
+            {"id": "source-c", "source_id": "coindesk", "source_name": "CoinDesk", "title": "Bitcoin Exchange Announces New ETF Approval", "published_at": "2026-12-07T12:00:00+00:00"},
+        ]
+        collector.group_related_events(current)
+        collector.annotate_coverage_growth(current, previous)
+        self.assertEqual(current[0]["coverage_growth_count"], 0)
+        self.assertEqual(current[2]["coverage_growth_sources"], [])
     def test_does_not_group_same_source_or_old_stories(self):
         same_source = [
             {
