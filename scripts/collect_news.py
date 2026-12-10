@@ -312,17 +312,11 @@ def annotate_coverage_growth(events: list[dict[str, Any]], previous_payload: dic
             overlap = member_ids & {str(item.get("id", "")) for item in previous_members}
             if overlap:
                 candidates.append((len(overlap), previous_members))
-        if candidates:
-            _, matched_previous = max(candidates, key=lambda item: item[0])
-            previous_sources = {
-                str(item.get("source_id") or item.get("source_name") or "")
-                for item in matched_previous
-            }
-        else:
-            previous_sources = {
-                str(previous_by_id[item_id].get("source_id") or previous_by_id[item_id].get("source_name") or "")
-                for item_id in member_ids if item_id in previous_by_id
-            }
+        previous_sources = {
+            str(item.get("source_id") or item.get("source_name") or "")
+            for _, previous_members in candidates
+            for item in previous_members
+        }
 
         added_sources: dict[str, str] = {}
         for member in members:
