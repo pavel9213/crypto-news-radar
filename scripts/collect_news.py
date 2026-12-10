@@ -286,6 +286,55 @@ def group_related_events(events: list[dict[str, Any]]) -> None:
             event["story_group_size"] = len(cluster)
 
 
+
+def annotate_coverage_growth(events: list[dict[str, Any]], previous_payload: dict[str, Any]) -> None:
+    """Mark publishers newly added to an already tracked cross-source story."""
+    previous_events = [
+        event for event in previous_payload.get("events", [])
+        if isinstance(event, dict) and event.get("id")
+    ]
+    previous_by_id = {str(event["id"]): event for event in previous_events}
+    previous_groups: dict[str, list[dict[str, Any]]] = {}
+    for event in previous_events:
+        group_key = str(event.get("story_group_id") or f"single:{event['id']}")
+        previous_groups.setdefault(group_key, []).append(event)
+
+    current_groups: dict[str, list[dict[str, Any]]] = {}
+    for event in events:
+        group_id = event.get("story_group_id")
+        if group_id:
+            current_groups.setdefault(str(group_id), []).append(event)
+
+    for members in current_groups.values():
+        member_ids = {str(member.get("id", "")) for member in members}
+        candidates = []
+        for previous_members in previous_groups.values():
+            overlap = member_ids & {str(item.get("id", "")) for item in previous_members}
+            if overlap:
+                candidates.append((len(overlap), previous_members))
+        if candidates:
+            _, matched_previous = max(candidates, key=lambda item: item[0])
+            previous_sources = {
+                str(item.get("source_id") or item.get("source_name") or "")
+                for item in matched_previous
+            }
+        else:
+            previous_sources = {
+                str(previous_by_id[item_id].get("source_id") or previous_by_id[item_id].get("source_name") or "")
+                for item_id in member_ids if item_id in previous_by_id
+            }
+
+        added_sources: dict[str, str] = {}
+        for member in members:
+            source_key = str(member.get("source_id") or member.get("source_name") or "")
+            if source_key and source_key not in previous_sources:
+                added_sources[source_key] = str(member.get("source_name") or source_key)
+        growth_names = sorted(set(added_sources.values()))
+        for member in members:
+            member["coverage_growth_sources"] = growth_names
+            member["coverage_growth_count"] = len(growth_names)
+
+
 def enrich_event_images(events: list[dict[str, Any]]) -> None:
     """Reuse cached image metadata and enrich a bounded number of new articles."""
     previous_by_id: dict[str, dict[str, Any]] = {}
@@ -474,7 +523,13 @@ def collect() -> dict[str, Any]:
 
     events = list(events_by_id.values())
     events.sort(key=lambda event: event.get("published_at") or "", reverse=True)
+    previous_payload: dict[str, Any] = {}
+    try:
+        previous_payload = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        pass
     group_related_events(events)
+    annotate_coverage_growth(events, previous_payload)
     enrich_event_images(events)
     payload = {
         "schema_version": 1,
