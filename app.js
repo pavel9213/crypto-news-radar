@@ -108,7 +108,11 @@ function renderCoverage(members) {
   ).join("");
   const groupId = members[0].story_group_id;
   const detail = groupId ? `<a class="coverage-detail-link" href="events/${encodeURIComponent(groupId)}.html">View full coverage →</a>` : "";
-  return `<div class="coverage-row"><span>ALSO COVERED BY</span>${links}${detail}</div>`;
+  const growthSources = Array.isArray(members[0].coverage_growth_sources) ? members[0].coverage_growth_sources : [];
+  const growth = growthSources.length
+    ? `<span class="coverage-growth">NEW THIS SCAN · +${growthSources.length} ${growthSources.length === 1 ? "SOURCE" : "SOURCES"}: ${escapeHtml(growthSources.join(", "))}</span>`
+    : "";
+  return `<div class="coverage-row"><span>ALSO COVERED BY</span>${links}${growth}${detail}</div>`;
 }
 
 function renderStoryImage(event, variant = "") {
