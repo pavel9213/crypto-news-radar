@@ -256,10 +256,25 @@ function renderTrendingEvents(events) {
       ? escapeHtml(event.summary)
       : "Open the event file to compare the original reports and their timelines.";
     const updated = timestamp ? safeDate(new Date(timestamp).toISOString()) : "Date unavailable";
+    const now = Date.now();
+    const momentum = [24, 48, 72].map(hours => {
+      const cutoff = now - hours * 60 * 60 * 1000;
+      const sources = new Set(members.filter(member => {
+        const published = Date.parse(member.published_at || "");
+        return Number.isFinite(published) && published <= now && published >= cutoff;
+      }).map(member => member.source_id || member.source_name || member.url));
+      return { hours, count: sources.size };
+    });
+    const peak = Math.max(1, ...momentum.map(item => item.count));
+    const momentumMarkup = `<div class="event-momentum" aria-label="Distinct publishers reporting in the last 24, 48 and 72 hours">
+      <div class="event-momentum-heading"><span>REPORTING MOMENTUM</span><span>NEW PUBLISHERS BY PUBLISH DATE</span></div>
+      <div class="event-momentum-bars">${momentum.map(item => `<div class="event-momentum-row"><span>${item.hours}H</span><span class="event-momentum-track"><span style="width:${Math.round(item.count / peak * 100)}%"></span></span><strong>${item.count}</strong></div>`).join("")}</div>
+    </div>`;
     return `<article class="trending-event">
       <div class="trending-event-top"><span>0${index + 1} / MULTI-SOURCE</span><strong>${publishers.length} publishers</strong></div>
       <h3><a href="${escapeHtml(storyHref(event))}">${escapeHtml(event.title)}</a></h3>
       <p class="trending-event-summary">${summary}</p>
+      ${momentumMarkup}
       <div class="trending-sources">${sourceChips}${extraSources}</div>
       <div class="trending-event-footer"><span>${members.length} reports · Updated ${escapeHtml(updated)}</span><a href="${escapeHtml(storyHref(event))}">Explore coverage ↗</a></div>
     </article>`;
