@@ -338,21 +338,32 @@ function renderSourceHealth(sources, generatedAt) {
   const healthy = sources.filter(source => source.ok && Number(source.items) > 0).length;
   const warnings = sources.filter(source => !source.ok && !source.error).length;
   const errors = sources.filter(source => Boolean(source.error)).length;
-  $("#source-health-summary").textContent = `${healthy}/${sources.length} sources healthy · ${warnings} warnings · ${errors} errors`;
+  const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  $("#source-health-summary").textContent = `${healthy}/${sources.length} sources operational · ${warnings} warnings · ${errors} errors`;
   grid.innerHTML = sources.map(source => {
     const isHealthy = Boolean(source.ok && Number(source.items) > 0);
     const hasError = Boolean(source.error);
     const status = isHealthy ? "Operational" : hasError ? "Connection error" : "No stories found";
     const statusClass = isHealthy ? "healthy" : hasError ? "failed" : "warning";
     const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
-    const detail = isHealthy ? `${Number(source.items)} stories collected`
+    const detail = isHealthy ? `${Number(source.items)} stories collected in latest scan`
       : hasError ? escapeHtml(source.error) : "Feed responded, but no article links were collected";
+    const recent = state.events.filter(event => event.source_id === source.source_id && (() => {
+      const published = Date.parse(event.published_at || event.collected_at || "");
+      return Number.isFinite(published) && published <= Date.now() && published >= cutoff;
+    })());
+    const summaries = recent.filter(event => Boolean(String(event.summary || "").trim())).length;
+    const summaryRate = recent.length ? Math.round(summaries / recent.length * 100) : null;
+    const trust = recent.find(event => event.source_trust)?.source_trust;
+    const sourceType = trust === "primary" ? "Official / primary" : trust === "media" ? "News media" : "Type unavailable";
+    const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span></div>`;
     return `<article class="source-health-card">
       <div class="source-health-card-top"><strong>${escapeHtml(name)}</strong><span class="health-dot ${statusClass}" aria-label="${status}"></span></div>
       <span class="source-health-status ${statusClass}">${status}</span><p>${detail}</p>
+      ${profile}
     </article>`;
   }).join("");
-  $("#source-health-updated").textContent = generatedAt ? `Last checked: ${safeDate(generatedAt)}` : "Check time unavailable";
+  $("#source-health-updated").textContent = `${generatedAt ? `Last checked: ${safeDate(generatedAt)}` : "Check time unavailable"} · *Counts reflect the currently stored feed sample, not a complete historical archive.`;
 }
 
 const PROJECT_MONITOR = [
