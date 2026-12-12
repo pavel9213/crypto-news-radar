@@ -163,3 +163,8 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .event-momentum-track{display:block;height:4px;overflow:hidden;background:#e8e8e8}
 .event-momentum-track>span{display:block;height:100%;background:var(--red);transition:width .25s ease}
 @media(max-width:700px){.trending-events-grid{grid-template-columns:1fr}.trending-event,.trending-event:first-child{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.trending-event:last-child{border-bottom:0}}
+
+
+/* Source quality profile — descriptive metrics, not a truthfulness score */
+.source-profile{display:grid;gap:3px;margin-top:8px;padding-top:7px;border-top:1px solid #eee;color:#777;font-size:8px;line-height:1.45}
+.source-profile span:first-child{color:#333;font-weight:800}
