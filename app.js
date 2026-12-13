@@ -327,7 +327,7 @@ const SOURCE_NAMES = {
   "linea-official-blog": "Linea", "ink-kraken-blog": "Kraken Blog — Ink"
 };
 
-function renderSourceHealth(sources, generatedAt) {
+function renderSourceHealth(sources, generatedAt, sourceHistory = []) {
   const grid = $("#source-health-grid");
   if (!Array.isArray(sources) || !sources.length) {
     grid.innerHTML = '<p class="source-health-empty">No source health data is available in this collection.</p>';
@@ -356,7 +356,18 @@ function renderSourceHealth(sources, generatedAt) {
     const summaryRate = recent.length ? Math.round(summaries / recent.length * 100) : null;
     const trust = recent.find(event => event.source_trust)?.source_trust;
     const sourceType = trust === "primary" ? "Official / primary" : trust === "media" ? "News media" : "Type unavailable";
-    const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span></div>`;
+    const checks = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check =>
+      check.source_id === source.source_id && (() => {
+        const checked = Date.parse(check.checked_at || "");
+        return Number.isFinite(checked) && checked <= Date.now() && checked >= cutoff;
+      })()
+    );
+    const successfulChecks = checks.filter(check => check.fetch_ok === true).length;
+    const responseRate = checks.length ? Math.round(successfulChecks / checks.length * 100) : null;
+    const feedReliability = responseRate === null
+      ? "Feed history is starting"
+      : `Feed responses: ${responseRate}% (${successfulChecks}/${checks.length} checks)`;
+    const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span><span>${feedReliability}</span></div>`;
     return `<article class="source-health-card">
       <div class="source-health-card-top"><strong>${escapeHtml(name)}</strong><span class="health-dot ${statusClass}" aria-label="${status}"></span></div>
       <span class="source-health-status ${statusClass}">${status}</span><p>${detail}</p>
@@ -404,7 +415,7 @@ function updateStats(payload) {
   $("#total-count").textContent = String(payload.event_count ?? state.events.length);
   $("#source-count").textContent = String(payload.source_count ?? "—");
   $("#updated-at").textContent = payload.generated_at ? safeDate(payload.generated_at) : "Unknown";
-  renderSourceHealth(payload.sources, payload.generated_at);
+  renderSourceHealth(payload.sources, payload.generated_at, payload.source_history);
 }
 
 async function loadNews() {
