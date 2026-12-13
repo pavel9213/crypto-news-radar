@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -30,6 +30,8 @@ ARTICLE_TIMEOUT_SECONDS = 6
 MAX_ARTICLE_BYTES = 512 * 1024
 MAX_IMAGE_LOOKUPS_PER_RUN = 16
 IMAGE_RECHECK_DAYS = 7
+SOURCE_HISTORY_DAYS = 30
+MAX_SOURCE_HISTORY_PER_SOURCE = 500
 
 
 def utc_now() -> str:
@@ -458,9 +460,56 @@ def load_sources() -> list[dict[str, Any]]:
     return [s for s in payload["sources"] if s.get("enabled", True)]
 
 
+def update_source_history(
+    source_results: list[dict[str, Any]],
+    previous_payload: dict[str, Any],
+    checked_at: str,
+) -> list[dict[str, Any]]:
+    """Append feed parse checks and retain a bounded rolling 30-day history."""
+    now = datetime.fromisoformat(parse_date(checked_at) or utc_now())
+    cutoff = now - timedelta(days=SOURCE_HISTORY_DAYS)
+    history: list[dict[str, Any]] = []
+    previous_history = previous_payload.get("source_history", [])
+    if isinstance(previous_history, list):
+        for item in previous_history:
+            if not isinstance(item, dict) or not item.get("source_id"):
+                continue
+            timestamp = parse_date(item.get("checked_at"))
+            if not timestamp:
+                continue
+            checked = datetime.fromisoformat(timestamp)
+            if cutoff <= checked <= now:
+                history.append({
+                    "source_id": str(item["source_id"]),
+                    "checked_at": timestamp,
+                    "fetch_ok": bool(item.get("fetch_ok")),
+                    "items": max(0, int(item.get("items") or 0)),
+                })
+
+    for source in source_results:
+        history.append({
+            "source_id": str(source.get("source_id") or "unknown"),
+            "checked_at": now.replace(microsecond=0).isoformat(),
+            "fetch_ok": bool(source.get("fetch_ok")),
+            "items": max(0, int(source.get("items") or 0)),
+        })
+
+    history.sort(key=lambda item: item["checked_at"])
+    counts: dict[str, int] = {}
+    bounded: list[dict[str, Any]] = []
+    for item in reversed(history):
+        source_id = item["source_id"]
+        if counts.get(source_id, 0) >= MAX_SOURCE_HISTORY_PER_SOURCE:
+            continue
+        counts[source_id] = counts.get(source_id, 0) + 1
+        bounded.append(item)
+    return list(reversed(bounded))
+
+
 def collect() -> dict[str, Any]:
     events_by_id: dict[str, dict[str, Any]] = {}
     source_results: list[dict[str, Any]] = []
+    checked_at = utc_now()
     for source in load_sources():
         source_id = source.get("id", "unknown")
         url = source.get("url", "")
@@ -506,13 +555,14 @@ def collect() -> dict[str, Any]:
             source_results.append({
                 "source_id": source_id,
                 "ok": bool(events),
+                "fetch_ok": True,
                 "items": len(events),
                 "items_available": len(parsed_events),
                 "items_limited": len(parsed_events) > MAX_ITEMS_PER_SOURCE
             })
             print(f"[ok] {source_id}: kept {len(events)} of {len(parsed_events)} available items" if events else f"[warn] {source_id}: no article links extracted", file=None if events else sys.stderr)
         except (urllib.error.URLError, TimeoutError, OSError, ET.ParseError, ValueError) as exc:
-            source_results.append({"source_id": source_id, "ok": False, "error": str(exc)[:300]})
+            source_results.append({"source_id": source_id, "ok": False, "fetch_ok": False, "error": str(exc)[:300]})
             print(f"[warn] {source_id}: {exc}", file=sys.stderr)
 
     events = list(events_by_id.values())
@@ -527,7 +577,8 @@ def collect() -> dict[str, Any]:
     enrich_event_images(events)
     payload = {
         "schema_version": 1,
-        "generated_at": utc_now(),
+        "generated_at": checked_at,
+        "source_history": update_source_history(source_results, previous_payload, checked_at),
         "event_count": len(events),
         "source_count": len(source_results),
         "sources": source_results,
