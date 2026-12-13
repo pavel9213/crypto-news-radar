@@ -161,6 +161,43 @@ class CollectorTests(unittest.TestCase):
         self.assertNotIn("story_group_id", old_story[0])
         self.assertNotIn("story_group_id", old_story[1])
 
+    def test_source_history_tracks_feed_responses_and_expires_old_checks(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        checked_at = now.isoformat()
+        old_check = (now - timedelta(days=31)).isoformat()
+        previous = {"source_history": [
+            {"source_id": "alpha", "checked_at": old_check, "fetch_ok": True, "items": 5},
+            {"source_id": "alpha", "checked_at": (now - timedelta(days=2)).isoformat(), "fetch_ok": True, "items": 4},
+            {"source_id": "beta", "checked_at": (now - timedelta(days=1)).isoformat(), "fetch_ok": False, "items": 0},
+        ]}
+        current = [
+            {"source_id": "alpha", "fetch_ok": True, "items": 6},
+            {"source_id": "beta", "fetch_ok": False, "items": 0},
+        ]
+
+        history = collector.update_source_history(current, previous, checked_at)
+        self.assertEqual(len(history), 4)
+        self.assertFalse(any(item["checked_at"] == old_check for item in history))
+        alpha = [item for item in history if item["source_id"] == "alpha"]
+        beta = [item for item in history if item["source_id"] == "beta"]
+        self.assertEqual(sum(item["fetch_ok"] for item in alpha), 2)
+        self.assertEqual(len(beta), 2)
+        self.assertFalse(beta[-1]["fetch_ok"])
+
+    def test_source_history_limits_checks_per_source(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime.now(timezone.utc).replace(microsecond=0)
+        previous = {"source_history": [
+            {"source_id": "alpha", "checked_at": (now - timedelta(hours=i)).isoformat(), "fetch_ok": True, "items": 1}
+            for i in range(510, 0, -1)
+        ]}
+        history = collector.update_source_history([], previous, now.isoformat())
+        alpha = [item for item in history if item["source_id"] == "alpha"]
+        self.assertEqual(len(alpha), collector.MAX_SOURCE_HISTORY_PER_SOURCE)
+
     def test_invalid_date_is_unknown_not_guessed(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
 
