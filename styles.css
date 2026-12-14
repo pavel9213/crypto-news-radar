@@ -168,3 +168,13 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 /* Source quality profile — descriptive metrics, not a truthfulness score */
 .source-profile{display:grid;gap:3px;margin-top:8px;padding-top:7px;border-top:1px solid #eee;color:#777;font-size:8px;line-height:1.45}
 .source-profile span:first-child{color:#333;font-weight:800}
+
+
+/* Thirty-day source check timeline */
+.source-history{margin-top:7px;padding-top:7px;border-top:1px solid #eee}
+.source-history-label{display:flex;justify-content:space-between;gap:5px;margin-bottom:5px;color:#999;font-size:7px;font-weight:800;letter-spacing:.06em}
+.source-history-days{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}
+.source-history-day{display:block;min-width:0;height:9px;border-radius:1px;background:#e8e8e8}
+.source-history-day.success{background:#16834e}
+.source-history-day.failure{background:#c51f2b}
+.source-history-day.mixed{background:#d49a23}
