@@ -367,7 +367,27 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = []) {
     const feedReliability = responseRate === null
       ? "Feed history is starting"
       : `Feed responses: ${responseRate}% (${successfulChecks}/${checks.length} checks)`;
-    const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span><span>${feedReliability}</span></div>`;
+    const checksByDay = new Map();
+    checks.forEach(check => {
+      const day = String(check.checked_at || "").slice(0, 10);
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)) return;
+      if (!checksByDay.has(day)) checksByDay.set(day, []);
+      checksByDay.get(day).push(check);
+    });
+    const today = new Date();
+    const timelineDays = Array.from({ length: 30 }, (_, index) => {
+      const date = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 29 + index));
+      const key = date.toISOString().slice(0, 10);
+      const dayChecks = checksByDay.get(key) || [];
+      const ok = dayChecks.filter(check => check.fetch_ok === true).length;
+      const failed = dayChecks.length - ok;
+      const status = !dayChecks.length ? "no-data" : failed === 0 ? "success" : ok === 0 ? "failure" : "mixed";
+      const label = !dayChecks.length ? `${key}: no check recorded`
+        : `${key}: ${ok} successful, ${failed} failed feed checks`;
+      return `<span class="source-history-day ${status}" title="${label}" aria-label="${label}"></span>`;
+    }).join("");
+    const timeline = `<div class="source-history"><div class="source-history-label"><span>30-DAY CHECK TIMELINE</span><span>${checks.length} checks</span></div><div class="source-history-days" role="img" aria-label="Daily feed check history for ${escapeHtml(name)} over the last 30 days">${timelineDays}</div></div>`;
+    const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span><span>${feedReliability}</span>${timeline}</div>`;
     return `<article class="source-health-card">
       <div class="source-health-card-top"><strong>${escapeHtml(name)}</strong><span class="health-dot ${statusClass}" aria-label="${status}"></span></div>
       <span class="source-health-status ${statusClass}">${status}</span><p>${detail}</p>
