@@ -395,6 +395,53 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = []) {
     </article>`;
   }).join("");
   $("#source-health-updated").textContent = `${generatedAt ? `Last checked: ${safeDate(generatedAt)}` : "Check time unavailable"} · *Counts reflect the currently stored feed sample, not a complete historical archive.`;
+  renderAvailabilityReport(sources, sourceHistory, cutoff);
+}
+
+function renderAvailabilityReport(sources, sourceHistory, cutoff) {
+  const target = $("#source-availability-report");
+  const history = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check => {
+    const checked = Date.parse(check.checked_at || "");
+    return Number.isFinite(checked) && checked <= Date.now() && checked >= cutoff;
+  });
+  const minimumChecks = 7;
+  const totalFailures = history.filter(check => check.fetch_ok !== true).length;
+  const completeSources = sources.filter(source =>
+    history.filter(check => check.source_id === source.source_id).length >= minimumChecks
+  ).length;
+  const summary = `<div class="availability-summary">
+    <div><strong>${history.length}</strong><span>Recorded checks</span></div>
+    <div><strong>${totalFailures}</strong><span>Failed checks</span></div>
+    <div><strong>${completeSources}/${sources.length}</strong><span>Sources with 7+ checks</span></div>
+  </div>`;
+  const rows = sources.map(source => {
+    const checks = history.filter(check => check.source_id === source.source_id)
+      .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+    const successes = checks.filter(check => check.fetch_ok === true).length;
+    const failures = checks.length - successes;
+    const rate = checks.length ? Math.round(successes / checks.length * 100) : null;
+    const latest = checks[checks.length - 1];
+    const enough = checks.length >= minimumChecks;
+    const status = !checks.length ? "No history" : !enough ? "Building baseline"
+      : failures === 0 ? "Stable" : rate >= 80 ? "Intermittent" : "Frequent errors";
+    const statusClass = !checks.length ? "no-history" : !enough ? "baseline"
+      : failures === 0 ? "stable" : rate >= 80 ? "intermittent" : "unstable";
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    const rateLabel = rate === null ? "—" : `${rate}%${enough ? "" : " · provisional"}`;
+    const bar = rate === null ? 0 : rate;
+    const latestLabel = latest ? (latest.fetch_ok === true ? "Last check: OK" : "Last check: failed") : "No check recorded";
+    return `<div class="availability-row">
+      <strong class="availability-name">${escapeHtml(name)}</strong>
+      <div class="availability-rate"><span>${rateLabel}</span><div class="availability-track"><i style="width:${bar}%"></i></div></div>
+      <span class="availability-count">${successes}/${checks.length} OK · ${failures} failed</span>
+      <span class="availability-status ${statusClass}">${status}</span>
+      <span class="availability-latest">${latestLabel}</span>
+    </div>`;
+  }).join("");
+  target.innerHTML = `${summary}<div class="availability-table">
+    <div class="availability-header"><span>Source</span><span>Response rate</span><span>Checks</span><span>Assessment</span><span>Latest</span></div>
+    ${rows}
+  </div><p class="availability-note">A baseline requires at least 7 recorded checks per source. Percentages below that threshold are provisional. Checks show feed availability at the time of polling; exact outage duration and recovery time cannot be inferred from these snapshots.</p>`;
 }
 
 const PROJECT_MONITOR = [
