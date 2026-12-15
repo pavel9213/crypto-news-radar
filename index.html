@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js?v=20261214-1" defer></script>
+  <script src="app.js?v=20261215-1" defer></script>
 </head>
 <body>
   <div class="edition-bar"><div class="container edition-inner"><span>INDEPENDENT CRYPTO NEWS &amp; RESEARCH</span><span id="edition-date">THE DAILY BRIEFING</span><span class="edition-live"><i></i> LIVE RADAR</span></div></div>
@@ -73,7 +73,7 @@
 
     <section id="project-monitor" class="project-monitor-section" aria-labelledby="project-monitor-heading">
       <div class="section-kicker"><span>04 / WATCHLIST</span><h2 id="project-monitor-heading">Web3 project monitor</h2><span class="section-rule"></span></div>
-      <p class="section-intro">Latest feed checks and a 30-day source profile. Timeline cells show successful checks (green), failed checks (red), mixed results (amber) and days without a recorded check (grey). Feed availability is not a measure of reporting accuracy.</p>
+      <p class="section-intro">Latest feed checks, 30-day history and a source availability report. Timeline cells show successful checks (green), failed checks (red), mixed results (amber) and days without a recorded check (grey). Feed availability is not a measure of reporting accuracy.</p>
       <div id="project-monitor-grid" class="project-monitor-grid" aria-live="polite"><p class="project-monitor-empty">Project data will appear after the news feed loads.</p></div>
     </section>
 
@@ -81,6 +81,10 @@
       <div class="section-kicker"><span>05 / TRANSPARENCY</span><h2 id="source-health-heading">Source health</h2><span class="section-rule"></span><span id="source-health-summary" class="section-summary">Waiting for checks…</span></div>
       <div id="source-health-grid" class="source-health-grid" aria-live="polite"><p class="source-health-empty">Source checks will appear after the feed loads.</p></div>
       <p id="source-health-updated" class="source-health-updated"></p>
+      <div class="source-availability" aria-live="polite">
+        <div class="source-availability-heading"><h3>30-day availability report</h3><span>Historical feed checks</span></div>
+        <div id="source-availability-report"><p class="source-health-empty">Availability report will appear after the feed loads.</p></div>
+      </div>
     </section>
 
     <section class="official-section" aria-labelledby="official-heading">
