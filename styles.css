@@ -185,12 +185,13 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .source-availability-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .source-availability-heading h3{margin:0;font:800 16px Manrope,sans-serif;letter-spacing:-.03em}
 .source-availability-heading>span{color:#999;font-size:9px}
-.availability-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.availability-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .availability-summary>div{display:grid;gap:2px;padding:10px 12px;background:#f7f7f7}
 .availability-summary strong{font:800 22px Manrope,sans-serif}
 .availability-summary span{color:#888;font-size:9px}
+.availability-sort-note{margin:0 0 7px;color:#999;font-size:8px}
 .availability-table{display:grid}
-.availability-header,.availability-row{display:grid;grid-template-columns:minmax(125px,1.4fr) minmax(110px,1fr) minmax(90px,.8fr) minmax(105px,.9fr) minmax(90px,.8fr);align-items:center;gap:12px}
+.availability-header,.availability-row{display:grid;grid-template-columns:minmax(115px,1.25fr) minmax(95px,.9fr) minmax(75px,.7fr) minmax(95px,.85fr) minmax(100px,.9fr) minmax(95px,.85fr);align-items:center;gap:9px}
 .availability-header{padding:7px 10px;color:#999;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .availability-row{min-height:44px;padding:7px 10px;border-bottom:1px solid #eee;font-size:9px}
 .availability-name{font-size:10px}
@@ -204,10 +205,17 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .availability-status.intermittent{color:#a36b00}
 .availability-status.unstable{color:#c51f2b}
 .availability-status.no-history{color:#999}
+.availability-recent{display:flex;align-items:center;gap:4px;min-height:10px}
+.availability-check-dot{display:block;width:8px;height:8px;border-radius:50%;background:#ddd}
+.availability-check-dot.success{background:#16834e}
+.availability-check-dot.failure{background:#c51f2b}
+.availability-no-checks{color:#999;font-size:8px}
 .availability-note{margin:10px 0 0;color:#999;font-size:9px;line-height:1.5}
 @media(max-width:760px){
+  .availability-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .availability-header{display:none}
   .availability-row{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr);gap:6px 12px;padding:10px 2px}
   .availability-count,.availability-status,.availability-latest{grid-column:auto}
+  .availability-recent{grid-column:1 / -1}
   .availability-count{font-size:8px}
 }
