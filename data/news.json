@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T22:10:52+00:00",
+  "generated_at": "2026-12-17T02:21:09+00:00",
   "source_history": [
     {
       "source_id": "coindesk",
@@ -361,6 +361,66 @@
       "checked_at": "2026-12-16T22:10:52+00:00",
       "fetch_ok": true,
       "items": 21
+    },
+    {
+      "source_id": "coindesk",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 25
+    },
+    {
+      "source_id": "cointelegraph",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 30
+    },
+    {
+      "source_id": "ethereum-blog",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 40
+    },
+    {
+      "source_id": "bitcoin-magazine",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 10
+    },
+    {
+      "source_id": "decrypt",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 37
+    },
+    {
+      "source_id": "nasa-technology",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 10
+    },
+    {
+      "source_id": "soneium-official-blog",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 10
+    },
+    {
+      "source_id": "base-official-blog",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 40
+    },
+    {
+      "source_id": "linea-official-blog",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 21
+    },
+    {
+      "source_id": "ink-kraken-blog",
+      "checked_at": "2026-12-17T02:21:09+00:00",
+      "fetch_ok": true,
+      "items": 21
     }
   ],
   "event_count": 244,
@@ -449,6 +509,86 @@
   ],
   "events": [
     {
+      "id": "95f270be4be283fd4920",
+      "title": "SEC staff says certain DeFi lending activities don’t require registration",
+      "url": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration",
+      "source_id": "cointelegraph",
+      "source_name": "Cointelegraph",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "blockchain",
+        "security",
+        "regulation"
+      ],
+      "published_at": "2026-12-17T00:44:15+00:00",
+      "summary": "Decentralized lending protocols hold nearly $37 billion in total value locked, with Aave and Morpho accounting for more than half of the market.",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:10+00:00",
+      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA0NW911Z13TXYVSZJ2H96BG/sec-paul-atkins.jpg"
+    },
+    {
+      "id": "29a853de03e09ac9101a",
+      "title": "Robinhood joins crypto firms seeking US national bank charters",
+      "url": "https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters",
+      "source_id": "cointelegraph",
+      "source_name": "Cointelegraph",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "blockchain",
+        "security",
+        "regulation"
+      ],
+      "published_at": "2026-12-16T23:54:23+00:00",
+      "summary": "Robinhood follows crypto exchange OKX and payments firm MoonPay in seeking a national trust bank charter in recent weeks.",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:10+00:00",
+      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA0JH4RHNWTV3KWDVZSD2DKD/robinhood-3.jpg"
+    },
+    {
+      "id": "458fdcffb7b7b6a29641",
+      "title": "Here’s what happened in crypto today",
+      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
+      "source_id": "cointelegraph",
+      "source_name": "Cointelegraph",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "blockchain",
+        "security",
+        "regulation"
+      ],
+      "published_at": "2026-12-16T22:18:37+00:00",
+      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:10+00:00",
+      "image_url": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
+    },
+    {
+      "id": "85e5f1d4b0666be79a5f",
+      "title": "From Reading Lips to Guessing PINs: GPT-6.3 Astra Is Getting Creepy",
+      "url": "https://decrypt.co/385260/reading-lips-guessing-pins-gpt-6-3-astra-getting-creepy",
+      "source_id": "decrypt",
+      "source_name": "Decrypt",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "blockchain",
+        "security",
+        "research"
+      ],
+      "published_at": "2026-12-16T22:15:02+00:00",
+      "summary": "Early experiments suggest OpenAI's newest model can infer information hidden from cameras, raising privacy concerns even as blind tests expose the limitations of its much hyped ability to read lips.",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://cdn.decrypt.co/wp-content/uploads/2020/01/shutterstock_12431199641-gID_7.jpg"
+    },
+    {
       "id": "1217bbb88df2435f8350",
       "title": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
       "url": "https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist",
@@ -465,8 +605,28 @@
       "published_at": "2026-12-16T21:44:46+00:00",
       "summary": "Bitcoin miners have secured about $150 billion in AI-related contracts, but growing competition could reshape the economics of those deals.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9A7GA5KVVYGX94B35R87SB6/hi-top-5-biggest-bitcoin-mining-farms.jpg"
+    },
+    {
+      "id": "25b5895f2cfbb20ad461",
+      "title": "Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade",
+      "url": "https://bitcoinmagazine.com/videos/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade",
+      "source_id": "bitcoin-magazine",
+      "source_name": "Bitcoin Magazine",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "bitcoin",
+        "regulation"
+      ],
+      "published_at": "2026-12-16T21:30:12+00:00",
+      "summary": "&#9654; Bitcoin Magazine Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade Galaxy Digital head of firmwide research Alex Thorn says people will be shocked at how fast Bitcoin's post-quantum upgrade arrives. This post Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_checked_at": "2026-12-17T02:21:14+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade-FhEay3yR03s.jpg"
     },
     {
       "id": "d7ce7d5fa2ff5d6f4b1e",
@@ -485,7 +645,7 @@
       "published_at": "2026-12-16T21:19:53+00:00",
       "summary": "Industry participants warned of risks from round-the-clock oil futures trading, while crude oil contracts on Hyperliquid drew $4.15 billion in monthly volume.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA03Y3V60METKG9JV3X87T8C/day-and-night-split.png"
     },
     {
@@ -504,8 +664,28 @@
       "published_at": "2026-12-16T21:13:58+00:00",
       "summary": "The incoming Speaker of the House, Hakeem Jeffries, circulated a document that he says will form the backbone of the new legislative agenda for AI.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/63a8e0835358fd1e9b4aaa32c4c1a0b54d92fdf9-5761x3840.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
+    },
+    {
+      "id": "fb8c483f661b08a147e2",
+      "title": "Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside”",
+      "url": "https://bitcoinmagazine.com/videos/willem-middelkoop-sees-bitcoin-bottom-at-35k-before-unbelievable-moves-to-the-upside",
+      "source_id": "bitcoin-magazine",
+      "source_name": "Bitcoin Magazine",
+      "source_trust": "media",
+      "language": "en",
+      "topics": [
+        "markets",
+        "bitcoin",
+        "regulation"
+      ],
+      "published_at": "2026-12-16T21:00:20+00:00",
+      "summary": "&#9654; Bitcoin Magazine Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside” Commodity Discovery Fund founder Willem Middelkoop sees Bitcoin bottoming near $35,000 before a potential surge into hard assets. This post Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside” first appeared on Bitcoin Magazine and is written by Patrick Green .",
+      "status": "unreviewed",
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_checked_at": "2026-12-17T02:21:14+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/willem-middelkoop-sees-bitcoin-bottom-at-35k-before-unbelievable-moves-to-the-upside-BRWu3F7EU_s.jpg"
     },
     {
       "id": "6e88980035f9b70a29f3",
@@ -524,7 +704,7 @@
       "published_at": "2026-12-16T20:36:03+00:00",
       "summary": "A Tsinghua researcher says GPT-6.3 Astra found a new way to attack the mathematics behind Bitcoin's signatures without quantum computers. The method is still slower than existing attacks on Bitcoin.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/02/bitcoin-crack-decrypt-style-gID_7.jpg"
     },
     {
@@ -544,7 +724,7 @@
       "published_at": "2026-12-16T20:20:56+00:00",
       "summary": "Millions of dollars in stolen crypto remain frozen or blocked, while redemptions from the recovery pool have more than quadrupled since Monday.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA0396RYF4JV8SZZPG2VMSMC/crypto-winter-frozen-icy-freeze-cold2.png"
     },
     {
@@ -563,9 +743,9 @@
       "published_at": "2026-12-16T20:15:35+00:00",
       "summary": "Bitcoin Magazine Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC Senate Democrats chose Sherrod Brown to lead the Agriculture Committee on Wednesday, handing the gavel over the CFTC to a former Banking chair whom crypto PACs spent about $64 million against in 2026. This post Senate Democrats Elect Crypto Critic Sherrod Brown to Chair Agriculture Committee, Which Oversees the CFTC first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:55+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Senate-Democrats-Elect-Crypto-Critic-Sherrod-Brown-to-Chair-Agriculture-Committee-Which-Oversees-the-CFTC.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Senate-Democrats-Elect-Crypto-Critic-Sherrod-Brown-to-Chair-Agriculture-Committee-Which-Oversees-the-CFTC.jpg",
+      "image_checked_at": "2026-12-16T22:10:55+00:00"
     },
     {
       "id": "c878a9c063b42178a566",
@@ -583,9 +763,9 @@
       "published_at": "2026-12-16T20:10:37+00:00",
       "summary": "&#9654; Bitcoin Magazine Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event Strive Chairman and CEO Matt Cole explains why Bitcoin's quantum-resistant upgrade will be a \"buy the news\" event rather than a sell-off. This post Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event first appeared on Bitcoin Magazine and is written by Patrick Green .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:55+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/matt-cole-bitcoins-upgrade-a-buy-the-news-event-HZuhJ49aLL4.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/matt-cole-bitcoins-upgrade-a-buy-the-news-event-HZuhJ49aLL4.jpg",
+      "image_checked_at": "2026-12-16T22:10:55+00:00"
     },
     {
       "id": "2b573a9e2e567d3866eb",
@@ -603,9 +783,9 @@
       "published_at": "2026-12-16T20:03:36+00:00",
       "summary": "Bitcoin Magazine Justice Department Emergency Alert System Hit in AI-Powered Cyberattack Wave Hackers using AI-powered tools targeted the Justice Department’s emergency alert system for employees as part of a wave of attacks on government servers, and the department said it is assessing the impact of the Microsoft flaw the hackers exploited. This post Justice Department Emergency Alert System Hit in AI-Powered Cyberattack Wave first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:55+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Justice-Department-Emergency-Alert-System-Hit-in-AI-Powered-Cyberattack-Wave.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Justice-Department-Emergency-Alert-System-Hit-in-AI-Powered-Cyberattack-Wave.jpg",
+      "image_checked_at": "2026-12-16T22:10:55+00:00"
     },
     {
       "id": "9b60ba680e4354178197",
@@ -624,7 +804,7 @@
       "published_at": "2026-12-16T19:46:03+00:00",
       "summary": "The Claude developer offered a private briefing instead, citing commercial and safety risks, as lawmakers seek evidence of how quickly artificial intelligence is accelerating the development of its own successors.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/dario-amodei-anthropic-decrypt-style-03-gID_7.jpg"
     },
     {
@@ -644,7 +824,7 @@
       "published_at": "2026-12-16T19:17:12+00:00",
       "summary": "The ARK Innovation ETF added about $16.2 million of Coinbase and Circle on Tuesday, funded by trimming Nvidia, as both crypto-linked stocks hit fresh one-year lows.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/12/cathie-wood-ark-invest-decrypt-style-02-gID_7.jpg"
     },
     {
@@ -664,7 +844,7 @@
       "published_at": "2026-12-16T18:54:11+00:00",
       "summary": "The proposed unsecured notes would fund margin lending and general corporate purposes as Gemini’s shares have fallen nearly 90% this year.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9ZZ83GMFKPSY7DRB1WFJDQW/hi-gemini-review-2025-secure-regulated-and-feature-rich.png"
     },
     {
@@ -683,7 +863,7 @@
       "published_at": "2026-12-16T18:50:08+00:00",
       "summary": "The Ohio Democrat will run the Senate Agriculture Committee, which will play a major role in overseeing the CFTC's crypto and prediction market efforts.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/8dadaaa53c9051e69dffd451303c3811da4a8724-7367x4914.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -702,7 +882,7 @@
       "published_at": "2026-12-16T18:22:25+00:00",
       "summary": "Quantum-computing fears and rising rates have hit every major token, but bitcoin has fallen hardest. Since at least mid-2024, that hasn’t happened in a sharp downturn.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/3e83caf8bdb1066655121bc02176a4f891ad11ce-1800x1280.png?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -722,7 +902,7 @@
       "published_at": "2026-12-16T18:19:29+00:00",
       "summary": "The Justice Department's emergency communications system reportedly fell victim to a growing wave of AI-assisted cyberattacks that has already compromised government and corporate servers across dozens of countries.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/12/DOJ-gID_7.jpg"
     },
     {
@@ -742,15 +922,12 @@
       "published_at": "2026-12-16T18:17:25+00:00",
       "summary": "Investors holding cryptocurrencies directly will face taxes on unrealized gains in 2029, with a shift to taxing only realized gains subject to further legislation.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01MA0C5QPNJ1E7M5F26ZGDGQT8/hi-taxes-on-restricted-crypto-and-options-can-be-confusing-bitcoin-2.png",
       "story_group_id": "fb2ff6b5c447ce9b",
       "story_group_size": 2,
-      "coverage_growth_sources": [
-        "Bitcoin Magazine",
-        "Cointelegraph"
-      ],
-      "coverage_growth_count": 2
+      "coverage_growth_sources": [],
+      "coverage_growth_count": 0
     },
     {
       "id": "1cbb44045f1ab576866d",
@@ -768,7 +945,7 @@
       "published_at": "2026-12-16T17:53:34+00:00",
       "summary": "Prosecutors plan to use the proceeds for Ukraine's defense and to compensate victims of a hacking group accused of causing over $100 million in losses.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/ac6842abf59685d7a979fa176e4dc1908a44ebdf-1920x1280.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -787,9 +964,9 @@
       "published_at": "2026-12-16T17:30:18+00:00",
       "summary": "&#9654; Bitcoin Magazine Why Bitcoin is The Cybersecurity Highground AI hacking is heating up, from nuclear labs and NASA to federal courts, the Patent Office and local governments in 24 states. This post Why Bitcoin is The Cybersecurity Highground first appeared on Bitcoin Magazine and is written by Patrick Green .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:55+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/why-bitcoin-is-the-cybersecurity-highground-9RCIQVjYlCc.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/why-bitcoin-is-the-cybersecurity-highground-9RCIQVjYlCc.jpg",
+      "image_checked_at": "2026-12-16T22:10:55+00:00"
     },
     {
       "id": "3aebd84f7f76a85978fb",
@@ -808,7 +985,7 @@
       "published_at": "2026-12-16T17:15:02+00:00",
       "summary": "The Nvidia CEO reportedly disclosed additional relationships with foreign nationals during classified testimony, as New York authorities investigate what the chipmaker’s board knew about his affairs and controversial business dealings.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/11/jensen-huang-nvidia-decrypt-style-04-gID_7.jpg"
     },
     {
@@ -827,9 +1004,9 @@
       "published_at": "2026-12-16T16:44:54+00:00",
       "summary": "Bitcoin Magazine AI-Built Paper Claims New Method for Bitcoin’s Elliptic Curve Keys, Author Sees No Practical Threat Kaiyi Zhang of Tsinghua University posted a preprint, built with OpenAI’s Codex, claiming a classical algorithm for the math behind bitcoin's elliptic curve keys, and wrote that none of his new algorithms poses a practical threat to real-world cryptography. This post AI-Built Paper Claims New Method for Bitcoin’s Elliptic Curve Keys, Author Sees No Practical Threat first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:56+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/AI-Built-Paper-Claims-New-Method-for-Bitcoins-Elliptic-Curve-Keys-Author-Sees-No-Practical-Threat.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/AI-Built-Paper-Claims-New-Method-for-Bitcoins-Elliptic-Curve-Keys-Author-Sees-No-Practical-Threat.jpg",
+      "image_checked_at": "2026-12-16T22:10:56+00:00"
     },
     {
       "id": "0de0450adcfe75137e46",
@@ -848,7 +1025,7 @@
       "published_at": "2026-12-16T16:24:15+00:00",
       "summary": "Investors are bracing for potential interest rate hikes in the UK and Japan this week, alongside renewed US-China trade tensions heading into 2027.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9ZPZVE7DED0HDMVZXDX5VA9/analysic-analytics-coat-of-arms-red-bear-bitcoin-1.jpg"
     },
     {
@@ -868,7 +1045,7 @@
       "published_at": "2026-12-16T16:18:09+00:00",
       "summary": "Bitcoin is back near its December lows as ETF withdrawals mount and traders brace for rate hikes. A break below support could put $40,000 within reach before the year ends.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/crypto-trading-decrypt-style-01-gID_7.png"
     },
     {
@@ -887,7 +1064,7 @@
       "published_at": "2026-12-16T16:01:47+00:00",
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/38b95887c36694f1eb6785def8e9fef7464fc126-7680x4320.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -906,7 +1083,7 @@
       "published_at": "2026-12-16T16:00:00+00:00",
       "summary": "Anthropic pre-IPO perpetuals traded within 0.2% of the stock’s opening price in the last minute before its first trade, closer than SpaceX’s perpetuals came. Martin Gaspar of FalconX traces how these markets have matured since May and why trading keeps growing after the listing.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/401bfec40039dbd71d0f355d9682b235969fc70b-6808x4539.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -925,9 +1102,9 @@
       "published_at": "2026-12-16T14:58:00+00:00",
       "summary": "Bitcoin Magazine Coinbase Launches 11 Tokens Tracking BlackRock’s IBIT and Other iShares ETFs on Base Coinbase added 11 tokens referencing BlackRock’s iShares ETFs to its tokenized stock lineup on Base, each backed by an ETF share in custody, and said its tokenized stocks have passed $11 billion in trading volume since August. This post Coinbase Launches 11 Tokens Tracking BlackRock’s IBIT and Other iShares ETFs on Base first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:56+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Coinbase-Gives-1-Million-to-Localhost-Research-for-Quantum-Resistant-Bitcoin-Signatures.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Coinbase-Gives-1-Million-to-Localhost-Research-for-Quantum-Resistant-Bitcoin-Signatures.jpg",
+      "image_checked_at": "2026-12-16T22:10:56+00:00"
     },
     {
       "id": "2b2dd75ecdf19d32fdb6",
@@ -945,16 +1122,13 @@
       "published_at": "2026-12-16T14:16:01+00:00",
       "summary": "Bitcoin Magazine Dutch Senate Passes Tax on Unrealized Crypto Gains From 2029 The Dutch Senate passed a new Box 3 wealth tax system that taxes bitcoin held in a personal wallet on its yearly change in value from 2029, while a switch to taxing gains at sale from 2030 needs a new bill. This post Dutch Senate Passes Tax on Unrealized Crypto Gains From 2029 first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "story_group_id": "fb2ff6b5c447ce9b",
       "story_group_size": 2,
-      "coverage_growth_sources": [
-        "Bitcoin Magazine",
-        "Cointelegraph"
-      ],
-      "coverage_growth_count": 2,
-      "image_checked_at": "2026-12-16T22:10:56+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Pics-57.jpg"
+      "coverage_growth_sources": [],
+      "coverage_growth_count": 0,
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Pics-57.jpg",
+      "image_checked_at": "2026-12-16T22:10:56+00:00"
     },
     {
       "id": "088f4b503954130c2f94",
@@ -972,9 +1146,9 @@
       "published_at": "2026-12-16T14:07:18+00:00",
       "summary": "Bitcoin Magazine Bitcoin Price Falls Near $43,000 as ETF Outflows Continue The bitcoin price fell to $43,359.64 at 4:18 a.m. ET Wednesday, breaking below Tuesday’s overnight low of $43,628.88, as spot bitcoin ETFs lost $250.8 million on Tuesday, their fourth straight day of withdrawals. This post Bitcoin Price Falls Near $43,000 as ETF Outflows Continue first appeared on Bitcoin Magazine and is written by Micah Zimmerman .",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_checked_at": "2026-12-16T22:10:56+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Bitcoin-Price-Crashes-Below-50000-for-First-Time-Since-2024.jpg"
+      "collected_at": "2026-12-17T02:21:11+00:00",
+      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/Bitcoin-Price-Crashes-Below-50000-for-First-Time-Since-2024.jpg",
+      "image_checked_at": "2026-12-16T22:10:56+00:00"
     },
     {
       "id": "ac0016863f94407bcbb3",
@@ -992,28 +1166,8 @@
       "published_at": "2026-12-16T14:00:00+00:00",
       "summary": "Failed rallies and a 68% drop mirror 2018 and 2022, while the sellers, the new owners and December's encryption scare point to a market further along than it looks, argues Onramp Chief Strategy Officer Brian Cubellis.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/ae43cbfb354d5d9605dba1824a2ec35e344be24e-6128x4085.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
-    },
-    {
-      "id": "458fdcffb7b7b6a29641",
-      "title": "Here’s what happened in crypto today",
-      "url": "https://cointelegraph.com/news/what-happened-in-crypto-today",
-      "source_id": "cointelegraph",
-      "source_name": "Cointelegraph",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "blockchain",
-        "security",
-        "regulation"
-      ],
-      "published_at": "2026-12-16T13:44:09+00:00",
-      "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
-      "image_url": "https://s3-images.ctmedia.io/media/article-covers/article-covers-110589-what-happened-in-crypto-today.jpg"
     },
     {
       "id": "ff4d64e0bb3df20443c6",
@@ -1032,7 +1186,7 @@
       "published_at": "2026-12-16T13:15:00+00:00",
       "summary": "Ethereum’s staking exit queue reaches 1.52 million ETH as Figment says the Glamsterdam upgrade could cut exit waits from 26 days to about a week.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9ZAD2ERRQ2BQ0TP4C934GC3/hi-how-to-stake-ethereum-eth-7-steps-to-start-earning-rewards.jpg"
     },
     {
@@ -1051,7 +1205,7 @@
       "published_at": "2026-12-16T13:13:29+00:00",
       "summary": "Investigators examined 17 prediction markets handling $185.7 billion in global volume, blocking access to multiple related websites.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/fdbe373e14af3c2b56aa1fabe31d9e28e97d2801-5646x3911.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1071,7 +1225,7 @@
       "published_at": "2026-12-16T13:05:34+00:00",
       "summary": "A proposed classical algorithm offers no practical shortcut to recovering Bitcoin private keys but could challenge long-standing security assumptions.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9ZCFGTGJ66RY49229JVJSMN/hi-can-quantum-computers-mine-bitcoin-faster.jpg"
     },
     {
@@ -1091,7 +1245,7 @@
       "published_at": "2026-12-16T13:01:02+00:00",
       "summary": "The exchange is adding Coinbase-issued tokens tied to 11 iShares funds—spanning Treasuries, gold and international equities—letting eligible non-U.S. investors trade diversified exposure permissionlessly.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/Brian-Armstrong-coinbase-wikimedia-decrypt-style-gID_7.png"
     },
     {
@@ -1110,7 +1264,7 @@
       "published_at": "2026-12-16T13:00:00+00:00",
       "summary": "Coinbase is rolling out tokens backed by 11 BlackRock ETFs, giving investors access to a broader range of assets through blockchain-based markets.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/26cc03f1fcde435550e8c780b6b3c3763037444e-3840x2160.png?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1129,7 +1283,7 @@
       "published_at": "2026-12-16T12:21:44+00:00",
       "summary": "Your day-ahead look for Dec. 16, 2026",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/da466ea919b25cdcf0cf375d20ff432d9c2a41cb-1600x900.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1148,7 +1302,7 @@
       "published_at": "2026-12-16T12:01:03+00:00",
       "summary": "The Nasdaq gained nearly 2%, helping bitcoin climb nearly 3% from session lows.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_checked_at": "2026-12-16T13:29:22+00:00"
     },
     {
@@ -1167,7 +1321,7 @@
       "published_at": "2026-12-16T11:05:11+00:00",
       "summary": "China's 10-year yield has hit a record low, sharply diverging from elevated U.S. yields. But that's not necessarily positive for markets.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/8b075d099e598ae6a929e4d56c9a2336b815d242-4709x3143.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1186,7 +1340,7 @@
       "published_at": "2026-12-16T10:45:46+00:00",
       "summary": "A classic Dow Theory sell signal just fired and the Fed's rate-hike plans could make it worse, according to one analyst.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/13c77a3ee445a57488ceb1448b4eb137028eac1c-1344x756.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1206,7 +1360,7 @@
       "published_at": "2026-12-16T10:26:07+00:00",
       "summary": "The proposal is part of a November governance overhaul that removed the ZKsync Guardians and transferred their veto powers to the ZKsync Foundation.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9Z38KGDG022TNJQP326JRNK/hi-blockchain-based-voting-systems-have-potential-despite-security-concerns.jpg"
     },
     {
@@ -1226,7 +1380,7 @@
       "published_at": "2026-12-16T10:05:34+00:00",
       "summary": "Strategy is weighing a more cautious approach to preferred stock sales after issuing 75.3 million STRC shares in the first half of 2026.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9YZ6KK2H7PJKSZ2YEY3JA0M/11111111-2.png"
     },
     {
@@ -1246,7 +1400,7 @@
       "published_at": "2026-12-16T08:43:09+00:00",
       "summary": "Bitcoin trades near $44,000 after the Crypto Fear & Greed Index matched its record low, with analysts weighing a potential market bottom.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9YTJGGNB3YX44HJRSSBEQG6/hi-what-bitcoins-funding-rate-really-tells-you-1.jpg"
     },
     {
@@ -1266,7 +1420,7 @@
       "published_at": "2026-12-16T08:07:29+00:00",
       "summary": "The foundation urged node operators to install Zebra 8.0.0 before Thursday’s NU8 upgrade, which will also halt new deposits into Sapling.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M1XWJSJ8XM9PBWB2HGFX3KCS/zcash-rally-etf-grayscale-privacy-coins.jpg"
     },
     {
@@ -1286,7 +1440,7 @@
       "published_at": "2026-12-16T04:32:00+00:00",
       "summary": "The crypto industry’s push toward quantum resistance could also be shaped by what Relm’s CEO calls the “invisible hand of progress” — the availability of insurance coverage.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9SAJE04G4XHFQ9EKTKW7KXN/hi-teardrop-attacks-in-crypto-what-they-are-and-how-to-stop-them.jpg"
     },
     {
@@ -1306,7 +1460,7 @@
       "published_at": "2026-12-16T03:29:45+00:00",
       "summary": "Turkish news agency İhlas Haber Ajansı listed Sirer’s X handle among accounts allegedly used by suspects to direct users to prediction markets.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9YC1H3CN4X0JFES9TVV899Z/emin-gun-sirer.png"
     },
     {
@@ -1325,7 +1479,7 @@
       "published_at": "2026-12-16T03:20:01+00:00",
       "summary": "Michael Saylor's firm lowered the bitcoin price needed to match its net debt and preferred obligations by 36% since May, unwinding an earlier preferred-stock sale through common share issuance.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/e0604e94083f7ea2aa989414c2358e6db86397d6-1920x1080.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1345,28 +1499,8 @@
       "published_at": "2026-12-16T01:55:33+00:00",
       "summary": "Migrating to specialized post-quantum wallets carries risks, including the possibility of users locking themselves out of their accounts.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9Y8WRA2RA2W42RENSDEAH05/hi-dr-reichentals-digital-future-quantum-computing.jpg"
-    },
-    {
-      "id": "649698057648189cbb51",
-      "title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
-      "url": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe",
-      "source_id": "bitcoin-magazine",
-      "source_name": "Bitcoin Magazine",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "bitcoin",
-        "regulation"
-      ],
-      "published_at": "2026-12-15T23:00:52+00:00",
-      "summary": "&#9654; Bitcoin Magazine Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe Yale cryptographer and Espresso Systems CEO Ben Fisch reveals how to make Bitcoin quantum-safe today by adding a second lock with no consensus change. This post Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe-kTTWptGhRzI.jpg",
-      "image_checked_at": "2026-12-16T02:15:52+00:00"
     },
     {
       "id": "521463e0c56029d28057",
@@ -1385,7 +1519,7 @@
       "published_at": "2026-12-15T22:32:00+00:00",
       "summary": "The popular streamer is building a Roblox game by yelling at AI agents, threatening to fire them, and throwing money at them. Welcome to rage coding.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/Streamer-em-Estilo-Quadrinhos-Pop-Art-gID_7.png"
     },
     {
@@ -1405,7 +1539,7 @@
       "published_at": "2026-12-15T22:02:20+00:00",
       "summary": "The record movement of early Bitcoin holdings comes amid a broader migration of coins to addresses with reduced exposure to potential cryptographic attacks.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XNW2T14TR0GZQWCXKM58TK/to-the-moon-crypto-bitcoin.jpg"
     },
     {
@@ -1425,7 +1559,7 @@
       "published_at": "2026-12-15T21:47:40+00:00",
       "summary": "The regulatory relief could open new trading and settlement channels for the $16 trillion US ETF industry without requiring issuers to create separate funds.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XG0QYEBFZGMX2DMHA0TF9W/hi-why-weisdomtree-needs-a-stablecoin-1.png"
     },
     {
@@ -1444,7 +1578,7 @@
       "published_at": "2026-12-15T21:19:08+00:00",
       "summary": "Experts at a roundtable on 24/7 derivatives trading suggested only a limited range of products is likely ready to join the digital assets sector in nonstop activity.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/ba52f7bccf2ae307a3c4c7efe5945ed295f5380d-4032x2268.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1464,28 +1598,8 @@
       "published_at": "2026-12-15T21:10:26+00:00",
       "summary": "Risk adviser LlamaRisk wants to halt new borrowing of four tokens, including LINK and GNO, across several Aave markets to limit exposure to bad debt.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XKB1FTQA2Y3RP924NCJ48P/round-table-negotiation-regulation-aave.jpg"
-    },
-    {
-      "id": "ea4c9c5ccadcfef44764",
-      "title": "StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027",
-      "url": "https://bitcoinmagazine.com/videos/stonexs-mark-palmer-mstr-435-buy-rating-intact-sees-significant-rebound-in-2027",
-      "source_id": "bitcoin-magazine",
-      "source_name": "Bitcoin Magazine",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "bitcoin",
-        "regulation"
-      ],
-      "published_at": "2026-12-15T21:00:14+00:00",
-      "summary": "&#9654; Bitcoin Magazine StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027 StoneX senior analyst Mark Palmer keeps his $435 Strategy (MSTR) price target intact despite AI hacking and quantum fears, calling for a \"significant rebound\" in 2027. This post StoneX’s Mark Palmer: MSTR $435 BUY Rating Intact — Sees “Significant Rebound” in 2027 first appeared on Bitcoin Magazine and is written by Patrick Green .",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_url": "https://bitcoinmagazine.com/wp-content/uploads/2026/12/stonexs-mark-palmer-mstr-435-buy-rating-intact-sees-significant-rebound-in-2027-xIVchAqL6ss.jpg",
-      "image_checked_at": "2026-12-16T02:15:52+00:00"
     },
     {
       "id": "ba0ce9e2a7f0af3f8326",
@@ -1504,7 +1618,7 @@
       "published_at": "2026-12-15T20:46:03+00:00",
       "summary": "The Zcash Foundation released Zebra 8.0.0, setting the stage for Thursday's network upgrade, which introduces quantum-resistant signatures for transparent payments and begins retiring the cryptocurrency's older Sapling shielded privacy pool.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/10/zcash-gID_7.jpg"
     },
     {
@@ -1524,7 +1638,7 @@
       "published_at": "2026-12-15T20:44:48+00:00",
       "summary": "Stablecoin issuers would gain access to central bank liquidity but face a $51.3 billion issuance cap and restrictions on income from reserves.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XGRRP6GN64XH04RTCZYX8X/bank-of-england-backdrop.png"
     },
     {
@@ -1544,7 +1658,7 @@
       "published_at": "2026-12-15T20:26:28+00:00",
       "summary": "The chipmaker's retreat puts billions of dollars in potential sales in question, just days before Commerce Secretary Howard Lutnick faces lawmakers over Washington's handling of restrictions on advanced AI chips.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/11/jensen-huang-nvidia-decrypt-style-05-gID_7.jpg"
     },
     {
@@ -1564,7 +1678,7 @@
       "published_at": "2026-12-15T19:16:03+00:00",
       "summary": "Anthropic shares hit a fresh high after securing a 15-year lease in Sydney, as bullish Wall Street forecasts and growing computing demand fuel the AI company's post-IPO stock rally.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/06/decrypt-style-anthropic-dario-amodei-2-gID_7.png"
     },
     {
@@ -1584,7 +1698,7 @@
       "published_at": "2026-12-15T19:10:43+00:00",
       "summary": "The Glamsterdam upgrade could increase daily withdrawal capacity more than fivefold, as analysts weigh the potential impact on Ether’s price.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XBHTBG27V5J82PSB79CA0S/hi-ethereums-fusaka-upgrade-set-for-november-what-you-need-to-know.jpg"
     },
     {
@@ -1604,7 +1718,7 @@
       "published_at": "2026-12-15T18:46:03+00:00",
       "summary": "The first-of-its-kind no-action letter lets a single 1940 Act fund issue shares in both conventional and tokenized form, convertible one-for-one, with the token serving as the actual fund share.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/crypto-trading-decrypt-style-03-gID_7.png"
     },
     {
@@ -1624,7 +1738,7 @@
       "published_at": "2026-12-15T18:19:39+00:00",
       "summary": "A new 40% reserve concentration limit could steer Circle toward higher-yielding Treasurys while eroding one of SoFi’s competitive advantages as a bank.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9X7YSAKQT3DAWFY0D4A6B4J/hi-others-are-making-a-push-to-build-crypto-infrastructure-as-stablecoin-expands-distribution.jpg"
     },
     {
@@ -1644,7 +1758,7 @@
       "published_at": "2026-12-15T18:16:03+00:00",
       "summary": "Head of investor relations CJ Jain said on a podcast that Strategy sold too much Stretch preferred stock during early-2026's enthusiasm, a rare admission of error from the Bitcoin treasury giant.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/strategy-logo-x-twitter-2-gID_7.png"
     },
     {
@@ -1664,7 +1778,7 @@
       "published_at": "2026-12-15T18:03:32+00:00",
       "summary": "Bitcoin fell nearly 4% as US producer prices declined less than expected, keeping a January Fed rate hike in focus.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M1Y8ZNSF5WMPGFQ1661WSGAG/hi-why-bitcoin-treasury-stocks-fall-faster-than-the-assets-they-hold-2.jpg"
     },
     {
@@ -1683,7 +1797,7 @@
       "published_at": "2026-12-15T17:43:48+00:00",
       "summary": "The SEC staff's no-action letter could provide a blueprint for other asset managers looking to issue blockchain-based shares within regulated ETFs.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/2a2c6916605bafe81e688286a284650877fbdff1-1920x1080.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1703,7 +1817,7 @@
       "published_at": "2026-12-15T17:38:26+00:00",
       "summary": "The tech giant is ending two developer-facing services four years after establishing a dedicated digital assets team to attract crypto businesses.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9X9WDN2FSV4A3A8EFB1X4B4/google-cloud.jpg"
     },
     {
@@ -1722,7 +1836,7 @@
       "published_at": "2026-12-15T17:35:46+00:00",
       "summary": "In a hearing, Elizabeth Warren questioned the OCC chief over his agency's decision to give a banking charter to the president's crypto business.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/1921453d5cac9fb76eaadac36fd2136b6d702bd0-3796x2133.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1742,7 +1856,7 @@
       "published_at": "2026-12-15T17:29:27+00:00",
       "summary": "Anthropic's stock unlock and Nvidia's leadership drama drove trading on Decrypt, as Bitcoin and Ethereum edged higher and NEAR slid.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/most-traded-assets-on-decrypt-gID_7.png"
     },
     {
@@ -1762,7 +1876,7 @@
       "published_at": "2026-12-15T17:15:36+00:00",
       "summary": "Bitcoin is approaching a historically important support zone, but stubborn inflation and a strong bearish trend could complicate any recovery.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/10/bitcoin-dollar-decrypt-style-gID_7.jpg"
     },
     {
@@ -1781,7 +1895,7 @@
       "published_at": "2026-12-15T17:03:53+00:00",
       "summary": "The disclosure comes as Gemini shares touched a record low of $1.08, down nearly 98% from their September 2025 peak.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/f93a68faff56e9b07fbb81cf8ad37ba84d47c186-4920x2768.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1801,7 +1915,7 @@
       "published_at": "2026-12-15T15:54:09+00:00",
       "summary": "The hardware wallet maker said a bias in how its OS generated random numbers could let attackers recover private keys from public signatures.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/06/ledger-nano-s-plus-decrypt-style-gID_7.jpg"
     },
     {
@@ -1820,7 +1934,7 @@
       "published_at": "2026-12-15T14:55:50+00:00",
       "summary": "Strategy has been forced to sell its common stock to defend STRC, while bitcoin purchases have slowed to a trickle.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/3a6393eb4ae1f1db4ef1caec0023161c16707226-6000x3376.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1840,7 +1954,7 @@
       "published_at": "2026-12-15T14:01:02+00:00",
       "summary": "Even excluding Binance, losses rose by a third, CertiK said, as attackers targeted the signing systems and devices surrounding the code.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/07/Hacker-hack-decrypt-style-04-gID_7.jpg"
     },
     {
@@ -1859,7 +1973,7 @@
       "published_at": "2026-12-15T14:00:00+00:00",
       "summary": "Fighting crime is important, but sacrificing the principles that make this country great is not the way to do it, writes CATO Institute’s Nicholas Anthony.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/9402c02aa8a2552440d3948b9a51fa7e66d452cd-7000x4000.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1879,7 +1993,7 @@
       "published_at": "2026-12-15T13:38:39+00:00",
       "summary": "The 20-year-old looksmaxxing streamer just earned Nic Carter's endorsement for his Bitcoin knowledge. Is this how Gen Z gets into crypto?",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/braden-eric-peters-clavicular-decrypt-style-gID_7.jpg"
     },
     {
@@ -1899,7 +2013,7 @@
       "published_at": "2026-12-15T13:30:00+00:00",
       "summary": "Bybit CEO Ben Zhou says upcoming AI listings could prolong crypto’s slump, but AI agents could also create new demand for cryptocurrency payments.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9XSR2FT6SXTJQ08TF9N7P67/bybit-runner-artwork.png"
     },
     {
@@ -1919,7 +2033,7 @@
       "published_at": "2026-12-15T13:17:47+00:00",
       "summary": "Hong Kong’s new wholesale CBDC payment system supports after-hours derivatives trading ahead of a planned 75-minute session extension in March 2027.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9WVNVSCCY2ACP4VPD2PVWXY/coin-with-cbdc.png"
     },
     {
@@ -1938,7 +2052,7 @@
       "published_at": "2026-12-15T13:03:45+00:00",
       "summary": "Kraken’s parent Payward sold its Class B units in NCTK Sponsor for $8,333, stepping back from KRAKacquisition Corp (KRAQ).",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/8c2d1d6c9e47c3db1e4becaf1739fb8dce590d3b-3600x2400.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1958,7 +2072,7 @@
       "published_at": "2026-12-15T12:49:58+00:00",
       "summary": "Ledger revealed that a programming error produced predictable values used in digital signatures, allowing attackers to potentially recover private keys.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/10/01M4GRGXKMAHZKV9E9CX9KV3TA/cover-42a2e0df9fac2bb5.jpg"
     },
     {
@@ -1977,7 +2091,7 @@
       "published_at": "2026-12-15T12:15:00+00:00",
       "summary": "Your day-ahead look for Dec. 15, 2026",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/9b817a5eaf29fda70004ae3eee031475764e3ab2-1500x996.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -1997,7 +2111,7 @@
       "published_at": "2026-12-15T11:50:46+00:00",
       "summary": "Ethereum's co-founder said 128-bit security may not be future-proof as AI advances, and the network should eventually upgrade.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/Ethereum-Vitalik-Buterin-decrypt-style-decrypt-source-01-gID_7.png"
     },
     {
@@ -2017,28 +2131,8 @@
       "published_at": "2026-12-15T11:39:06+00:00",
       "summary": "France’s central bank and Euroclear have launched infrastructure for tokenized commercial paper, with eight issuers expected to join the first wave.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M31SZBB8Q9BGS5MAPPJDRVD8/hi-the-digital-token-how-it-will-impact-the-current-financial-system-ecb-2.jpg"
-    },
-    {
-      "id": "6da6afc0c940db28d9d8",
-      "title": "Perpetuals targets perps trading losses with mandatory stop-loss contracts",
-      "url": "https://cointelegraph.com/news/perpetuals-crypto-trading-losses-with-mandatory-stop-loss-contracts",
-      "source_id": "cointelegraph",
-      "source_name": "Cointelegraph",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "blockchain",
-        "security",
-        "regulation"
-      ],
-      "published_at": "2026-12-15T11:30:00+00:00",
-      "summary": "The company’s launch of barrier options in Europe comes amid increased regulatory scrutiny of leveraged crypto trading.",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
-      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/12/01M9VG4E2GN0K5ZT4VMK1FTD52/sweating-coin-character.png"
     },
     {
       "id": "e60e43b9fc3e0e5b2dbf",
@@ -2057,28 +2151,8 @@
       "published_at": "2026-12-15T11:11:07+00:00",
       "summary": "French prosecutors said the network used fake trading platforms and Polish shell companies, with luxury goods and bank accounts seized.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/crypto-crime-decrypt-style-1-gID_7.png"
-    },
-    {
-      "id": "f201ab9676278696024f",
-      "title": "EU regulator urges crypto users to avoid unauthorized providers",
-      "url": "https://cointelegraph.com/news/esma-urge-avoid-unauthorized-providers-mica",
-      "source_id": "cointelegraph",
-      "source_name": "Cointelegraph",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "blockchain",
-        "security",
-        "regulation"
-      ],
-      "published_at": "2026-12-15T10:57:55+00:00",
-      "summary": "The EU’s securities watchdog is advising crypto users to verify their providers’ MiCA authorization or risk losing access to regulatory protections.",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
-      "image_url": "https://s3-images.ctmedia.io/media/article-covers/2026/09/01M3M2KBZRZGPMFNM6GR5WJ7YC/hi-what-is-mica-markets-in-crypto-assets-regulation-esma-2.jpg"
     },
     {
       "id": "2f262266bdb6b925dc02",
@@ -2096,7 +2170,7 @@
       "published_at": "2026-12-15T10:46:49+00:00",
       "summary": "U.S. producer price data showed some improvement from October, but not enough to shake the Fed from its intention to continue tightening monetary policy.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_checked_at": "2026-12-16T02:15:53+00:00"
     },
     {
@@ -2116,7 +2190,7 @@
       "published_at": "2026-12-15T10:40:27+00:00",
       "summary": "Analysts say a hawkish Fed, a resurgent dollar and rate decisions in Europe and Japan are draining risk appetite, with dip-buyers in no rush.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/07/Bitcoin-decrypt-style-23-gID_7.jpg"
     },
     {
@@ -2135,7 +2209,7 @@
       "published_at": "2026-12-15T10:21:44+00:00",
       "summary": "Amazon and Meta secured longer payment terms as they develop alternatives to Nvidia’s chips and face pressure over rising AI spending.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/693575c5c547ec149e1c707e4ac159476905398f-600x338.png?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -2154,7 +2228,7 @@
       "published_at": "2026-12-15T07:53:16+00:00",
       "summary": "A technique suggested by MIT could help quantum computers overcome the noise that stand in the way of practical machines.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:52+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://cdn.sanity.io/images/s3y3vcno/production/187f2f78a0968486875843529c62ab9f53903018-3840x2160.jpg?fm=jpg&w=800&h=450&crop=focalpoint&fit=clip"
     },
     {
@@ -2174,7 +2248,7 @@
       "published_at": "2026-12-14T22:36:03+00:00",
       "summary": "Clavicular promised to identify Bitcoin’s creator within two weeks. Now the looksmaxxing streamer says he will keep the names secret after a \"family member\" raised concerns about potential harassment.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/Homem-Pensativo-em-Estilo-Pop-Art-gID_7.png"
     },
     {
@@ -2194,7 +2268,7 @@
       "published_at": "2026-12-14T22:09:44+00:00",
       "summary": "Comptroller Jonathan Gould's agency began taking stablecoin charter applications and waivers Monday, giving issuers roughly five weeks to file before the GENIUS Act's January 18 compliance deadline.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/10/jonathan-gould-office-of-the-comptroller-of-the-currency-occ-decrypt-style-gID_7.jpg"
     },
     {
@@ -2214,7 +2288,7 @@
       "published_at": "2026-12-14T20:36:02+00:00",
       "summary": "OpenAI’s new interface lets users operate desktop applications using voice commands, with action speeds up to 26 times faster than ChatGPT’s previous computer-use capabilities, while maintaining similar levels of accuracy.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/04/decrypt-style-openai-logo-gID_7.png"
     },
     {
@@ -2234,7 +2308,7 @@
       "published_at": "2026-12-14T19:36:04+00:00",
       "summary": "The firm added 7,578 ETH to reach 4.99% of supply, leaving it within a week's buy of the 5% cap Tom Lee has vowed to stop at—even as a falling ETH price shrinks the dollar value of its hoard.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/10/tom-lee-decrypt-style-04-gID_7.jpg"
     },
     {
@@ -2254,7 +2328,7 @@
       "published_at": "2026-12-14T19:09:41+00:00",
       "summary": "Anthropic’s CEO told TIME that he talks through big decisions with his horse. Calypso now has a parody account with tens of thousands of followers and a thriving meme ecosystem.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/collage-3840x2160-collage-maker-collagephotoapp.com_-gID_7.png"
     },
     {
@@ -2274,7 +2348,7 @@
       "published_at": "2026-12-14T17:46:03+00:00",
       "summary": "The hardware wallet maker disclosed two more sets of leaked customer records, some dating back to 2021, as third-party security incidents continue to plague the crypto self-custody industry.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/10/trezor-safe-7-decrypt-style-gID_7.jpg"
     },
     {
@@ -2294,7 +2368,7 @@
       "published_at": "2026-12-14T17:21:18+00:00",
       "summary": "The MetaMask CEO told Decrypt that machine intelligence will make crypto usable for the next billion users, starting with its own wallet.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/12/joe-lubin-consensys-decrypt-style-gID_7.jpg"
     },
     {
@@ -2314,7 +2388,7 @@
       "published_at": "2026-12-14T17:06:54+00:00",
       "summary": "Researchers uncovered an AI-assisted hacking campaign targeting dozens of U.S. government agencies, days after Microsoft released a patch for the vulnerability.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/08/crime_hacker-gID_7.png"
     },
     {
@@ -2334,7 +2408,7 @@
       "published_at": "2026-12-14T16:23:12+00:00",
       "summary": "The transfer comes amid a surge in activity from long-dormant Bitcoin wallets, as concerns over advances in artificial intelligence and quantum computing prompt a broader reassessment of the cryptocurrency’s security.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/bitcoin-whale-decrypt-style-01-gID_7.png"
     },
     {
@@ -2354,7 +2428,7 @@
       "published_at": "2026-12-14T13:28:36+00:00",
       "summary": "It also spent $307 million buying back its STRC preferred stock, nearly 13 times as much, and raised its buyback program's cap to $5 billion.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/05/michael-saylor-microstrategy-youtube-gID_7.png"
     },
     {
@@ -2374,7 +2448,7 @@
       "published_at": "2026-12-14T13:03:28+00:00",
       "summary": "Meanwhile, Vitalik continues his “war mode” arc and Bitcoin closed its first green weekly candle in 10 weeks.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/08/crime_hacker-gID_7.png"
     },
     {
@@ -2394,7 +2468,7 @@
       "published_at": "2026-12-14T12:20:45+00:00",
       "summary": "Cybersecurity firm Huntress found three separate malware campaigns using GitHub repos that offered unofficial PC versions of GTA 6.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/11/grand-theft-auto-6-gta-vi-decrypt-style-gID_7.jpg"
     },
     {
@@ -2414,7 +2488,7 @@
       "published_at": "2026-12-14T11:28:37+00:00",
       "summary": "Bitcoin ETFs drew $571 million last week to end six weeks of outflows, though the buying faded as Bitcoin slipped back under $47,000.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/07/Bitcoin-chart-decrypt-style-01-gID_7.png"
     },
     {
@@ -2434,7 +2508,7 @@
       "published_at": "2026-12-14T11:08:52+00:00",
       "summary": "Ethereum's co-founder said banks' power to reverse payments protects users less than people think, and crypto can offer clearer guarantees.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2025/07/Vitalik-Buterin-DecryptStyle3-scaled-gID_7.jpg"
     },
     {
@@ -2454,28 +2528,8 @@
       "published_at": "2026-12-13T15:01:03+00:00",
       "summary": "Hash-based signatures rely only on hash functions to resist quantum attacks. Zcash, Ethereum and Bitcoin developers all want to use them.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://cdn.decrypt.co/wp-content/uploads/2023/11/blockchain-2-gID_1-pID_4.png"
-    },
-    {
-      "id": "1f0e104b5c89d33079a5",
-      "title": "How AI Is Hunting Bugs in Crypto Code and Cryptography",
-      "url": "https://decrypt.co/resources/how-ai-is-hunting-bugs-in-crypto-code-and-cryptography",
-      "source_id": "decrypt",
-      "source_name": "Decrypt",
-      "source_trust": "media",
-      "language": "en",
-      "topics": [
-        "markets",
-        "blockchain",
-        "security",
-        "research"
-      ],
-      "published_at": "2026-12-12T15:01:03+00:00",
-      "summary": "AI models are finding bugs in crypto code and cryptography, a boon for auditors that could also help attackers find weaknesses first.",
-      "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
-      "image_url": "https://cdn.decrypt.co/wp-content/uploads/2026/05/ai-prompt-injection-learn-gID_5-pID_4.png"
     },
     {
       "id": "dd071a80e146fc1bb808",
@@ -2493,7 +2547,7 @@
       "published_at": "2026-12-09T00:00:00+00:00",
       "summary": "Ethereum runs on work most people never see: client software updated for every upgrade, testing that keeps hard forks smooth, and security bugs handled discreetly before anyone can exploit them. Most of it is open source work that serves as a public good: everyone benefits, whether or not they pay...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_bd7336e8ee7dc80bd542b55747692e1d.png"
     },
     {
@@ -2512,7 +2566,7 @@
       "published_at": "2026-12-08T00:00:00+00:00",
       "summary": "Recent cryptanalysis and frontier AI capability developments have substantially increased the urgency of Ethereum reaching post-quantum and post-AI security (PQAI). New information is emerging daily, and EF priorities have shifted accordingly. The direction of travel is clear even if the precise forms of the threats have not emerged. The actions...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_558cc2161e0fdd518bbcc61368cd0368.png"
     },
     {
@@ -2531,7 +2585,7 @@
       "published_at": "2026-12-06T00:00:00+00:00",
       "summary": "This is a security warning about BN254, a curve relied upon by Tornado Cash and other SNARK-based systems across Ethereum and other networks. BN254 should now be treated as insecure, including against classical, non-quantum attackers. Ethereum L1 is not at risk. ETH and tokens held in ordinary wallets are...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-12-06T21:49:53+00:00"
     },
@@ -2550,7 +2604,7 @@
       "published_at": "2026-12-04T15:01:22+00:00",
       "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the Moon, the agency is evaluating new ways to expand the capabilities that keep spacecraft connected to Earth. An analysis of data collected during the Artemis II volunteer tracking campaign shows organizations around the world can successfully track crewed spacecraft traveling beyond [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://www.nasa.gov/wp-content/uploads/2025/09/a2-orion-moon-earth.jpg",
       "image_checked_at": "2026-12-04T16:57:08+00:00"
     },
@@ -2570,7 +2624,7 @@
       "published_at": "2026-12-01T00:00:00+00:00",
       "summary": "Following its activation on Sepolia on October 6, the Glamsterdam network upgrade is now scheduled for the Hoodi testnet. Glamsterdam advances Ethereum's L1 scaling roadmap with enshrined proposer-builder separation, block-level access lists, and changes to gas pricing that better reflect the cost of execution and state growth. This upgrade...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-12-02T05:44:37+00:00"
     },
@@ -2590,7 +2644,7 @@
       "published_at": "2026-11-25T00:00:00+00:00",
       "summary": "Thousands of builders at a global gathering of Ethereum communities and allies building open, secure and verifiable technology. From November 3–6, the Ethereum community gathered at the Jio World Convention Centre (JWCC) in Mumbai for Devcon 8, bringing together developers, researchers, creators, students, and community leaders from India and...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_8ecdef046d526e026f90ca3c38b34c2c.png"
     },
     {
@@ -2608,7 +2662,7 @@
       "published_at": "2026-11-24T19:09:16+00:00",
       "summary": "NASA’s Northrop Grumman Commercial Resupply Services 25 mission, or Northrop Grumman CRS-25, will deliver about 11,000 pounds of science and supplies to the International Space Station. The mission will be the third flight of the company’s Cygnus XL, the larger, more cargo-capable version of the company’s solar-powered spacecraft. The Cygnus XL will launch aboard a [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://www.nasa.gov/wp-content/uploads/2026/11/ntv-ng-crs-25-falcon9-cygnus-overview-2160-dark.png",
       "image_checked_at": "2026-12-09T17:53:55+00:00"
     },
@@ -2628,7 +2682,7 @@
       "published_at": "2026-11-24T00:00:00+00:00",
       "summary": "*This decision is the product of a multi-year effort, with many researchers and engineers inside and outside the EF contributing the ideas, proving breakthroughs, and feedback that got us here—including the Binius authors, the WHIR authors, Angus Gruen, Lev Soukhanov for GKR work, Benedikt Bünz, Ron Rothblum, and William Wang...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-25T00:40:27+00:00"
     },
@@ -2647,7 +2701,7 @@
       "published_at": "2026-11-23T17:23:50+00:00",
       "summary": "NASA is seeking industry partners to develop and test the first nuclear reactor designed to provide electricity on the Moon, a major step toward establishing a sustained human presence on the lunar surface.&#160; Lunar Reactor-1 (LR-1) will be a small fission power system that will generate 20 kilowatts of electricity, enough to power approximately 16 [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://www.nasa.gov/wp-content/uploads/2026/11/srd-fsp-isru02b.jpg",
       "image_checked_at": "2026-11-24T02:53:30+00:00"
     },
@@ -2667,7 +2721,7 @@
       "published_at": "2026-11-23T00:00:00+00:00",
       "summary": "Coming away from Devcon in Mumbai, one thing was clear across client teams, researchers, and the wider Ethereum community: people are ready to take on Ethereum's next major transition. The EF has been planning mitigations to the threat posed by quantum computers to Ethereum's cryptography for several years, but...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-24T02:53:31+00:00"
     },
@@ -2686,7 +2740,7 @@
       "published_at": "2026-11-20T20:46:14+00:00",
       "summary": "Awards to small businesses around the country are addressing some of NASA’s most crucial technology needs for exploration of the Moon and Mars while fueling the U.S. space economy. NASA’s Small Business Innovation Research/Small Business Technology Transfer (SBIR/STTR) program recently selected 302 innovative projects, for a total investment of up to $171 million in seed [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://www.nasa.gov/wp-content/uploads/2026/11/elementium-illustration.png",
       "image_checked_at": "2026-12-09T17:53:55+00:00"
     },
@@ -2705,7 +2759,7 @@
       "published_at": "2026-11-20T05:01:00+00:00",
       "summary": "Tropical Cyclone Xavier launched the basin’s storm season with a bang.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/the-stormy-southwest-pacific--/cyclonexavier_amo_20261116_th.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "image_checked_at": "2026-11-20T09:58:43+00:00"
     },
@@ -2724,7 +2778,7 @@
       "published_at": "2026-11-18T05:01:00+00:00",
       "summary": "A widespread, early-season snowstorm blanketed California’s mountains in white in mid-November 2026.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/sierra-snow-season-spins-up/sierranevada_tmo_20261114_th.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "image_checked_at": "2026-11-18T07:22:30+00:00"
     },
@@ -2743,7 +2797,7 @@
       "published_at": "2026-11-17T22:02:48+00:00",
       "summary": "NASA’s Power to Explore Student Challenge kicked off Tuesday, Nov. 17. The science, engineering, technology, and mathematics (STEM) challenge invites kindergarten through 12th grade students in the United States to learn about space nuclear power systems and illustrate how these nuclear “batteries” could help power their lunar exploration vision. Students are also invited to write […]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://assets.science.nasa.gov/content/dam/science/psd/planetary-science-division/radioisotope-power-systems/power-to-explore-contest/2027-power-to-explore/PTE_2026-2027_X%20-%201200x675-80.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "image_checked_at": "2026-11-17T23:29:36+00:00"
     },
@@ -2763,7 +2817,7 @@
       "published_at": "2026-11-06T00:00:00+00:00",
       "summary": "Glamsterdam, the next update for Ethereum, is currently being tested on testnets. During these tests Chainsecurity has found a few projects that would be vulnerable after Glamsterdam since they rely on certain invariants. These invariants will be broken by EIP-8037 and EIP-8038 which rework how much gas is charged for...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-06T15:53:58+00:00"
     },
@@ -2782,7 +2836,7 @@
       "published_at": "2026-11-04T18:00:02+00:00",
       "summary": "NASA selected three companies on Wednesday to perform work to develop Ka-band space relay capability concepts that are compatible with current missions in space, ensuring service continuity for existing spacecraft without requiring modifications to their onboard systems. Through this work, NASA will aim to acquire end-to-end solutions that include space, ground, launch, operations, and integration [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://www.nasa.gov/wp-content/uploads/2022/02/nasa_meatball_large.jpg",
       "image_checked_at": "2026-11-04T19:43:01+00:00"
     },
@@ -2801,7 +2855,7 @@
       "published_at": "2026-11-04T16:52:43+00:00",
       "summary": "NASA successfully demonstrated technology designed to help spacecraft autonomously navigate to safe landing sites on the Moon and on other planets. An Alta-X drone equipped with the agency’s Safe and Precise Landing – Integrated Capabilities Evolution (SPLICE) guidance, navigation, and control payload completed simulated lunar descent and landing maneuvers Aug. 27. The flight took place [&#8230;]",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://images-assets.nasa.gov/image/AFRC2026-0152-30/AFRC2026-0152-30~large.jpg",
       "image_checked_at": "2026-11-09T20:42:40+00:00"
     },
@@ -2820,7 +2874,7 @@
       "published_at": "2026-11-03T05:01:00+00:00",
       "summary": "Super Typhoon In-fa developed an unusually large eye, and the remnants of Typhoon Champi transitioned into an extratropical storm that targeted Alaska.",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:11+00:00",
       "image_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/iotd/2026/the-pacific's-busy-storm-season/storminfa_epic_20261029_th.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg",
       "image_checked_at": "2026-11-03T06:43:54+00:00"
     },
@@ -2840,7 +2894,7 @@
       "published_at": "2026-11-03T00:00:00+00:00",
       "summary": "Public services increasingly rely on digital systems that enable institutions to collaborate across organizational and national boundaries. Such cooperation may involve government agencies verifying documents issued by other authorities, or humanitarian organizations coordinating assistance while safeguarding sensitive personal information. Yet technical interoperability alone does not resolve a more fundamental question:...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_d1805a5e41e5b947df38abbec662b443.jpg"
     },
     {
@@ -2859,7 +2913,7 @@
       "published_at": "2026-10-22T00:00:00+00:00",
       "summary": "The Glamsterdam upgrade on Hoodi, previously scheduled for October 26, 2026 at 17:42:48 UTC (epoch 132,352), has been postponed. A new activation date has not been set. This update supersedes the schedule and activation instructions in the Hoodi testnet announcement....",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T18:54:57+00:00"
     },
@@ -2879,7 +2933,7 @@
       "published_at": "2026-10-16T00:00:00+00:00",
       "summary": "Update — October 22, 2026: The October 26 Hoodi activation has been postponed, including the scheduled gas-limit increase to 200M. The schedule and activation instructions below have been superseded. See Glamsterdam on Hoodi Postponed for details and operator guidance. Following its activation on Sepolia on October 6, the Glamsterdam...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T18:54:58+00:00"
     },
@@ -2899,7 +2953,7 @@
       "published_at": "2026-10-05T00:00:00+00:00",
       "summary": "The Ethereum Foundation's Trillion Dollar Security initiative has identified blind signing and transaction uncertainty as a user experience risk, and is exploring native transaction assertions as a next step to enforce a transaction’s final outcome, alongside Clear Signing. This post covers why a valid signature doesn't always guarantee the...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/accesslayer2.png"
     },
     {
@@ -2918,7 +2972,7 @@
       "published_at": "2026-10-01T00:00:00+00:00",
       "summary": "tl;dr: zkAPI lets you pay for a metered API without being known. Deposit credits into an Ethereum vault once, then authorize bounded usage with zero-knowledge proofs instead of an identity. The provider sees the requests, and the payment layer sees the spend. Neither learns the link between them. The...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/accesslayer.png"
     },
     {
@@ -2937,7 +2991,7 @@
       "published_at": "2026-09-28T00:00:00+00:00",
       "summary": "Glamsterdam follows the Fusaka upgrade, advancing Ethereum's L1 scaling roadmap with enshrined proposer-builder separation, block-level access lists, and changes to gas pricing that better reflect the cost of execution and state growth. The Glamsterdam network upgrade is scheduled to activate on Sepolia at epoch 353,024, slot 11,296,768 (October 6,...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -2957,7 +3011,7 @@
       "published_at": "2026-09-09T00:00:00+00:00",
       "summary": "Every year since January 2019, teams from the Ethereum Foundation have spent an afternoon or two on r/ethereum answering questions from the community. The format hasn’t really changed: one thread, technical debates, detailed explanations, and community members asking whatever is on their mind. By now it is a tradition, and...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/protocol-post-3.png"
     },
     {
@@ -2976,7 +3030,7 @@
       "published_at": "2026-09-07T00:00:00+00:00",
       "summary": "This is the EF Protocol cluster’s tier list for Hegotá. We evaluated the 62 EIPs proposed for inclusion, each with a tier and a short note on the grade. It is the first time the cluster has published one unified view rather than per-team opinions. Geth, of course, being...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/protocol-post-1.png"
     },
     {
@@ -2995,7 +3049,7 @@
       "published_at": "2026-09-07T00:00:00+00:00",
       "summary": "In May, the Protocol cluster welcomed a trio of new cluster coordinators and promised updates to follow. After months of settling in and aligning with contributors cluster-wide, across the EF and across the Ethereum ecosystem, we are now happy to share Protocol's priorities: what Protocol is for, the commitments...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/protocol-post-2.png"
     },
     {
@@ -3014,7 +3068,7 @@
       "published_at": "2026-08-24T00:00:00+00:00",
       "summary": "...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_558cc2161e0fdd518bbcc61368cd0368.png"
     },
     {
@@ -3033,7 +3087,7 @@
       "published_at": "2026-08-20T00:00:00+00:00",
       "summary": "better.codes, an open autoresearch challenge built by the Ethereum Foundation Formal Verification team in collaboration with Yukon and zkSecurity, is now live. better.codes takes a self-contained problem from the Proximity Prize research, formalized in Lean, and puts its soundness bound on a public leaderboard that anyone can push forward....",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -3053,7 +3107,7 @@
       "published_at": "2026-08-18T00:00:00+00:00",
       "summary": "Q2 2026 carried forward our focus on advancing Ethereum’s resilience and capabilities, supporting key work in zero-knowledge proofs, client diversity, formal verification, and open-source tooling. See the list below of the projects and ecosystem efforts supported this quarter as builders build and strengthen the network. Explore the full list...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_fd63dc334e72e1c2885cb7969adc1faf.jpg"
     },
     {
@@ -3072,7 +3126,7 @@
       "published_at": "2026-08-17T00:00:00+00:00",
       "summary": "tl;dr: Meet Platåberget: Glamsterdam's (Gloas + Amsterdam) early testing ground open to public participation. This upgrade comes with breaking changes for application developers. Notably, any tool that relies on a hardcapped maximum gas limit (think wallets, indexers and gas estimators) will break and needs to be updated. Please use this...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/posts/2026/plataberget.webp"
     },
     {
@@ -3091,7 +3145,7 @@
       "published_at": "2026-08-05T00:00:00+00:00",
       "summary": "The Ethereum Foundation’s Trillion Dollar Security (1TS) initiative is proud to announce a grant allocation to Freedom of the Press Foundation (FPF) to support the continued development of WEBCAT. WEBCAT is an open source tool that lets browsers verify that code served by an enrolled website matches what its developers...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -3111,7 +3165,7 @@
       "published_at": "2026-07-29T00:00:00+00:00",
       "summary": "We are pleased to share that pcaversaccio (pc) has joined the Ethereum Foundation Board. pc is a long time contributor to the Ethereum ecosystem, a co-founder and lead of SEAL 911, and has been a member of the EF's Silviculture Society, which provides informal counsel to EF aimed at...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_1b9690e36ff9d806d7645288a806e10e.png"
     },
     {
@@ -3130,7 +3184,7 @@
       "published_at": "2026-07-14T00:00:00+00:00",
       "summary": "Devcon 8 tickets are live! 🇮🇳 This November, the Ethereum community will gather in Mumbai for a more focused and intimate Devcon. Devcon gathers minds from across Ethereum and beyond: builders, researchers, maintainers, organizers, and anyone curious about the future of open technology. Across four days, you can...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_8ecdef046d526e026f90ca3c38b34c2c.png"
     },
     {
@@ -3149,7 +3203,7 @@
       "published_at": "2026-07-09T00:00:00+00:00",
       "summary": "Notes from the Ethereum Foundation's Protocol Security team on running coordinated AI agents against real protocol code, including how we organize the work, what holds up under scrutiny, and what client teams and security researchers can take from it. This post stands on its own; later posts will go deeper...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_1308f6baa08e4ef93223642f77ca329f.jpg"
     },
     {
@@ -3168,7 +3222,7 @@
       "published_at": "2026-07-01T00:00:00+00:00",
       "summary": "Current global shifts clearly signal a critical need for shared, neutral digital public infrastructure outside the control of any single centralized actor. As a public, programmable network designed to operate without reliance on any single party, Ethereum was built to address precisely these needs. Today, the Ethereum Foundation Global...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_8584695c96f9a8856689d22eed9cec78.png"
     },
     {
@@ -3187,7 +3241,7 @@
       "published_at": "2026-06-23T00:00:00+00:00",
       "summary": "Today, the EF is changing shape, concluding a months-long process of reorganization as part of the implementation of the Mandate and the Treasury Management Policy. We come out of this process with the structure, activities, and people necessary for execution on the critical tasks ahead of us, but also...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_558cc2161e0fdd518bbcc61368cd0368.png"
     },
     {
@@ -3206,7 +3260,7 @@
       "published_at": "2026-05-12T00:00:00+00:00",
       "summary": "An Ethereum Working Group consisting of wallet developers, security firms and the Ethereum Foundation’s Trillion Dollar Security Initiative today launched an open standard designed to end blind signing — a structural flaw that has contributed to billions in user losses, including the Bybit hack. Ethereum Foundation’s Trillion Dollar Security Initiative...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -3226,7 +3280,7 @@
       "published_at": "2026-05-11T00:00:00+00:00",
       "summary": "A semi-regular gathering of Ethereum core devs from various client teams, or interop, recently took place in Svalbard, Norway. Over the week-long event, teams focused on hardening and preparation for the next upgrade, Glamsterdam. Several important milestones came out of the week, including: 200M gas limit floor established:...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_270c7c873d5994bd4e47958030e3599c.png"
     },
     {
@@ -3245,7 +3299,7 @@
       "published_at": "2026-05-02T00:00:00+00:00",
       "summary": "This past week, just over 100 Ethereum core contributors gathered above the Arctic Circle — in Longyearbyen, Svalbard — for the Soldøgn Interop: a week of intense work on the Glamsterdam network upgrade. Soldøgn followed last year's Berlinterop, but returned to the format used by Amphora 🏺, [Edelweiss 🏔️](https://blog.ethereum.org/2023/02/07/edelweiss-interop-recap...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://notes.ethereum.org/_uploads/B17NArz0Zg.jpg"
     },
     {
@@ -3264,7 +3318,7 @@
       "published_at": "2026-04-30T00:00:00+00:00",
       "summary": "TL;DR: 📝 Applications for EPF7 are open until May 13 🔎 Review the program details for EPF7 🎙️ An introductory town hall will be held on May 6 at 1500 UTC We are excited to announce that applications are now open for the seventh cohort of the [Ethereum...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_c50eca66747ace2cabf26db67a00de83.png"
     },
     {
@@ -3283,7 +3337,7 @@
       "published_at": "2026-04-29T00:00:00+00:00",
       "summary": "Q1 2026 continued our focus on strengthening Ethereum’s foundations, with sustained investment in core domains like cryptography, zero-knowledge proofs, security, and protocol research. See the list below of the projects and ecosystem efforts we supported this quarter as builders advance critical infrastructure, tools, and research across the network. Explore...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_fd63dc334e72e1c2885cb7969adc1faf.jpg"
     },
     {
@@ -3302,7 +3356,7 @@
       "published_at": "2026-04-16T00:00:00+00:00",
       "summary": "In late 2024, the Ethereum Foundation, together with Secureum, The Red Guild, and Security Alliance (SEAL), launched the ETH Rangers Program, an initiative to provide stipends for individuals doing public goods security work in the Ethereum ecosystem. The goal of the program was straightforward: to fund independent efforts that...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -3322,7 +3376,7 @@
       "published_at": "2026-04-10T00:00:00+00:00",
       "summary": "Ethereum's All Core Developer calls can be a lot to keep up with, so this \"Checkpoint\" series aims for periodic high-level updates, depending on what's happening in core development. See the previous update here. !image...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_9a721d102a66685eba4b944119d345f8.jpg"
     },
     {
@@ -3341,7 +3395,7 @@
       "published_at": "2026-03-23T00:00:00+00:00",
       "summary": "*The North Star of the Platform team is for Ethereum to scale as a cohesive system and enable confident adoption by all users. This post is intended to share our perspective on the L1 \\ L2 relationship, the roles of each layer, and how we (as an ecosystem) are leveraging...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_b0065dd9b949a11badbef9a4c8d51aeb.jpg"
     },
     {
@@ -3360,7 +3414,7 @@
       "published_at": "2026-03-13T00:00:00+00:00",
       "summary": "Dearest Friends, Today we are publishing the EF Mandate, a document that serves as part constitution, part manifesto, and part guide for the Ethereum Foundation. It is written primarily for the EF itself: to be clear about what we are here to do, the principles by which we...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_3b3943b70ed8ab0b09f7a3b0328fc98e.png"
     },
     {
@@ -3379,7 +3433,7 @@
       "published_at": "2026-02-27T00:00:00+00:00",
       "summary": "The commons called. It wants a runway. Every so often, in the blockchain world’s usual cycle of funding scares, a team maintaining a widely used open source public good declares mayday. Libp2p is a core infrastructure stack that powers multiple Ethereum clients (among others) and a large part of...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:12+00:00"
     },
@@ -3399,7 +3453,7 @@
       "published_at": "2026-02-24T00:00:00+00:00",
       "summary": "The Ethereum Foundation has begun staking a portion of its treasury, in line with its Treasury Policy announced last year. Approximately 70,000 ETH is being staked with rewards directed back to the EF treasury....",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://blog.ethereum.org/images/eth-org.jpeg",
       "image_checked_at": "2026-11-01T23:34:13+00:00"
     },
@@ -3419,7 +3473,7 @@
       "published_at": "2026-02-23T00:00:00+00:00",
       "summary": "DeFi isn't a speculative bet on the future. It's the inevitable evolution of finance, driven by a fundamental truth: financial autonomy is a right, not a privilege. And it's been a critical driver of Ethereum's growth and adoption. We want to see DeFi thrive, but we're opinionated about what...",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_116f124710089285c27f8aa61cacb960.png"
     },
     {
@@ -3438,7 +3492,7 @@
       "published_at": "2026-02-18T00:00:00+00:00",
       "summary": "We introduced Protocol last June which organized our work around three strategic initiatives: Scale L1, Scale Blobs, and Improve UX. A lot has happened since then! In this post, we want to share what we accomplished last year, how our thinking has evolved, and where Protocol is headed in 2026....",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:53+00:00",
+      "collected_at": "2026-12-17T02:21:10+00:00",
       "image_url": "https://storage.googleapis.com/ethereum-hackmd/upload_270c7c873d5994bd4e47958030e3599c.png"
     },
     {
@@ -3457,7 +3511,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/8856cd438be44cbef2dee4c72b9b8b61c1c9de19-1600x900.png",
       "image_checked_at": "2026-12-03T07:07:12+00:00"
     },
@@ -3477,7 +3531,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/79a7e49a08b0156ef9fdd6dea6479ba4f1a65c2f-1280x720.jpg",
       "image_checked_at": "2026-11-24T14:49:05+00:00"
     },
@@ -3497,7 +3551,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/4c087f1f1466e3369866a09fc495c53c6e58c083-1920x1080.png",
       "image_checked_at": "2026-11-02T05:57:29+00:00"
     },
@@ -3517,7 +3571,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/fdb6a34f84641b21862054eacbcc0c32e8dcc80b-1920x1080.png",
       "image_checked_at": "2026-12-08T18:15:04+00:00"
     },
@@ -3537,7 +3591,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/926dcd552dcd138aaa95af53e6bc3c1df33c342e-1600x900.png",
       "image_checked_at": "2026-11-17T15:56:05+00:00"
     },
@@ -3557,7 +3611,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/77940375d0897efebbc18021a8a885a3588daea6-1600x900.jpg",
       "image_checked_at": "2026-11-12T18:16:33+00:00"
     },
@@ -3577,7 +3631,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/279ed59265fb66dec79938baf65b9247756e503f-1600x900.png",
       "image_checked_at": "2026-11-02T05:57:31+00:00"
     },
@@ -3597,7 +3651,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/350cb0c66a8184ac089d2781a51941378e9d2f9f-1600x900.jpg",
       "image_checked_at": "2026-11-01T23:34:13+00:00"
     },
@@ -3617,7 +3671,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/0050c0c06d9360c97c6ae2d4785f5eb2b22350a7-1600x900.jpg",
       "image_checked_at": "2026-11-02T05:57:32+00:00"
     },
@@ -3637,7 +3691,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://soneium.org/cms-images/d84dfade23eab4f2b590000425fdce95ea60747a-1200x720.jpg",
       "image_checked_at": "2026-11-02T05:57:30+00:00"
     },
@@ -3657,7 +3711,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://www.base.org/images/blog/post-quantum-roadmap/cover.jpg",
       "image_checked_at": "2026-12-05T00:54:42+00:00"
     },
@@ -3677,7 +3731,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://www.base.org/images/blog/weekly-update-2026-12-04/cover.jpg",
       "image_checked_at": "2026-12-07T15:11:13+00:00"
     },
@@ -3697,7 +3751,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://www.base.org/images/blog/secured-in-layers/cover.jpg",
       "image_checked_at": "2026-11-25T00:40:27+00:00"
     },
@@ -3717,7 +3771,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://www.base.org/images/blog/weekly-update-2026-11-20/cover.jpg",
       "image_checked_at": "2026-11-21T01:28:59+00:00"
     },
@@ -3737,7 +3791,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/denim/cover.jpg",
       "image_checked_at": "2026-11-05T23:36:59+00:00"
     },
@@ -3757,7 +3811,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/base-batches-004-cohort/cover.jpg",
       "image_checked_at": "2026-11-03T21:45:58+00:00"
     },
@@ -3777,7 +3831,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/cobalt/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3797,7 +3851,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/request-for-builders-tokenized-stocks/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3817,7 +3871,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/b20-tokenized-stocks-on-base/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3837,7 +3891,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/tokenized-stocks/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3857,7 +3911,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/introducing-base-batches-004/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3877,7 +3931,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/making-aws-nitro-validation-feasible-onchain/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3897,7 +3951,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/native-account-abstraction/cover.jpg",
       "image_checked_at": "2026-11-02T05:57:40+00:00"
     },
@@ -3917,7 +3971,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/request-for-builders-1/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:39+00:00"
     },
@@ -3937,7 +3991,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/postmortem-june-25th-block-production-outage/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:39+00:00"
     },
@@ -3957,7 +4011,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/introducing-base-beryl/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:39+00:00"
     },
@@ -3977,7 +4031,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/the-agentic-economy-is-here/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:39+00:00"
     },
@@ -3997,7 +4051,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/base-mcp/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:40+00:00"
     },
@@ -4017,7 +4071,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/multiproofs-on-base/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:40+00:00"
     },
@@ -4037,7 +4091,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/introducing-base-azul/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:40+00:00"
     },
@@ -4057,7 +4111,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/introducing-base-batches-003-2/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:40+00:00"
     },
@@ -4077,7 +4131,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/2026-mission-vision-and-strategy/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:41+00:00"
     },
@@ -4097,7 +4151,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/next-chapter-for-base-chain-1/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:41+00:00"
     },
@@ -4117,7 +4171,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/builder-codes-and-erc-8021-fixing-onchain-attribution/cover.jpg",
       "image_checked_at": "2026-11-02T15:43:42+00:00"
     },
@@ -4137,7 +4191,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/base-verify/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:47+00:00"
     },
@@ -4157,7 +4211,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/bridging-assets-to-base/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4177,7 +4231,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/base-app-prefetching-at-scale/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4197,7 +4251,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/baseapp/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4217,7 +4271,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/engineering-the-base-solana-bridge/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4237,7 +4291,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/1-step-crypto-payments/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4257,7 +4311,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/base-solana-bridge/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:48+00:00"
     },
@@ -4277,7 +4331,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/glamsterdam-proposals/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4297,7 +4351,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/scaling-base-with-benchmarking/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4317,7 +4371,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/scaling-base-doubling-capacity-in-30-days/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4337,7 +4391,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/introducing-onchaintestkit/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4357,7 +4411,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/y-combinator-request-for-onchain-startups/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4377,7 +4431,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/the-state-of-base-at-basecamp-2025/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4397,7 +4451,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/flashblocks-deep-dive/cover.jpg",
       "image_checked_at": "2026-11-02T23:28:49+00:00"
     },
@@ -4417,7 +4471,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/benchmarking-zkp-systems/cover.jpg",
       "image_checked_at": "2026-11-03T06:43:54+00:00"
     },
@@ -4437,7 +4491,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://base.org/images/blog/basenames-ensip-19/cover.jpg",
       "image_checked_at": "2026-11-03T06:43:54+00:00"
     },
@@ -4457,7 +4511,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/322Wg4kR5eFwQAASkSqem0/6c6b0291d980ab97ba2063c13b97af57/cover-F2eT4BENkRoWKScf8zIh.png",
       "image_checked_at": "2026-11-03T06:43:55+00:00"
     },
@@ -4477,7 +4531,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2rQ7XlXfk0WdQTrrjOMXWR/fd6dababc5c769eb4f56d8385bd6b579/Linea_Achieves_100_mGas_Throughput_Blog.png",
       "image_checked_at": "2026-11-03T06:43:55+00:00"
     },
@@ -4497,7 +4551,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/6Q1bPskKhRw4LWwB0I3211/a1bdc7cbf1651a7d2700930ae03cd001/linea_consortium_member_profiles_blog_2x.webp",
       "image_checked_at": "2026-11-03T06:43:55+00:00"
     },
@@ -4517,7 +4571,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/475bIVzMSlwV0uvjx7dszC/8437449325cfff243097157525a026d5/phylax_live_on_linea_blog.webp",
       "image_checked_at": "2026-11-03T06:43:55+00:00"
     },
@@ -4537,7 +4591,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T06:43:56+00:00"
     },
@@ -4557,7 +4611,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T06:43:56+00:00"
     },
@@ -4577,7 +4631,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T06:43:56+00:00"
     },
@@ -4597,7 +4651,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T16:12:51+00:00"
     },
@@ -4617,7 +4671,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T16:12:51+00:00"
     },
@@ -4637,7 +4691,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T16:12:52+00:00"
     },
@@ -4657,7 +4711,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2kuOwdWs2Q0OPjowPr4JnQ/11069b4a984885584c97033865687f77/LINEA__1_.png",
       "image_checked_at": "2026-11-03T16:12:52+00:00"
     },
@@ -4677,7 +4731,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/1lV3Cl0owF5a83sUyLf0oy/0db31f0c7e50f29275b462d38875d42e/image__2_.png",
       "image_checked_at": "2026-11-03T16:12:52+00:00"
     },
@@ -4697,7 +4751,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/5TYZF7tyUTPLT3bhLEPM0Q/473775e9fa7e618a694e1856a0b68107/Linea_LFDT_2.png",
       "image_checked_at": "2026-11-03T16:12:53+00:00"
     },
@@ -4717,7 +4771,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2FkU9wdTgqGCnuDOVfqYV3/9bd2b7588eeb246703a48822a3ae5c41/Small_Fields_Blog__1_.png",
       "image_checked_at": "2026-11-03T16:12:53+00:00"
     },
@@ -4737,7 +4791,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/PQHa73jroYhxgEsgNw6T7/c6242a32faf22c3333637b3cc65d4df1/eip_7702_blog.webp",
       "image_checked_at": "2026-11-03T16:12:53+00:00"
     },
@@ -4757,7 +4811,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/5xoMhf6PzrbgxhqsATvwUn/e4a81d5fc14a6c28b0685f7e4deabcb2/cleaned2.png",
       "image_checked_at": "2026-11-03T16:12:54+00:00"
     },
@@ -4777,7 +4831,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/6EGjkjRkSGpWH0KZhZ2JMh/2684db4ba3ef76dd509b011d8ab31401/RISC-V.png",
       "image_checked_at": "2026-11-03T16:12:54+00:00"
     },
@@ -4797,7 +4851,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/4cU1qDgIfvAQUZVZrrnzbm/0978cbc1766a95f7dc2ce3ffa553f9c7/Linea_Yield_Boost_Blog__1_.png",
       "image_checked_at": "2026-11-03T16:12:54+00:00"
     },
@@ -4817,7 +4871,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/7IxpoMxL265E8jWzxFS0kK/35b2751c71229e40cf3de81ced553794/cover-H3N0nP90Y8WATCwVbN7v.png",
       "image_checked_at": "2026-11-03T21:45:59+00:00"
     },
@@ -4837,7 +4891,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T21:45:59+00:00"
     },
@@ -4857,7 +4911,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:54+00:00",
+      "collected_at": "2026-12-17T02:21:13+00:00",
       "image_url": "https://images.ctfassets.net/64upluvbiuck/2KSvpOma4VFDJtRWMl2jXV/12e0fde1db4b8032869820efd80b82b3/Where_Ethereum_Wins.png",
       "image_checked_at": "2026-11-03T21:45:59+00:00"
     },
@@ -4878,7 +4932,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T22:10:56+00:00"
     },
     {
@@ -4898,7 +4952,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T13:29:22+00:00"
     },
     {
@@ -4918,7 +4972,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T02:15:53+00:00"
     },
     {
@@ -4938,7 +4992,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T02:15:54+00:00"
     },
     {
@@ -4958,7 +5012,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T02:15:54+00:00"
     },
     {
@@ -4978,7 +5032,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T02:15:54+00:00"
     },
     {
@@ -4998,7 +5052,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-15T05:00:37+00:00"
     },
     {
@@ -5018,7 +5072,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-12T09:29:15+00:00"
     },
     {
@@ -5038,7 +5092,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-16T02:15:54+00:00"
     },
     {
@@ -5058,7 +5112,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:56+00:00"
     },
     {
@@ -5078,7 +5132,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-10T07:36:12+00:00"
     },
     {
@@ -5098,7 +5152,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-10T07:36:13+00:00"
     },
     {
@@ -5118,7 +5172,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-10T07:36:13+00:00"
     },
     {
@@ -5138,7 +5192,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:57+00:00"
     },
     {
@@ -5158,7 +5212,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:58+00:00"
     },
     {
@@ -5178,7 +5232,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:58+00:00"
     },
     {
@@ -5198,7 +5252,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:59+00:00"
     },
     {
@@ -5218,7 +5272,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:05:59+00:00"
     },
     {
@@ -5238,7 +5292,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:06:00+00:00"
     },
     {
@@ -5258,7 +5312,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:06:00+00:00"
     },
     {
@@ -5278,7 +5332,7 @@
       "published_at": null,
       "summary": "",
       "status": "unreviewed",
-      "collected_at": "2026-12-16T22:10:55+00:00",
+      "collected_at": "2026-12-17T02:21:14+00:00",
       "image_checked_at": "2026-12-11T18:06:00+00:00"
     }
   ]
