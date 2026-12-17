@@ -406,14 +406,17 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
   });
   const minimumChecks = 7;
   const totalFailures = history.filter(check => check.fetch_ok !== true).length;
+  const totalSuccesses = history.length - totalFailures;
+  const overallRate = history.length ? Math.round(totalSuccesses / history.length * 100) : null;
   const completeSources = sources.filter(source =>
     history.filter(check => check.source_id === source.source_id).length >= minimumChecks
   ).length;
-  const summary = `<div class="availability-summary">
-    <div><strong>${history.length}</strong><span>Recorded checks</span></div>
-    <div><strong>${totalFailures}</strong><span>Failed checks</span></div>
-    <div><strong>${completeSources}/${sources.length}</strong><span>Sources with 7+ checks</span></div>
-  </div>`;
+  const summary = '<div class="availability-summary">' +
+    '<div><strong>' + history.length + '</strong><span>Recorded checks</span></div>' +
+    '<div><strong>' + (overallRate === null ? "—" : overallRate + "%") + '</strong><span>Overall response rate</span></div>' +
+    '<div><strong>' + totalFailures + '</strong><span>Failed checks</span></div>' +
+    '<div><strong>' + completeSources + '/' + sources.length + '</strong><span>Sources with 7+ checks</span></div>' +
+    '</div>';
   const rows = sources.map(source => {
     const checks = history.filter(check => check.source_id === source.source_id)
       .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
@@ -427,21 +430,38 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     const statusClass = !checks.length ? "no-history" : !enough ? "baseline"
       : failures === 0 ? "stable" : rate >= 80 ? "intermittent" : "unstable";
     const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
-    const rateLabel = rate === null ? "—" : `${rate}%${enough ? "" : " · provisional"}`;
+    const rateLabel = rate === null ? "—" : rate + "%" + (enough ? "" : " · provisional");
     const bar = rate === null ? 0 : rate;
-    const latestLabel = latest ? (latest.fetch_ok === true ? "Last check: OK" : "Last check: failed") : "No check recorded";
-    return `<div class="availability-row">
-      <strong class="availability-name">${escapeHtml(name)}</strong>
-      <div class="availability-rate"><span>${rateLabel}</span><div class="availability-track"><i style="width:${bar}%"></i></div></div>
-      <span class="availability-count">${successes}/${checks.length} OK · ${failures} failed</span>
-      <span class="availability-status ${statusClass}">${status}</span>
-      <span class="availability-latest">${latestLabel}</span>
-    </div>`;
-  }).join("");
-  target.innerHTML = `${summary}<div class="availability-table">
-    <div class="availability-header"><span>Source</span><span>Response rate</span><span>Checks</span><span>Assessment</span><span>Latest</span></div>
-    ${rows}
-  </div><p class="availability-note">A baseline requires at least 7 recorded checks per source. Percentages below that threshold are provisional. Checks show feed availability at the time of polling; exact outage duration and recovery time cannot be inferred from these snapshots.</p>`;
+    const latestLabel = latest ? safeDate(latest.checked_at) : "No check recorded";
+    const recent = checks.slice(-7);
+    const recentMarkup = recent.length
+      ? recent.map(check => {
+        const label = safeDate(check.checked_at) + " · " + (check.fetch_ok === true ? "Feed response OK" : "Feed check failed");
+        const state = check.fetch_ok === true ? "success" : "failure";
+        return '<span class="availability-check-dot ' + state + '" title="' + escapeHtml(label) + '" aria-label="' + escapeHtml(label) + '"></span>';
+      }).join("")
+      : '<span class="availability-no-checks">No checks</span>';
+    return {
+      rate: rate === null ? -1 : rate,
+      failures,
+      name,
+      markup: '<div class="availability-row">' +
+        '<strong class="availability-name">' + escapeHtml(name) + '</strong>' +
+        '<div class="availability-rate"><span>' + rateLabel + '</span><div class="availability-track"><i style="width:' + bar + '%"></i></div></div>' +
+        '<span class="availability-count">' + successes + '/' + checks.length + ' OK · ' + failures + ' failed</span>' +
+        '<span class="availability-status ' + statusClass + '">' + status + '</span>' +
+        '<div class="availability-recent" aria-label="Most recent ' + recent.length + ' feed checks">' + recentMarkup + '</div>' +
+        '<span class="availability-latest">' + escapeHtml(latestLabel) + '</span>' +
+        '</div>'
+    };
+  }).sort((a, b) => b.rate - a.rate || a.failures - b.failures || a.name.localeCompare(b.name))
+    .map(row => row.markup).join("");
+  target.innerHTML = summary +
+    '<div class="availability-sort-note">Sources sorted by 30-day response rate · recent checks shown oldest to newest</div>' +
+    '<div class="availability-table">' +
+    '<div class="availability-header"><span>Source</span><span>Response rate</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
+    rows + '</div>' +
+    '<p class="availability-note">A baseline requires at least 7 recorded checks per source. Percentages below that threshold are provisional. Recent-check dots show up to the latest 7 polls (green = success, red = failure). Polling snapshots cannot establish exact outage duration or recovery time.</p>';
 }
 
 const PROJECT_MONITOR = [
