@@ -417,6 +417,23 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     '<div><strong>' + totalFailures + '</strong><span>Failed checks</span></div>' +
     '<div><strong>' + completeSources + '/' + sources.length + '</strong><span>Sources with 7+ checks</span></div>' +
     '</div>';
+  const dailyChecks = new Map();
+  history.forEach(check => {
+    const day = check.checked_at.slice(0, 10);
+    if (!dailyChecks.has(day)) dailyChecks.set(day, []);
+    dailyChecks.get(day).push(check);
+  });
+  const dailyTrend = [...dailyChecks.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const dailyMarkup = dailyTrend.length
+    ? '<div class="availability-daily-trend">' +
+      dailyTrend.map(([day, checks]) => {
+        const ok = checks.filter(check => check.fetch_ok === true).length;
+        const rate = Math.round(ok / checks.length * 100);
+        return '<div class="availability-day"><div class="availability-day-bar"><i style="height:' + rate + '%"></i></div>' +
+          '<strong>' + rate + '%</strong><span>' + escapeHtml(day.slice(5)) + '</span>' +
+          '<small>' + ok + '/' + checks.length + ' OK</small></div>';
+      }).join("") + '</div>'
+    : '<p class="availability-no-checks">No daily history yet.</p>';
   const rows = sources.map(source => {
     const checks = history.filter(check => check.source_id === source.source_id)
       .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
@@ -437,6 +454,15 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     const recentSuccesses = recent.filter(check => check.fetch_ok === true).length;
     const recentRate = recent.length ? Math.round(recentSuccesses / recent.length * 100) : null;
     const recentRateLabel = recentRate === null ? "—" : recentSuccesses + "/" + recent.length + " · " + recentRate + "%" + (recent.length < 7 ? " provisional" : "");
+    const previousWindow = checks.slice(-6, -3);
+    const latestWindow = checks.slice(-3);
+    const previousRate = previousWindow.length === 3
+      ? Math.round(previousWindow.filter(check => check.fetch_ok === true).length / 3 * 100) : null;
+    const latestRate = latestWindow.length === 3
+      ? Math.round(latestWindow.filter(check => check.fetch_ok === true).length / 3 * 100) : null;
+    const trendDelta = previousRate === null || latestRate === null ? null : latestRate - previousRate;
+    const trendLabel = trendDelta === null ? "Building" : trendDelta > 0 ? "+" + trendDelta + " pp" : trendDelta < 0 ? trendDelta + " pp" : "No change";
+    const trendClass = trendDelta === null ? "pending" : trendDelta > 0 ? "up" : trendDelta < 0 ? "down" : "flat";
     const recentMarkup = recent.length
       ? recent.map(check => {
         const label = safeDate(check.checked_at) + " · " + (check.fetch_ok === true ? "Feed response OK" : "Feed check failed");
@@ -452,6 +478,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
         '<strong class="availability-name">' + escapeHtml(name) + '</strong>' +
         '<div class="availability-rate"><span>' + rateLabel + '</span><div class="availability-track"><i style="width:' + bar + '%"></i></div></div>' +
         '<span class="availability-recent-rate">' + recentRateLabel + '</span>' +
+        '<span class="availability-trend ' + trendClass + '" title="Latest 3 checks compared with the previous 3">' + trendLabel + '</span>' +
         '<span class="availability-count">' + successes + '/' + checks.length + ' OK · ' + failures + ' failed</span>' +
         '<span class="availability-status ' + statusClass + '">' + status + '</span>' +
         '<div class="availability-recent" aria-label="Most recent ' + recent.length + ' feed checks">' + recentMarkup + '</div>' +
@@ -461,11 +488,13 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
   }).sort((a, b) => b.rate - a.rate || a.failures - b.failures || a.name.localeCompare(b.name))
     .map(row => row.markup).join("");
   target.innerHTML = summary +
+    '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
+    dailyMarkup +
     '<div class="availability-sort-note">Sources sorted by 30-day response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
-    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
+    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
     rows + '</div>' +
-    '<p class="availability-note">A baseline requires at least 7 recorded checks per source. The Last 7 rate uses up to the latest seven polls; smaller samples are marked provisional. Dots show those checks oldest to newest (green = success, red = failure). Polling snapshots cannot establish exact outage duration or recovery time.</p>';
+    '<p class="availability-note">Trend compares the latest 3 checks with the 3 immediately before them; it appears only when both windows are complete. Daily rates aggregate all recorded source checks for that UTC date. A baseline requires at least 7 recorded checks per source. The Last 7 rate uses up to the latest seven polls; smaller samples are provisional. Dots show recent checks oldest to newest. Polling snapshots cannot establish exact outage duration or recovery time.</p>';
 }
 
 const PROJECT_MONITOR = [
