@@ -434,6 +434,9 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     const bar = rate === null ? 0 : rate;
     const latestLabel = latest ? safeDate(latest.checked_at) : "No check recorded";
     const recent = checks.slice(-7);
+    const recentSuccesses = recent.filter(check => check.fetch_ok === true).length;
+    const recentRate = recent.length ? Math.round(recentSuccesses / recent.length * 100) : null;
+    const recentRateLabel = recentRate === null ? "—" : recentSuccesses + "/" + recent.length + " · " + recentRate + "%" + (recent.length < 7 ? " provisional" : "");
     const recentMarkup = recent.length
       ? recent.map(check => {
         const label = safeDate(check.checked_at) + " · " + (check.fetch_ok === true ? "Feed response OK" : "Feed check failed");
@@ -448,6 +451,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
       markup: '<div class="availability-row">' +
         '<strong class="availability-name">' + escapeHtml(name) + '</strong>' +
         '<div class="availability-rate"><span>' + rateLabel + '</span><div class="availability-track"><i style="width:' + bar + '%"></i></div></div>' +
+        '<span class="availability-recent-rate">' + recentRateLabel + '</span>' +
         '<span class="availability-count">' + successes + '/' + checks.length + ' OK · ' + failures + ' failed</span>' +
         '<span class="availability-status ' + statusClass + '">' + status + '</span>' +
         '<div class="availability-recent" aria-label="Most recent ' + recent.length + ' feed checks">' + recentMarkup + '</div>' +
@@ -459,9 +463,9 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
   target.innerHTML = summary +
     '<div class="availability-sort-note">Sources sorted by 30-day response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
-    '<div class="availability-header"><span>Source</span><span>Response rate</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
+    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
     rows + '</div>' +
-    '<p class="availability-note">A baseline requires at least 7 recorded checks per source. Percentages below that threshold are provisional. Recent-check dots show up to the latest 7 polls (green = success, red = failure). Polling snapshots cannot establish exact outage duration or recovery time.</p>';
+    '<p class="availability-note">A baseline requires at least 7 recorded checks per source. The Last 7 rate uses up to the latest seven polls; smaller samples are marked provisional. Dots show those checks oldest to newest (green = success, red = failure). Polling snapshots cannot establish exact outage duration or recovery time.</p>';
 }
 
 const PROJECT_MONITOR = [
