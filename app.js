@@ -408,13 +408,34 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
   const totalFailures = history.filter(check => check.fetch_ok !== true).length;
   const totalSuccesses = history.length - totalFailures;
   const overallRate = history.length ? Math.round(totalSuccesses / history.length * 100) : null;
+  const latestCheckTime = history.reduce((latest, check) => {
+    const timestamp = Date.parse(check.checked_at || "");
+    return Number.isFinite(timestamp) ? Math.max(latest, timestamp) : latest;
+  }, 0);
+  const dayMs = 24 * 60 * 60 * 1000;
+  const last24 = history.filter(check => {
+    const timestamp = Date.parse(check.checked_at || "");
+    return timestamp > latestCheckTime - dayMs && timestamp <= latestCheckTime;
+  });
+  const previous24 = history.filter(check => {
+    const timestamp = Date.parse(check.checked_at || "");
+    return timestamp > latestCheckTime - 2 * dayMs && timestamp <= latestCheckTime - dayMs;
+  });
+  const last24Rate = last24.length
+    ? Math.round(last24.filter(check => check.fetch_ok === true).length / last24.length * 100) : null;
+  const previous24Rate = previous24.length
+    ? Math.round(previous24.filter(check => check.fetch_ok === true).length / previous24.length * 100) : null;
+  const last24Delta = last24Rate === null || previous24Rate === null ? null : last24Rate - previous24Rate;
+  const last24Label = last24Rate === null ? "—" : last24Rate + "%" +
+    (last24Delta === null ? " · baseline" : " · " + (last24Delta > 0 ? "+" : "") + last24Delta + " pp");
   const completeSources = sources.filter(source =>
     history.filter(check => check.source_id === source.source_id).length >= minimumChecks
   ).length;
   const summary = '<div class="availability-summary">' +
-    '<div><strong>' + history.length + '</strong><span>Recorded checks</span></div>' +
+    '<div><strong>' + history.length + '</strong><span>Recorded checks · 30 days</span></div>' +
     '<div><strong>' + (overallRate === null ? "—" : overallRate + "%") + '</strong><span>Overall response rate</span></div>' +
-    '<div><strong>' + totalFailures + '</strong><span>Failed checks</span></div>' +
+    '<div><strong>' + last24Label + '</strong><span>Latest 24h vs previous 24h</span></div>' +
+    '<div><strong>' + totalFailures + '</strong><span>Failed checks · 30 days</span></div>' +
     '<div><strong>' + completeSources + '/' + sources.length + '</strong><span>Sources with 7+ checks</span></div>' +
     '</div>';
   const dailyChecks = new Map();
