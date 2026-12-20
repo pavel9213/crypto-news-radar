@@ -185,7 +185,7 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .source-availability-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
 .source-availability-heading h3{margin:0;font:800 16px Manrope,sans-serif;letter-spacing:-.03em}
 .source-availability-heading>span{color:#999;font-size:9px}
-.availability-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.availability-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .availability-summary>div{display:grid;gap:2px;padding:10px 12px;background:#f7f7f7}
 .availability-summary strong{font:800 22px Manrope,sans-serif}
 .availability-summary span{color:#888;font-size:9px}
@@ -197,6 +197,14 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .availability-day-bar i{display:block;width:min(16px,65%);min-height:2px;background:#16834e}
 .availability-day strong{font-size:9px}
 .availability-day span,.availability-day small{color:#888;font-size:7px;white-space:nowrap}
+.availability-incidents{margin:0 0 16px;padding:10px 12px;border:1px solid #eee;background:#fff}
+.availability-incident{display:grid;grid-template-columns:minmax(90px,1fr) minmax(100px,.9fr) minmax(120px,1fr) minmax(160px,1.4fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f0f0f0;font-size:9px}
+.availability-incident>span,.availability-incident small{color:#888}
+.availability-incident-state{font-weight:800}
+.availability-incident-state.recovered{color:#16834e}
+.availability-incident-state.unresolved{color:#b16b00}
+.availability-incidents .availability-no-checks{padding:8px 0}
+
 .availability-trend{font-size:9px;font-weight:800;white-space:nowrap}
 .availability-trend.up{color:#16834e}
 .availability-trend.down{color:#c51f2b}
