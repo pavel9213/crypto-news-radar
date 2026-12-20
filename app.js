@@ -455,6 +455,31 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
           '<small>' + ok + '/' + checks.length + ' OK</small></div>';
       }).join("") + '</div>'
     : '<p class="availability-no-checks">No daily history yet.</p>';
+  const orderedHistory = [...history].sort((left, right) =>
+    Date.parse(left.checked_at) - Date.parse(right.checked_at)
+  );
+  const incidents = orderedHistory.filter(check => check.fetch_ok !== true).map(check => {
+    const nextCheck = orderedHistory.find(candidate =>
+      candidate.source_id === check.source_id &&
+      Date.parse(candidate.checked_at) > Date.parse(check.checked_at)
+    );
+    const name = SOURCE_NAMES[check.source_id] || check.source_id.replaceAll("-", " ");
+    const recovered = nextCheck && nextCheck.fetch_ok === true;
+    const recoveryLabel = recovered
+      ? "Next recorded check succeeded · " + safeDate(nextCheck.checked_at)
+      : nextCheck ? "Next recorded check also failed" : "Awaiting a later check";
+    return '<div class="availability-incident">' +
+      '<strong>' + escapeHtml(name) + '</strong>' +
+      '<span>' + escapeHtml(safeDate(check.checked_at)) + '</span>' +
+      '<span class="availability-incident-state ' + (recovered ? "recovered" : "unresolved") + '">' +
+      (recovered ? "Recovered on next check" : nextCheck ? "Repeated failure" : "No later check") + '</span>' +
+      '<small>' + escapeHtml(recoveryLabel) + '</small></div>';
+  });
+  const incidentsMarkup = '<div class="availability-incidents">' +
+    '<div class="availability-history-heading"><strong>Recorded feed incidents</strong><span>Failed checks · 30 days</span></div>' +
+    (incidents.length ? incidents.slice(-8).reverse().join("") :
+      '<p class="availability-no-checks">No failed feed checks recorded in this period.</p>') +
+    '</div>';
   const rows = sources.map(source => {
     const checks = history.filter(check => check.source_id === source.source_id)
       .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
@@ -511,6 +536,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
   target.innerHTML = summary +
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
+    incidentsMarkup +
     '<div class="availability-sort-note">Sources sorted by 30-day response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
     '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
