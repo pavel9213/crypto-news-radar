@@ -404,7 +404,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     const checked = Date.parse(check.checked_at || "");
     return Number.isFinite(checked) && checked <= Date.now() && checked >= cutoff;
   });
-  const minimumChecks = 7;
+  const minimumChecks = 14;
   const totalFailures = history.filter(check => check.fetch_ok !== true).length;
   const totalSuccesses = history.length - totalFailures;
   const overallRate = history.length ? Math.round(totalSuccesses / history.length * 100) : null;
@@ -436,7 +436,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     '<div><strong>' + (overallRate === null ? "—" : overallRate + "%") + '</strong><span>Overall response rate</span></div>' +
     '<div><strong>' + last24Label + '</strong><span>Latest 24h vs previous 24h</span></div>' +
     '<div><strong>' + totalFailures + '</strong><span>Failed checks · 30 days</span></div>' +
-    '<div><strong>' + completeSources + '/' + sources.length + '</strong><span>Sources with 7+ checks</span></div>' +
+    '<div><strong>' + completeSources + '/' + sources.length + '</strong><span>Sources with 14+ checks</span></div>' +
     '</div>';
   const dailyChecks = new Map();
   history.forEach(check => {
@@ -489,9 +489,11 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     const latest = checks[checks.length - 1];
     const enough = checks.length >= minimumChecks;
     const status = !checks.length ? "No history" : !enough ? "Building baseline"
-      : failures === 0 ? "Stable" : rate >= 80 ? "Intermittent" : "Frequent errors";
+      : rate >= 99 ? "Stable" : rate >= 95 ? "Reliable"
+      : rate >= 85 ? "Intermittent" : "Frequent errors";
     const statusClass = !checks.length ? "no-history" : !enough ? "baseline"
-      : failures === 0 ? "stable" : rate >= 80 ? "intermittent" : "unstable";
+      : rate >= 99 ? "stable" : rate >= 95 ? "reliable"
+      : rate >= 85 ? "intermittent" : "unstable";
     const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
     const rateLabel = rate === null ? "—" : rate + "%" + (enough ? "" : " · provisional");
     const bar = rate === null ? 0 : rate;
@@ -537,11 +539,11 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
     incidentsMarkup +
-    '<div class="availability-sort-note">Sources sorted by 30-day response rate · recent checks shown oldest to newest</div>' +
+    '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
-    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Assessment</span><span>Recent checks</span><span>Last check</span></div>' +
+    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Stability rating</span><span>Recent checks</span><span>Last check</span></div>' +
     rows + '</div>' +
-    '<p class="availability-note">Trend compares the latest 3 checks with the 3 immediately before them; it appears only when both windows are complete. Daily rates aggregate all recorded source checks for that UTC date. A baseline requires at least 7 recorded checks per source. The Last 7 rate uses up to the latest seven polls; smaller samples are provisional. Dots show recent checks oldest to newest. Polling snapshots cannot establish exact outage duration or recovery time.</p>';
+    '<p class="availability-note">Trend compares the latest 3 checks with the 3 immediately before them; it appears only when both windows are complete. Daily rates aggregate all recorded source checks for that UTC date. A stability rating requires at least 14 recorded checks per source. Stable = 99–100% successful checks; Reliable = 95–98%; Intermittent = 85–94%; Frequent errors = below 85%. The Last 7 rate uses up to the latest seven polls; smaller samples are provisional. Dots show recent checks oldest to newest. Polling snapshots cannot establish exact outage duration or recovery time.</p>';
 }
 
 const PROJECT_MONITOR = [
