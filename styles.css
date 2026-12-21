@@ -223,6 +223,7 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .availability-recent-rate{font-size:9px;font-weight:800;color:#333;white-space:nowrap}
 .availability-status{font-size:8px;font-weight:800}
 .availability-status.stable{color:#16834e}
+.availability-status.reliable{color:#2672a8}
 .availability-status.baseline{color:#8a6c24}
 .availability-status.intermittent{color:#a36b00}
 .availability-status.unstable{color:#c51f2b}
