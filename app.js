@@ -327,7 +327,7 @@ const SOURCE_NAMES = {
   "linea-official-blog": "Linea", "ink-kraken-blog": "Kraken Blog — Ink"
 };
 
-function renderSourceHealth(sources, generatedAt, sourceHistory = []) {
+function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHistory = []) {
   const grid = $("#source-health-grid");
   if (!Array.isArray(sources) || !sources.length) {
     grid.innerHTML = '<p class="source-health-empty">No source health data is available in this collection.</p>';
@@ -395,10 +395,10 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = []) {
     </article>`;
   }).join("");
   $("#source-health-updated").textContent = `${generatedAt ? `Last checked: ${safeDate(generatedAt)}` : "Check time unavailable"} · *Counts reflect the currently stored feed sample, not a complete historical archive.`;
-  renderAvailabilityReport(sources, sourceHistory, cutoff);
+  renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory);
 }
 
-function renderAvailabilityReport(sources, sourceHistory, cutoff) {
+function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory = []) {
   const target = $("#source-availability-report");
   const history = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check => {
     const checked = Date.parse(check.checked_at || "");
@@ -480,6 +480,45 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     (incidents.length ? incidents.slice(-8).reverse().join("") :
       '<p class="availability-no-checks">No failed feed checks recorded in this period.</p>') +
     '</div>';
+
+  const validRatingSnapshots = (Array.isArray(ratingHistory) ? ratingHistory : [])
+    .filter(snapshot => Number.isFinite(Date.parse(snapshot.checked_at || "")) && Array.isArray(snapshot.sources))
+    .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+  const ratingRows = sources.map(source => {
+    const sourceSnapshots = validRatingSnapshots.map(snapshot => ({
+      checked_at: snapshot.checked_at,
+      data: snapshot.sources.find(item => item.source_id === source.source_id)
+    })).filter(item => item.data && Number.isFinite(Number(item.data.rate)));
+    const recentSnapshots = sourceSnapshots.slice(-30);
+    const first = sourceSnapshots[0];
+    const latest = sourceSnapshots[sourceSnapshots.length - 1];
+    const delta = first && latest ? Math.round(Number(latest.data.rate) - Number(first.data.rate)) : null;
+    const deltaLabel = delta === null ? "No snapshot" : sourceSnapshots.length < 2 ? "First snapshot"
+      : (delta > 0 ? "+" : "") + delta + " pp since first snapshot";
+    const currentRating = latest ? String(latest.data.rating || "building-baseline") : "no-history";
+    const ratingLabel = currentRating === "building-baseline" ? "Building baseline"
+      : currentRating === "frequent-errors" ? "Frequent errors"
+      : currentRating.charAt(0).toUpperCase() + currentRating.slice(1);
+    const bars = recentSnapshots.length ? recentSnapshots.map(item => {
+      const rate = Math.max(0, Math.min(100, Number(item.data.rate)));
+      const label = safeDate(item.checked_at) + " · " + rate + "% · " + String(item.data.rating || "Building baseline");
+      const barClass = String(item.data.rating || "building-baseline");
+      return '<span class="rating-history-bar ' + escapeHtml(barClass) + '" style="height:' +
+        Math.max(3, Math.round(rate * 0.34)) + 'px" title="' + escapeHtml(label) + '"></span>';
+    }).join("") : '<span class="availability-no-checks">No snapshots yet</span>';
+    const deltaClass = delta === null ? "pending" : delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    return '<div class="rating-history-row"><strong>' + escapeHtml(name) + '</strong>' +
+      '<span class="rating-history-current ' + escapeHtml(currentRating) + '">' + escapeHtml(ratingLabel) + '</span>' +
+      '<div class="rating-history-bars" aria-label="Daily 30-day response rate snapshots">' + bars + '</div>' +
+      '<span class="rating-history-delta ' + deltaClass + '">' + escapeHtml(deltaLabel) + '</span>' +
+      '<small>' + sourceSnapshots.length + ' daily snapshots' + (latest ? ' · latest ' + escapeHtml(safeDate(latest.checked_at)) : '') + '</small></div>';
+  }).join("");
+  const ratingHistoryMarkup = '<div class="rating-history-panel">' +
+    '<div class="availability-history-heading"><strong>Source stability history</strong><span>Daily 30-day rating snapshots · up to 90 days</span></div>' +
+    (ratingRows || '<p class="availability-no-checks">No source rating history yet.</p>') +
+    '<p class="availability-note">Each point stores that day’s 30-day feed response rate and rating. Changes compare the first and latest retained snapshots; they are not a prediction of future availability.</p>' +
+    '</div>';
   const rows = sources.map(source => {
     const checks = history.filter(check => check.source_id === source.source_id)
       .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
@@ -539,6 +578,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff) {
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
     incidentsMarkup +
+    ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
     '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Stability rating</span><span>Recent checks</span><span>Last check</span></div>' +
@@ -584,7 +624,7 @@ function updateStats(payload) {
   $("#total-count").textContent = String(payload.event_count ?? state.events.length);
   $("#source-count").textContent = String(payload.source_count ?? "—");
   $("#updated-at").textContent = payload.generated_at ? safeDate(payload.generated_at) : "Unknown";
-  renderSourceHealth(payload.sources, payload.generated_at, payload.source_history);
+  renderSourceHealth(payload.sources, payload.generated_at, payload.source_history, payload.source_rating_history);
 }
 
 async function loadNews() {
