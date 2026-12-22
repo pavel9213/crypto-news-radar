@@ -198,6 +198,63 @@ class CollectorTests(unittest.TestCase):
         alpha = [item for item in history if item["source_id"] == "alpha"]
         self.assertEqual(len(alpha), collector.MAX_SOURCE_HISTORY_PER_SOURCE)
 
+
+    def test_source_rating_history_records_daily_30_day_snapshots(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+        history = [
+            {"source_id": "alpha", "checked_at": (now - timedelta(days=1)).isoformat(), "fetch_ok": True},
+            {"source_id": "alpha", "checked_at": (now - timedelta(hours=1)).isoformat(), "fetch_ok": False},
+            {"source_id": "beta", "checked_at": (now - timedelta(hours=1)).isoformat(), "fetch_ok": True},
+        ]
+        previous = {"source_rating_history": []}
+        snapshots = collector.update_source_rating_history(history, previous, now.isoformat())
+        self.assertEqual(len(snapshots), 1)
+        alpha = next(item for item in snapshots[0]["sources"] if item["source_id"] == "alpha")
+        beta = next(item for item in snapshots[0]["sources"] if item["source_id"] == "beta")
+        self.assertEqual((alpha["checks"], alpha["successes"], alpha["rate"]), (2, 1, 50.0))
+        self.assertEqual(alpha["rating"], "building-baseline")
+        self.assertEqual(beta["rating"], "building-baseline")
+
+    def test_source_rating_history_adds_only_one_snapshot_per_day(self):
+        from datetime import datetime, timedelta, timezone
+
+        first = datetime(2026, 12, 22, 8, 0, tzinfo=timezone.utc)
+        previous = {"source_rating_history": [{
+            "checked_at": first.isoformat(),
+            "sources": [{"source_id": "alpha", "checks": 14, "successes": 14, "rate": 100.0, "rating": "stable"}],
+        }]}
+        history = [{"source_id": "alpha", "checked_at": first.isoformat(), "fetch_ok": True}]
+        same_day = collector.update_source_rating_history(history, previous, (first + timedelta(hours=8)).isoformat())
+        self.assertEqual(len(same_day), 1)
+        next_day = collector.update_source_rating_history(
+            history, {"source_rating_history": same_day}, (first + timedelta(days=1)).isoformat()
+        )
+        self.assertEqual(len(next_day), 2)
+
+    def test_source_rating_history_expires_old_snapshots_and_caps_length(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
+        previous = {"source_rating_history": [
+            {"checked_at": (now - timedelta(days=days)).isoformat(), "sources": []}
+            for days in range(100, 0, -1)
+        ]}
+        snapshots = collector.update_source_rating_history([], previous, now.isoformat())
+        self.assertLessEqual(len(snapshots), collector.MAX_SOURCE_RATING_SNAPSHOTS)
+        self.assertTrue(all(
+            datetime.fromisoformat(item["checked_at"]) >= now - timedelta(days=collector.SOURCE_RATING_HISTORY_DAYS)
+            for item in snapshots
+        ))
+
+    def test_source_rating_thresholds_are_explicit(self):
+        self.assertEqual(collector.source_rating(13, 13), "building-baseline")
+        self.assertEqual(collector.source_rating(14, 14), "stable")
+        self.assertEqual(collector.source_rating(20, 19), "reliable")
+        self.assertEqual(collector.source_rating(20, 18), "intermittent")
+        self.assertEqual(collector.source_rating(20, 16), "frequent-errors")
+
     def test_invalid_date_is_unknown_not_guessed(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
 
