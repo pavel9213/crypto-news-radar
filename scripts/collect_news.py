@@ -506,6 +506,88 @@ def update_source_history(
     return list(reversed(bounded))
 
 
+
+SOURCE_RATING_HISTORY_DAYS = 90
+MAX_SOURCE_RATING_SNAPSHOTS = 90
+SOURCE_RATING_MINIMUM_CHECKS = 14
+
+
+def source_rating(checks: int, successes: int) -> str:
+    if checks < SOURCE_RATING_MINIMUM_CHECKS:
+        return "building-baseline"
+    rate = successes / checks * 100 if checks else 0
+    if rate >= 99:
+        return "stable"
+    if rate >= 95:
+        return "reliable"
+    if rate >= 85:
+        return "intermittent"
+    return "frequent-errors"
+
+
+def update_source_rating_history(
+    source_history: list[dict[str, Any]],
+    previous_payload: dict[str, Any],
+    checked_at: str,
+) -> list[dict[str, Any]]:
+    """Store one transparent 30-day feed-rating snapshot per UTC day."""
+    now = datetime.fromisoformat(parse_date(checked_at) or utc_now())
+    cutoff = now - timedelta(days=SOURCE_RATING_HISTORY_DAYS)
+    previous = previous_payload.get("source_rating_history", [])
+    snapshots: list[dict[str, Any]] = []
+    if isinstance(previous, list):
+        for snapshot in previous:
+            if not isinstance(snapshot, dict):
+                continue
+            timestamp = parse_date(snapshot.get("checked_at"))
+            if not timestamp:
+                continue
+            moment = datetime.fromisoformat(timestamp)
+            if cutoff <= moment <= now and isinstance(snapshot.get("sources"), list):
+                snapshots.append({
+                    "checked_at": timestamp,
+                    "sources": [
+                        {
+                            "source_id": str(item.get("source_id") or "unknown"),
+                            "checks": max(0, int(item.get("checks") or 0)),
+                            "successes": max(0, int(item.get("successes") or 0)),
+                            "rate": item.get("rate"),
+                            "rating": str(item.get("rating") or "building-baseline"),
+                        }
+                        for item in snapshot["sources"] if isinstance(item, dict)
+                    ],
+                })
+
+    day = now.date()
+    if not snapshots or datetime.fromisoformat(snapshots[-1]["checked_at"]).date() != day:
+        cutoff_30 = now - timedelta(days=30)
+        by_source: dict[str, list[dict[str, Any]]] = {}
+        for check in source_history:
+            timestamp = parse_date(check.get("checked_at"))
+            if not timestamp:
+                continue
+            moment = datetime.fromisoformat(timestamp)
+            if cutoff_30 <= moment <= now:
+                by_source.setdefault(str(check.get("source_id") or "unknown"), []).append(check)
+        snapshot_sources = []
+        for source_id, checks_for_source in sorted(by_source.items()):
+            successes = sum(1 for item in checks_for_source if item.get("fetch_ok") is True)
+            count = len(checks_for_source)
+            snapshot_sources.append({
+                "source_id": source_id,
+                "checks": count,
+                "successes": successes,
+                "rate": round(successes / count * 100, 1) if count else None,
+                "rating": source_rating(count, successes),
+            })
+        snapshots.append({
+            "checked_at": now.replace(microsecond=0).isoformat(),
+            "sources": snapshot_sources,
+        })
+
+    snapshots.sort(key=lambda item: item["checked_at"])
+    return snapshots[-MAX_SOURCE_RATING_SNAPSHOTS:]
+
 def collect() -> dict[str, Any]:
     events_by_id: dict[str, dict[str, Any]] = {}
     source_results: list[dict[str, Any]] = []
@@ -579,6 +661,9 @@ def collect() -> dict[str, Any]:
         "schema_version": 1,
         "generated_at": checked_at,
         "source_history": update_source_history(source_results, previous_payload, checked_at),
+        "source_rating_history": update_source_rating_history(
+            update_source_history(source_results, previous_payload, checked_at), previous_payload, checked_at
+        ),
         "event_count": len(events),
         "source_count": len(source_results),
         "sources": source_results,
