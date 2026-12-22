@@ -657,13 +657,13 @@ def collect() -> dict[str, Any]:
     group_related_events(events)
     annotate_coverage_growth(events, previous_payload)
     enrich_event_images(events)
+    source_history = update_source_history(source_results, previous_payload, checked_at)
+    source_rating_history = update_source_rating_history(source_history, previous_payload, checked_at)
     payload = {
         "schema_version": 1,
         "generated_at": checked_at,
-        "source_history": update_source_history(source_results, previous_payload, checked_at),
-        "source_rating_history": update_source_rating_history(
-            update_source_history(source_results, previous_payload, checked_at), previous_payload, checked_at
-        ),
+        "source_history": source_history,
+        "source_rating_history": source_rating_history,
         "event_count": len(events),
         "source_count": len(source_results),
         "sources": source_results,
