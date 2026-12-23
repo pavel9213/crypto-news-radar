@@ -484,6 +484,51 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
   const validRatingSnapshots = (Array.isArray(ratingHistory) ? ratingHistory : [])
     .filter(snapshot => Number.isFinite(Date.parse(snapshot.checked_at || "")) && Array.isArray(snapshot.sources))
     .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+
+  const comparisonRows = sources.map(source => {
+    const sourceChecks = history.filter(check => check.source_id === source.source_id);
+    const weekChecks = sourceChecks.filter(check => {
+      const timestamp = Date.parse(check.checked_at);
+      return timestamp > latestCheckTime - 7 * dayMs && timestamp <= latestCheckTime;
+    });
+    const previousChecks = sourceChecks.filter(check => {
+      const timestamp = Date.parse(check.checked_at);
+      return timestamp > latestCheckTime - 30 * dayMs && timestamp <= latestCheckTime - 7 * dayMs;
+    });
+    const monthChecks = sourceChecks.filter(check => {
+      const timestamp = Date.parse(check.checked_at);
+      return timestamp > latestCheckTime - 30 * dayMs && timestamp <= latestCheckTime;
+    });
+    const responseRate = checks => checks.length
+      ? Math.round(checks.filter(check => check.fetch_ok === true).length / checks.length * 100) : null;
+    const weekRate = responseRate(weekChecks);
+    const previousRate = responseRate(previousChecks);
+    const monthRate = responseRate(monthChecks);
+    const delta = weekChecks.length >= 3 && previousChecks.length >= 5
+      ? weekRate - previousRate : null;
+    const deltaLabel = delta === null ? "Building baseline"
+      : (delta > 0 ? "+" : "") + delta + " pp";
+    const deltaClass = delta === null ? "pending" : delta > 0 ? "up" : delta < 0 ? "down" : "flat";
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    const rateLabel = (rate, checks, minimum) => rate === null || checks.length < minimum
+      ? "— · " + checks.length + " checks" : rate + "% · " + checks.length + " checks";
+    return {
+      delta: delta === null ? -999 : delta,
+      markup: '<div class="period-comparison-row">' +
+        '<strong>' + escapeHtml(name) + '</strong>' +
+        '<span>' + rateLabel(weekRate, weekChecks, 3) + '</span>' +
+        '<span>' + rateLabel(previousRate, previousChecks, 5) + '</span>' +
+        '<span>' + (monthRate === null ? "—" : monthRate + "% · " + monthChecks.length + " checks") + '</span>' +
+        '<b class="rating-history-delta ' + deltaClass + '">' + escapeHtml(deltaLabel) + '</b>' +
+        '</div>'
+    };
+  }).sort((a, b) => b.delta - a.delta).map(row => row.markup).join("");
+  const periodComparisonMarkup = '<div class="period-comparison-panel">' +
+    '<div class="availability-history-heading"><strong>Weekly vs monthly stability</strong><span>Rolling windows · anchored to latest recorded check</span></div>' +
+    '<div class="period-comparison-header"><span>Source</span><span>Last 7 days</span><span>Previous 23 days</span><span>Last 30 days</span><span>7d change</span></div>' +
+    comparisonRows +
+    '<p class="availability-note">7-day change compares the latest 7 days with the preceding 23 days. At least 3 checks in the 7-day window and 5 in the previous 23 days are required to show a comparison. Rates are based on recorded feed checks, not publication quality.</p>' +
+    '</div>';
   const ratingRows = sources.map(source => {
     const sourceSnapshots = validRatingSnapshots.map(snapshot => ({
       checked_at: snapshot.checked_at,
@@ -578,6 +623,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
     incidentsMarkup +
+    periodComparisonMarkup +
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
