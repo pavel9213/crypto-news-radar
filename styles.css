@@ -272,3 +272,18 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
   .rating-history-bars{grid-column:1/-1}
   .rating-history-delta{grid-column:1/-1}
 }
+
+
+.period-comparison-panel{margin:14px 0;padding:12px;border:1px solid #e8e8e8;background:#fff}
+.period-comparison-header,.period-comparison-row{display:grid;grid-template-columns:minmax(110px,1.2fr) repeat(3,minmax(100px,1fr)) minmax(100px,.8fr);align-items:center;gap:8px 12px}
+.period-comparison-header{padding:8px 0;border-bottom:1px solid #ddd;color:#888;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.period-comparison-row{padding:10px 0;border-bottom:1px solid #eee;font-size:9px}
+.period-comparison-row:last-of-type{border-bottom:0}
+.period-comparison-row>span{color:#555;font-variant-numeric:tabular-nums}
+.period-comparison-row>b{font-size:9px}
+@media(max-width:760px){
+  .period-comparison-header{display:none}
+  .period-comparison-row{grid-template-columns:1fr 1fr;gap:6px 10px}
+  .period-comparison-row>strong{grid-column:1/-1}
+  .period-comparison-row>span,.period-comparison-row>b{font-size:9px}
+}
