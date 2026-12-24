@@ -571,6 +571,15 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     const failures = checks.length - successes;
     const rate = checks.length ? Math.round(successes / checks.length * 100) : null;
     const latest = checks[checks.length - 1];
+    const latestSuccess = [...checks].reverse().find(check => check.fetch_ok === true);
+    const successTime = latestSuccess ? Date.parse(latestSuccess.checked_at) : NaN;
+    const successAgeHours = Number.isFinite(successTime) ? Math.max(0, (latestCheckTime - successTime) / dayMs * 24) : null;
+    const successAgeLabel = successAgeHours === null ? "No successful response"
+      : successAgeHours < 1 ? "Within 1h"
+      : successAgeHours < 48 ? Math.floor(successAgeHours) + "h ago"
+      : Math.floor(successAgeHours / 24) + "d ago";
+    const successAgeClass = successAgeHours === null ? "never"
+      : successAgeHours > 24 ? "stale" : "fresh";
     const enough = checks.length >= minimumChecks;
     const status = !checks.length ? "No history" : !enough ? "Building baseline"
       : rate >= 99 ? "Stable" : rate >= 95 ? "Reliable"
@@ -615,6 +624,8 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
         '<span class="availability-status ' + statusClass + '">' + status + '</span>' +
         '<div class="availability-recent" aria-label="Most recent ' + recent.length + ' feed checks">' + recentMarkup + '</div>' +
         '<span class="availability-latest">' + escapeHtml(latestLabel) + '</span>' +
+        '<span class="availability-last-success ' + successAgeClass + '" title="' + escapeHtml(latestSuccess ? safeDate(latestSuccess.checked_at) : "No successful response in retained history") + '">' +
+        escapeHtml(successAgeLabel) + '</span>' +
         '</div>'
     };
   }).sort((a, b) => b.rate - a.rate || a.failures - b.failures || a.name.localeCompare(b.name))
@@ -627,7 +638,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
     '<div class="availability-table">' +
-    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Stability rating</span><span>Recent checks</span><span>Last check</span></div>' +
+    '<div class="availability-header"><span>Source</span><span>30-day rate</span><span>Last 7 checks</span><span>Trend · 3 vs 3</span><span>Checks</span><span>Stability rating</span><span>Recent checks</span><span>Last check</span><span>Last successful response</span></div>' +
     rows + '</div>' +
     '<p class="availability-note">Trend compares the latest 3 checks with the 3 immediately before them; it appears only when both windows are complete. Daily rates aggregate all recorded source checks for that UTC date. A stability rating requires at least 14 recorded checks per source. Stable = 99–100% successful checks; Reliable = 95–98%; Intermittent = 85–94%; Frequent errors = below 85%. The Last 7 rate uses up to the latest seven polls; smaller samples are provisional. Dots show recent checks oldest to newest. Polling snapshots cannot establish exact outage duration or recovery time.</p>';
 }
