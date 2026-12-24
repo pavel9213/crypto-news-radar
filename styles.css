@@ -212,7 +212,7 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .availability-trend.pending{color:#999;font-weight:600}
 .availability-sort-note{margin:0 0 7px;color:#999;font-size:8px}
 .availability-table{display:grid}
-.availability-header,.availability-row{display:grid;grid-template-columns:minmax(100px,1.1fr) minmax(78px,.8fr) minmax(78px,.8fr) minmax(75px,.75fr) minmax(60px,.6fr) minmax(85px,.8fr) minmax(90px,.85fr) minmax(85px,.8fr);align-items:center;gap:8px}
+.availability-header,.availability-row{display:grid;grid-template-columns:minmax(100px,1.1fr) minmax(78px,.8fr) minmax(78px,.8fr) minmax(75px,.75fr) minmax(60px,.6fr) minmax(85px,.8fr) minmax(90px,.85fr) minmax(85px,.8fr) minmax(95px,.9fr);align-items:center;gap:8px}
 .availability-header{padding:7px 10px;color:#999;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
 .availability-row{min-height:44px;padding:7px 10px;border-bottom:1px solid #eee;font-size:9px}
 .availability-name{font-size:10px}
@@ -220,6 +220,10 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 .availability-track{height:4px;background:#eee;overflow:hidden}
 .availability-track i{display:block;height:100%;background:#16834e}
 .availability-count,.availability-latest{color:#888}
+.availability-last-success{font-size:9px;font-weight:800;white-space:nowrap}
+.availability-last-success.fresh{color:#16834e}
+.availability-last-success.stale{color:#a36b00}
+.availability-last-success.never{color:#c51f2b}
 .availability-recent-rate{font-size:9px;font-weight:800;color:#333;white-space:nowrap}
 .availability-status{font-size:8px;font-weight:800}
 .availability-status.stable{color:#16834e}
@@ -238,7 +242,7 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
   .availability-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
   .availability-header{display:none}
   .availability-row{grid-template-columns:minmax(0,1fr) minmax(100px,.8fr);gap:6px 12px;padding:10px 2px}
-  .availability-count,.availability-status,.availability-latest{grid-column:auto}
+  .availability-count,.availability-status,.availability-latest,.availability-last-success{grid-column:auto}
   .availability-recent{grid-column:1 / -1}
   .availability-count{font-size:8px}
   .availability-incident{grid-template-columns:1fr 1fr;gap:5px 10px}
