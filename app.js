@@ -573,7 +573,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     const latest = checks[checks.length - 1];
     const latestSuccess = [...checks].reverse().find(check => check.fetch_ok === true);
     const successTime = latestSuccess ? Date.parse(latestSuccess.checked_at) : NaN;
-    const successAgeHours = Number.isFinite(successTime) ? Math.max(0, (latestCheckTime - successTime) / dayMs * 24) : null;
+    const successAgeHours = Number.isFinite(successTime) ? Math.max(0, (Date.now() - successTime) / dayMs * 24) : null;
     const successAgeLabel = successAgeHours === null ? "No successful response"
       : successAgeHours < 1 ? "Within 1h"
       : successAgeHours < 48 ? Math.floor(successAgeHours) + "h ago"
