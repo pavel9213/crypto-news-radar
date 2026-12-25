@@ -485,6 +485,60 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     .filter(snapshot => Number.isFinite(Date.parse(snapshot.checked_at || "")) && Array.isArray(snapshot.sources))
     .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
 
+  const reliabilityAlerts = sources.map(source => {
+    const checks = history.filter(check => check.source_id === source.source_id)
+      .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+    const recent = checks.slice(-3);
+    const previous = checks.slice(-6, -3);
+    const recentAllFailed = recent.length === 3 && recent.every(check => check.fetch_ok !== true);
+    const recentAllOk = recent.length === 3 && recent.every(check => check.fetch_ok === true);
+    const previousAllFailed = previous.length === 3 && previous.every(check => check.fetch_ok !== true);
+    const weekChecks = checks.filter(check => {
+      const timestamp = Date.parse(check.checked_at);
+      return timestamp > latestCheckTime - 7 * dayMs && timestamp <= latestCheckTime;
+    });
+    const baselineChecks = checks.filter(check => {
+      const timestamp = Date.parse(check.checked_at);
+      return timestamp > latestCheckTime - 30 * dayMs && timestamp <= latestCheckTime - 7 * dayMs;
+    });
+    const rate = list => list.length
+      ? Math.round(list.filter(check => check.fetch_ok === true).length / list.length * 100) : null;
+    const weekRate = rate(weekChecks);
+    const baselineRate = rate(baselineChecks);
+    const delta = weekRate === null || baselineRate === null ? null : weekRate - baselineRate;
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    if (recentAllFailed) {
+      return {
+        priority: 3,
+        markup: '<div class="reliability-alert critical"><span class="reliability-alert-tag">CRITICAL</span>' +
+          '<div><strong>' + escapeHtml(name) + '</strong><p>Last 3 consecutive feed checks failed. Latest check: ' +
+          escapeHtml(safeDate(checks[checks.length - 1].checked_at)) + '.</p></div></div>'
+      };
+    }
+    if (weekChecks.length >= 5 && baselineChecks.length >= 5 && delta !== null && delta <= -15 && weekRate < 90) {
+      return {
+        priority: 2,
+        markup: '<div class="reliability-alert degraded"><span class="reliability-alert-tag">DEGRADED</span>' +
+          '<div><strong>' + escapeHtml(name) + '</strong><p>7-day response rate fell to ' + weekRate +
+          '% (' + (delta > 0 ? "+" : "") + delta + ' pp vs previous 23 days).</p></div></div>'
+      };
+    }
+    if (recentAllOk && previousAllFailed) {
+      return {
+        priority: 1,
+        markup: '<div class="reliability-alert recovered"><span class="reliability-alert-tag">RECOVERED</span>' +
+          '<div><strong>' + escapeHtml(name) + '</strong><p>3 consecutive successful checks after 3 failed checks. Keep monitoring.</p></div></div>'
+      };
+    }
+    return null;
+  }).filter(Boolean).sort((left, right) => right.priority - left.priority);
+  const reliabilityAlertsMarkup = '<div class="reliability-alerts-panel">' +
+    '<div class="availability-history-heading"><strong>Source reliability alerts</strong><span>Rule-based · derived from feed checks</span></div>' +
+    (reliabilityAlerts.length
+      ? '<div class="reliability-alerts-list">' + reliabilityAlerts.map(alert => alert.markup).join("") + '</div>'
+      : '<p class="reliability-alerts-clear">No active reliability alerts. All monitored sources are within current thresholds.</p>') +
+    '<p class="availability-note">Critical = 3 consecutive failed checks. Degraded = at least 5 checks in each comparison window, with a 7-day response rate below 90% and a drop of 15+ percentage points. Recovered = 3 successful checks after 3 consecutive failures. These alerts measure feed availability, not content accuracy.</p>' +
+    '</div>';
   const comparisonRows = sources.map(source => {
     const sourceChecks = history.filter(check => check.source_id === source.source_id);
     const weekChecks = sourceChecks.filter(check => {
@@ -634,6 +688,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
     incidentsMarkup +
+    reliabilityAlertsMarkup +
     periodComparisonMarkup +
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
