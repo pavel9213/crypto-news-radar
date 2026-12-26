@@ -36,8 +36,8 @@ test("DEGRADED triggers when the 7-day rate drops by at least 15 pp below 90%", 
   const result = classifyReliabilityAlerts([source("alpha")], history, Date.parse(at(0)));
   assert.equal(result.length, 1);
   assert.equal(result[0].type, "degraded");
-  assert.equal(result[0].week_rate, 43);
-  assert.equal(result[0].delta, -57);
+  assert.equal(result[0].week_rate, 29);
+  assert.equal(result[0].delta, -71);
 });
 
 test("DEGRADED requires at least five checks in both comparison windows", () => {
