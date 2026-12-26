@@ -30,8 +30,9 @@ test("RECOVERED does not trigger after only two successful checks", () => {
 
 test("DEGRADED triggers when the 7-day rate drops by at least 15 pp below 90%", () => {
   const history = [];
-  for (let day = 29; day >= 8; day -= 2) history.push(check("alpha", day, true));
-  for (let day = 6; day >= 0; day -= 1) history.push(check("alpha", day, day % 3 === 0));
+  for (let day = 29; day >= 8; day -= 3) history.push(check("alpha", day, true));
+  const recentResults = [false, false, true, false, false, true, false];
+  for (let index = 0; index < recentResults.length; index += 1) history.push(check("alpha", 6 - index, recentResults[index]));
   const result = classifyReliabilityAlerts([source("alpha")], history, Date.parse(at(0)));
   assert.equal(result.length, 1);
   assert.equal(result[0].type, "degraded");
@@ -40,7 +41,7 @@ test("DEGRADED triggers when the 7-day rate drops by at least 15 pp below 90%", 
 });
 
 test("DEGRADED requires at least five checks in both comparison windows", () => {
-  const history = [check("alpha", 28, true), check("alpha", 21, true), check("alpha", 14, true), check("alpha", 6, false), check("alpha", 5, false), check("alpha", 4, false), check("alpha", 3, false)];
+  const history = [check("alpha", 28, true), check("alpha", 21, true), check("alpha", 14, true), check("alpha", 6, false), check("alpha", 5, true), check("alpha", 4, false), check("alpha", 3, true)];
   assert.deepEqual(classifyReliabilityAlerts([source("alpha")], history, Date.parse(at(3))), []);
 });
 
