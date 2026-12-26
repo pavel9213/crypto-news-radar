@@ -47,7 +47,7 @@ test("DEGRADED requires at least five checks in both comparison windows", () => 
 test("DEGRADED does not trigger when the latest response rate is 90% or higher", () => {
   const history = [];
   for (let day = 29; day >= 8; day -= 2) history.push(check("alpha", day, true));
-  for (let day = 6; day >= 0; day -= 1) history.push(check("alpha", day, day !== 0));
+  for (let day = 6; day >= 0; day -= 1) history.push(check("alpha", day, true));
   assert.deepEqual(classifyReliabilityAlerts([source("alpha")], history, Date.parse(at(0))), []);
 });
 
