@@ -255,6 +255,73 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collector.source_rating(20, 18), "intermittent")
         self.assertEqual(collector.source_rating(20, 16), "frequent-errors")
 
+    def test_source_alert_history_tracks_incident_and_confirmed_recovery(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
+        history = [
+            {"source_id": "alpha", "checked_at": (now - timedelta(hours=2-i)).isoformat(), "fetch_ok": False, "items": 0}
+            for i in range(3)
+        ]
+        first = collector.update_source_alert_history(history, {}, now.isoformat(), ["alpha"])
+        self.assertEqual(len(first), 1)
+        self.assertEqual(first[0]["type"], "critical")
+        self.assertEqual(first[0]["status"], "active")
+        started_at = first[0]["started_at"]
+
+        one_success = history + [{"source_id": "alpha", "checked_at": (now + timedelta(hours=1)).isoformat(), "fetch_ok": True, "items": 1}]
+        still_open = collector.update_source_alert_history(
+            one_success, {"source_alert_history": first}, (now + timedelta(hours=1)).isoformat(), ["alpha"]
+        )
+        self.assertEqual(len(still_open), 1)
+        self.assertEqual(still_open[0]["status"], "active")
+        self.assertEqual(still_open[0]["started_at"], started_at)
+
+        recovered_checks = one_success + [
+            {"source_id": "alpha", "checked_at": (now + timedelta(hours=i)).isoformat(), "fetch_ok": True, "items": 1}
+            for i in (2, 3)
+        ]
+        recovered = collector.update_source_alert_history(
+            recovered_checks, {"source_alert_history": still_open}, (now + timedelta(hours=3)).isoformat(), ["alpha"]
+        )
+        self.assertEqual(len(recovered), 1)
+        self.assertEqual(recovered[0]["status"], "resolved")
+        self.assertEqual(recovered[0]["resolution"], "recovered")
+        self.assertEqual(recovered[0]["started_at"], started_at)
+        self.assertEqual(recovered[0]["resolved_at"], (now + timedelta(hours=3)).isoformat())
+
+    def test_source_alert_history_does_not_duplicate_continuous_incidents(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
+        history = [
+            {"source_id": "alpha", "checked_at": (now - timedelta(hours=2-i)).isoformat(), "fetch_ok": False, "items": 0}
+            for i in range(3)
+        ]
+        first = collector.update_source_alert_history(history, {}, now.isoformat(), ["alpha"])
+        next_time = now + timedelta(hours=2)
+        history.append({"source_id": "alpha", "checked_at": next_time.isoformat(), "fetch_ok": False, "items": 0})
+        updated = collector.update_source_alert_history(
+            history, {"source_alert_history": first}, next_time.isoformat(), ["alpha"]
+        )
+        self.assertEqual(len(updated), 1)
+        self.assertEqual(updated[0]["started_at"], first[0]["started_at"])
+        self.assertEqual(updated[0]["last_seen_at"], next_time.isoformat())
+
+    def test_source_alert_history_expires_incidents_after_90_days(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
+        previous = {"source_alert_history": [{
+            "source_id": "alpha", "type": "critical",
+            "started_at": (now - timedelta(days=91)).isoformat(),
+            "last_seen_at": (now - timedelta(days=91)).isoformat(),
+            "resolved_at": (now - timedelta(days=90)).isoformat(),
+            "status": "resolved", "resolution": "recovered",
+        }]}
+        result = collector.update_source_alert_history([], previous, now.isoformat(), ["alpha"])
+        self.assertEqual(result, [])
+
     def test_invalid_date_is_unknown_not_guessed(self):
         self.assertIsNone(collector.parse_date("not-a-date"))
 
