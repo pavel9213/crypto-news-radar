@@ -27,5 +27,7 @@ jobs:
           node-version: "22"
       - name: Run reliability alert tests
         run: node --test tests/test_reliability_alerts.js
+      - name: Check browser JavaScript syntax
+        run: node --check app.js && node --check reliability-alerts.js
       - name: Validate source registry and collected data
         run: python scripts/validate_data.py
