@@ -327,7 +327,7 @@ const SOURCE_NAMES = {
   "linea-official-blog": "Linea", "ink-kraken-blog": "Kraken Blog — Ink"
 };
 
-function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHistory = []) {
+function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHistory = [], alertHistory = []) {
   const grid = $("#source-health-grid");
   if (!Array.isArray(sources) || !sources.length) {
     grid.innerHTML = '<p class="source-health-empty">No source health data is available in this collection.</p>';
@@ -395,10 +395,10 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHist
     </article>`;
   }).join("");
   $("#source-health-updated").textContent = `${generatedAt ? `Last checked: ${safeDate(generatedAt)}` : "Check time unavailable"} · *Counts reflect the currently stored feed sample, not a complete historical archive.`;
-  renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory);
+  renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory, alertHistory);
 }
 
-function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory = []) {
+function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory = [], alertHistory = []) {
   const target = $("#source-availability-report");
   const history = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check => {
     const checked = Date.parse(check.checked_at || "");
@@ -508,13 +508,56 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     '<p class="availability-note">Critical = 3 consecutive failed checks. Degraded = at least 5 checks in each comparison window, with a 7-day response rate below 90% and a drop of 15+ percentage points. Recovered = 3 successful checks after 3 consecutive failures. These alerts measure feed availability, not content accuracy.</p>' +
     '</div>';
 
-  const reliabilityAlertsMarkup = '<div class="reliability-alerts-panel">' +
-    '<div class="availability-history-heading"><strong>Source reliability alerts</strong><span>Rule-based · derived from feed checks</span></div>' +
-    (reliabilityAlerts.length
-      ? '<div class="reliability-alerts-list">' + reliabilityAlerts.map(alert => alert.markup).join("") + '</div>'
-      : '<p class="reliability-alerts-clear">No active reliability alerts. All monitored sources are within current thresholds.</p>') +
-    '<p class="availability-note">Critical = 3 consecutive failed checks. Degraded = at least 5 checks in each comparison window, with a 7-day response rate below 90% and a drop of 15+ percentage points. Recovered = 3 successful checks after 3 consecutive failures. These alerts measure feed availability, not content accuracy.</p>' +
+  const validAlertIncidents = (Array.isArray(alertHistory) ? alertHistory : [])
+    .filter(item => item && ["critical", "degraded"].includes(item.type)
+      && Number.isFinite(Date.parse(item.started_at || "")))
+    .sort((left, right) => Date.parse(right.started_at) - Date.parse(left.started_at));
+  const alertCutoff30 = Date.now() - 30 * dayMs;
+  const alertCutoff90 = Date.now() - 90 * dayMs;
+  const alertSummaryRows = sources.map(source => {
+    const sourceIncidents = validAlertIncidents.filter(item => item.source_id === source.source_id);
+    const count30 = sourceIncidents.filter(item => Date.parse(item.started_at) >= alertCutoff30).length;
+    const count90 = sourceIncidents.filter(item => Date.parse(item.started_at) >= alertCutoff90).length;
+    const active = sourceIncidents.filter(item => item.status === "active").length;
+    const latest = sourceIncidents[0];
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    return '<div class="alert-history-summary-row"><strong>' + escapeHtml(name) + '</strong>' +
+      '<span>' + active + '</span><span>' + count30 + '</span><span>' + count90 + '</span>' +
+      '<span>' + (latest ? escapeHtml(safeDate(latest.started_at)) : "—") + '</span></div>';
+  }).join("");
+  const formatIncidentDuration = (start, end) => {
+    const elapsed = Math.max(0, (Date.parse(end || "") - Date.parse(start || "")) / 60000);
+    if (!Number.isFinite(elapsed)) return "Duration unavailable";
+    if (elapsed < 60) return Math.round(elapsed) + "m observed";
+    if (elapsed < 1440) return Math.floor(elapsed / 60) + "h " + Math.round(elapsed % 60) + "m observed";
+    return Math.floor(elapsed / 1440) + "d " + Math.floor((elapsed % 1440) / 60) + "h observed";
+  };
+  const recentAlertIncidents = validAlertIncidents.slice(0, 12).map(item => {
+    const name = SOURCE_NAMES[item.source_id] || item.source_id.replaceAll("-", " ");
+    const active = item.status === "active";
+    const stateLabel = active ? "ACTIVE" : item.resolution === "recovered" ? "RECOVERED" : "CLEARED";
+    const stateClass = active ? "active" : item.resolution === "recovered" ? "recovered" : "cleared";
+    const end = item.resolved_at || item.last_seen_at;
+    const duration = formatIncidentDuration(item.started_at, end);
+    const detail = active
+      ? 'Started ' + escapeHtml(safeDate(item.started_at)) + ' · ' + escapeHtml(duration) + ' · awaiting resolution'
+      : 'Started ' + escapeHtml(safeDate(item.started_at)) + ' · ended ' + escapeHtml(safeDate(item.resolved_at)) +
+        ' · ' + escapeHtml(duration);
+    return '<div class="alert-history-incident ' + stateClass + '">' +
+      '<span class="alert-history-type">' + escapeHtml(item.type.toUpperCase()) + '</span>' +
+      '<div><strong>' + escapeHtml(name) + '</strong><p>' + detail + '</p></div>' +
+      '<b>' + stateLabel + '</b></div>';
+  }).join("");
+  const alertHistoryMarkup = '<div class="alert-history-panel">' +
+    '<div class="availability-history-heading"><strong>Alert history</strong><span>Incident log · rolling 90 days</span></div>' +
+    '<div class="alert-history-table"><div class="alert-history-summary-head"><span>Source</span><span>Active</span><span>30 days</span><span>90 days</span><span>Latest incident</span></div>' +
+    (alertSummaryRows || '<p class="availability-no-checks">No sources configured.</p>') + '</div>' +
+    '<div class="availability-history-heading alert-history-recent-heading"><strong>Recent incidents</strong><span>Latest 12 · ' + validAlertIncidents.length + ' retained</span></div>' +
+    (recentAlertIncidents ? '<div class="alert-history-list">' + recentAlertIncidents + '</div>' :
+      '<p class="availability-no-checks">No reliability incidents recorded yet.</p>') +
+    '<p class="availability-note">An incident begins when CRITICAL or DEGRADED criteria are met. CRITICAL is marked recovered after three consecutive successful checks following failures. Other incidents are marked cleared when their alert condition no longer applies. Durations are observed between polling timestamps, not exact outage times.</p>' +
     '</div>';
+
   const comparisonRows = sources.map(source => {
     const sourceChecks = history.filter(check => check.source_id === source.source_id);
     const weekChecks = sourceChecks.filter(check => {
@@ -665,6 +708,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     dailyMarkup +
     incidentsMarkup +
     reliabilityAlertsMarkup +
+    alertHistoryMarkup +
     periodComparisonMarkup +
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
@@ -712,7 +756,7 @@ function updateStats(payload) {
   $("#total-count").textContent = String(payload.event_count ?? state.events.length);
   $("#source-count").textContent = String(payload.source_count ?? "—");
   $("#updated-at").textContent = payload.generated_at ? safeDate(payload.generated_at) : "Unknown";
-  renderSourceHealth(payload.sources, payload.generated_at, payload.source_history, payload.source_rating_history);
+  renderSourceHealth(payload.sources, payload.generated_at, payload.source_history, payload.source_rating_history, payload.source_alert_history);
 }
 
 async function loadNews() {
