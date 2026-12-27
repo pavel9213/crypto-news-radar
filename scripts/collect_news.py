@@ -588,6 +588,83 @@ def update_source_rating_history(
     snapshots.sort(key=lambda item: item["checked_at"])
     return snapshots[-MAX_SOURCE_RATING_SNAPSHOTS:]
 
+
+SOURCE_ALERT_HISTORY_DAYS = 90
+MAX_SOURCE_ALERT_INCIDENTS = 1000
+
+
+def classify_source_alerts(source_history: list[dict[str, Any]], source_ids: list[str], latest_check_time: datetime) -> dict[str, dict[str, Any]]:
+    """Mirror browser CRITICAL/DEGRADED thresholds for persistent incidents."""
+    day = timedelta(days=1)
+    alerts: dict[str, dict[str, Any]] = {}
+    for source_id in source_ids:
+        checks = sorted(
+            [item for item in source_history if str(item.get("source_id")) == source_id and parse_date(item.get("checked_at"))],
+            key=lambda item: parse_date(item.get("checked_at")) or "",
+        )
+        recent, previous = checks[-3:], checks[-6:-3]
+        if len(recent) == 3 and all(item.get("fetch_ok") is not True for item in recent):
+            alerts[source_id] = {"type": "critical", "latest_checked_at": parse_date(recent[-1].get("checked_at"))}
+            continue
+        week = [item for item in checks if latest_check_time - 7 * day < datetime.fromisoformat(parse_date(item["checked_at"])) <= latest_check_time]
+        baseline = [item for item in checks if latest_check_time - 30 * day < datetime.fromisoformat(parse_date(item["checked_at"])) <= latest_check_time - 7 * day]
+        if len(week) >= 5 and len(baseline) >= 5:
+            week_rate = round(sum(item.get("fetch_ok") is True for item in week) / len(week) * 100)
+            baseline_rate = round(sum(item.get("fetch_ok") is True for item in baseline) / len(baseline) * 100)
+            delta = week_rate - baseline_rate
+            if delta <= -15 and week_rate < 90:
+                alerts[source_id] = {"type": "degraded", "week_rate": week_rate, "delta": delta}
+                continue
+        if len(recent) == 3 and len(previous) == 3 and all(item.get("fetch_ok") is True for item in recent) and all(item.get("fetch_ok") is not True for item in previous):
+            alerts[source_id] = {"type": "recovered"}
+    return alerts
+
+
+def update_source_alert_history(source_history: list[dict[str, Any]], previous_payload: dict[str, Any], checked_at: str, source_ids: list[str]) -> list[dict[str, Any]]:
+    """Persist one incident per continuous alert, including its eventual resolution."""
+    now_text = parse_date(checked_at) or utc_now()
+    now = datetime.fromisoformat(now_text)
+    cutoff = now - timedelta(days=SOURCE_ALERT_HISTORY_DAYS)
+    previous = previous_payload.get("source_alert_history", [])
+    incidents: list[dict[str, Any]] = []
+    if isinstance(previous, list):
+        for item in previous:
+            if not isinstance(item, dict) or not item.get("source_id") or item.get("type") not in {"critical", "degraded"}:
+                continue
+            started = parse_date(item.get("started_at"))
+            if not started or datetime.fromisoformat(started) < cutoff:
+                continue
+            last_seen = parse_date(item.get("last_seen_at")) or started
+            resolved = parse_date(item.get("resolved_at"))
+            incidents.append({
+                "source_id": str(item["source_id"]), "type": str(item["type"]),
+                "started_at": started, "last_seen_at": last_seen, "resolved_at": resolved,
+                "status": "active" if not resolved and item.get("status") == "active" else "resolved",
+                "resolution": str(item.get("resolution") or "") if resolved else "",
+            })
+    times = [datetime.fromisoformat(parsed) for item in source_history if (parsed := parse_date(item.get("checked_at"))) and datetime.fromisoformat(parsed) <= now]
+    latest_check_time = max(times, default=now)
+    current = classify_source_alerts(source_history, source_ids, latest_check_time)
+    for source_id in source_ids:
+        alert = current.get(source_id)
+        open_items = [item for item in incidents if item["source_id"] == source_id and item["status"] == "active"]
+        matching = next((item for item in open_items if alert and item["type"] == alert["type"]), None)
+        for incident in open_items:
+            if incident is matching:
+                incident["last_seen_at"] = now_text
+            else:
+                incident["status"] = "resolved"
+                incident["resolved_at"] = now_text
+                incident["resolution"] = "recovered" if alert and alert.get("type") == "recovered" else "cleared"
+        if alert and alert["type"] in {"critical", "degraded"} and matching is None:
+            incidents.append({
+                "source_id": source_id, "type": alert["type"], "started_at": now_text,
+                "last_seen_at": now_text, "resolved_at": None, "status": "active", "resolution": "",
+            })
+    incidents.sort(key=lambda item: (item["started_at"], item["source_id"]))
+    return incidents[-MAX_SOURCE_ALERT_INCIDENTS:]
+
+
 def collect() -> dict[str, Any]:
     events_by_id: dict[str, dict[str, Any]] = {}
     source_results: list[dict[str, Any]] = []
@@ -659,11 +736,13 @@ def collect() -> dict[str, Any]:
     enrich_event_images(events)
     source_history = update_source_history(source_results, previous_payload, checked_at)
     source_rating_history = update_source_rating_history(source_history, previous_payload, checked_at)
+    source_alert_history = update_source_alert_history(source_history, previous_payload, checked_at, [str(item.get('source_id') or 'unknown') for item in source_results])
     payload = {
         "schema_version": 1,
         "generated_at": checked_at,
         "source_history": source_history,
         "source_rating_history": source_rating_history,
+        "source_alert_history": source_alert_history,
         "event_count": len(events),
         "source_count": len(source_results),
         "sources": source_results,
