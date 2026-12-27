@@ -308,6 +308,30 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(updated[0]["started_at"], first[0]["started_at"])
         self.assertEqual(updated[0]["last_seen_at"], next_time.isoformat())
 
+    def test_source_alert_history_records_degraded_incidents(self):
+        from datetime import datetime, timedelta, timezone
+
+        now = datetime(2026, 12, 27, 8, 0, tzinfo=timezone.utc)
+        history = []
+        for days_ago in range(29, 7, -3):
+            history.append({
+                "source_id": "alpha",
+                "checked_at": (now - timedelta(days=days_ago)).isoformat(),
+                "fetch_ok": True,
+                "items": 1,
+            })
+        for index, success in enumerate([False, False, True, False, False, True, False]):
+            history.append({
+                "source_id": "alpha",
+                "checked_at": (now - timedelta(days=6-index)).isoformat(),
+                "fetch_ok": success,
+                "items": 1 if success else 0,
+            })
+        incidents = collector.update_source_alert_history(history, {}, now.isoformat(), ["alpha"])
+        self.assertEqual(len(incidents), 1)
+        self.assertEqual(incidents[0]["type"], "degraded")
+        self.assertEqual(incidents[0]["status"], "active")
+
     def test_source_alert_history_expires_incidents_after_90_days(self):
         from datetime import datetime, timedelta, timezone
 
