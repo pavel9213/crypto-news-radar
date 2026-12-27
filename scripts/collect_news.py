@@ -652,6 +652,17 @@ def update_source_alert_history(source_history: list[dict[str, Any]], previous_p
         for incident in open_items:
             if incident is matching:
                 incident["last_seen_at"] = now_text
+            elif incident["type"] == "critical" and not (alert and alert.get("type") == "recovered"):
+                recent = sorted(
+                    [item for item in source_history if str(item.get("source_id")) == source_id and parse_date(item.get("checked_at"))],
+                    key=lambda item: parse_date(item.get("checked_at")) or "",
+                )[-3:]
+                if len(recent) == 3 and all(item.get("fetch_ok") is True for item in recent):
+                    incident["status"] = "resolved"
+                    incident["resolved_at"] = now_text
+                    incident["resolution"] = "recovered"
+                else:
+                    incident["last_seen_at"] = now_text
             else:
                 incident["status"] = "resolved"
                 incident["resolved_at"] = now_text
