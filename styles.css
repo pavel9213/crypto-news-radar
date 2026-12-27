@@ -309,3 +309,33 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
 @media(max-width:520px){
   .reliability-alert{grid-template-columns:1fr;gap:4px;padding:9px}
 }
+
+
+/* Persistent source alert incident history */
+.alert-history-panel{margin:14px 0;padding:12px;border:1px solid #e8e8e8;background:#fff}
+.alert-history-table{display:grid;overflow-x:auto}
+.alert-history-summary-head,.alert-history-summary-row{display:grid;grid-template-columns:minmax(120px,1.3fr) 65px 75px 75px minmax(110px,1fr);align-items:center;gap:8px;padding:8px 4px;font-size:9px}
+.alert-history-summary-head{border-bottom:1px solid #ddd;color:#999;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.alert-history-summary-row{border-bottom:1px solid #eee;color:#555;font-variant-numeric:tabular-nums}
+.alert-history-summary-row strong{color:#222}
+.alert-history-recent-heading{margin-top:16px}
+.alert-history-list{display:grid;gap:6px}
+.alert-history-incident{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:start;gap:10px;padding:10px 12px;border-left:3px solid #aaa;background:#fafafa}
+.alert-history-incident.active{border-left-color:#c51f2b;background:#fff8f8}
+.alert-history-incident.recovered{border-left-color:#16834e;background:#f6fbf7}
+.alert-history-incident.cleared{border-left-color:#999}
+.alert-history-type{font-size:8px;font-weight:900;letter-spacing:.06em;color:#555}
+.alert-history-incident.active .alert-history-type{color:#c51f2b}
+.alert-history-incident.recovered .alert-history-type{color:#16834e}
+.alert-history-incident strong{font-size:10px}
+.alert-history-incident p{margin:3px 0 0;color:#777;font-size:9px;line-height:1.5}
+.alert-history-incident>b{font-size:8px;letter-spacing:.05em;color:#777}
+.alert-history-incident.active>b{color:#c51f2b}
+.alert-history-incident.recovered>b{color:#16834e}
+@media(max-width:650px){
+  .alert-history-summary-head{display:none}
+  .alert-history-summary-row{grid-template-columns:minmax(0,1fr) repeat(3,45px);gap:5px;padding:9px 2px}
+  .alert-history-summary-row span:last-child{grid-column:1/-1;color:#888;font-size:8px}
+  .alert-history-incident{grid-template-columns:1fr auto;gap:4px 8px;padding:9px}
+  .alert-history-type{grid-column:1/-1}
+}
