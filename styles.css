@@ -339,3 +339,33 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
   .alert-history-incident{grid-template-columns:1fr auto;gap:4px 8px;padding:9px}
   .alert-history-type{grid-column:1/-1}
 }
+
+
+/* Source Reliability Score */
+.reliability-score-panel{margin:14px 0;padding:12px;border:1px solid #e8e8e8;background:#fff}
+.reliability-score-header,.reliability-score-row{display:grid;grid-template-columns:minmax(125px,1.3fr) 64px 105px minmax(100px,1fr) minmax(100px,1fr) minmax(115px,1.1fr);align-items:center;gap:9px;padding:9px 5px}
+.reliability-score-header{border-bottom:1px solid #ddd;color:#999;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.reliability-score-row{border-bottom:1px solid #eee;color:#555;font-size:10px;font-variant-numeric:tabular-nums}
+.reliability-score-row>strong{color:#222}
+.reliability-score-row>span{display:block}
+.reliability-score-row small{display:block;margin-top:3px;color:#999;font-size:8px;font-weight:500}
+.reliability-score-value{display:flex;align-items:baseline;gap:2px}
+.reliability-score-value b{font-size:20px;letter-spacing:-.04em}
+.reliability-score-value>span{color:#999;font-size:8px}
+.reliability-score-value.excellent b,.reliability-score-grade.excellent{color:#16834e}
+.reliability-score-value.strong b,.reliability-score-grade.strong{color:#397b58}
+.reliability-score-value.watch b,.reliability-score-grade.watch{color:#a36b00}
+.reliability-score-value.poor b,.reliability-score-grade.poor{color:#c51f2b}
+.reliability-score-grade{font-size:9px;font-weight:800}
+.reliability-score-grade.building-baseline{color:#888}
+.reliability-score-baseline{grid-column:2/-1;color:#888;font-size:8px}
+@media(max-width:700px){
+  .reliability-score-header{display:none}
+  .reliability-score-row{grid-template-columns:minmax(0,1fr) 54px auto;gap:5px 8px;padding:10px 4px}
+  .reliability-score-row>strong{grid-column:1/2}
+  .reliability-score-value{grid-column:2/3;grid-row:1}
+  .reliability-score-grade{grid-column:3/4;grid-row:1}
+  .reliability-score-row>span:nth-of-type(2),.reliability-score-row>span:nth-of-type(3),.reliability-score-row>span:nth-of-type(4){grid-column:auto}
+  .reliability-score-row>span small{font-size:7px}
+  .reliability-score-baseline{grid-column:1/-1}
+}
