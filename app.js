@@ -400,10 +400,11 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHist
 
 function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory = [], alertHistory = []) {
   const target = $("#source-availability-report");
-  const history = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check => {
+  const allHistory = (Array.isArray(sourceHistory) ? sourceHistory : []).filter(check => {
     const checked = Date.parse(check.checked_at || "");
-    return Number.isFinite(checked) && checked <= Date.now() && checked >= cutoff;
+    return Number.isFinite(checked) && checked <= Date.now() && checked >= Date.now() - 90 * 24 * 60 * 60 * 1000;
   });
+  const history = allHistory.filter(check => Date.parse(check.checked_at || "") >= cutoff);
   const minimumChecks = 14;
   const totalFailures = history.filter(check => check.fetch_ok !== true).length;
   const totalSuccesses = history.length - totalFailures;
@@ -558,6 +559,38 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     '<p class="availability-note">An incident begins when CRITICAL or DEGRADED criteria are met. CRITICAL is marked recovered after three consecutive successful checks following failures. Other incidents are marked cleared when their alert condition no longer applies. Durations are observed between polling timestamps, not exact outage times.</p>' +
     '</div>';
 
+  const reliabilityScoreRows = sources.map(source => {
+    const sourceChecks = allHistory.filter(check => check.source_id === source.source_id);
+    const sourceIncidents = validAlertIncidents.filter(item => item.source_id === source.source_id);
+    const result = globalThis.SourceReliability.calculate(sourceChecks, sourceIncidents, latestCheckTime || Date.now());
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    const scoreLabel = result.score === null ? "—" : String(result.score);
+    const gradeLabels = {
+      excellent: "Excellent", strong: "Strong", watch: "Watch", poor: "Poor",
+      "building-baseline": "Building baseline"
+    };
+    const gradeLabel = gradeLabels[result.grade] || "Building baseline";
+    const scoreClass = result.grade;
+    const rateLabel = value => value === null ? "—" : Math.round(value) + "%";
+    const historyLabel = result.status === "rated" ? "30d + 90d baseline"
+      : "Provisional · 30-day baseline only";
+    return '<div class="reliability-score-row">' +
+      '<strong>' + escapeHtml(name) + '</strong>' +
+      '<div class="reliability-score-value ' + scoreClass + '"><b>' + scoreLabel + '</b><span>/100</span></div>' +
+      '<span class="reliability-score-grade ' + scoreClass + '">' + gradeLabel + '</span>' +
+      '<span>' + rateLabel(result.rate30) + ' <small>30d · ' + result.checks30 + ' checks</small></span>' +
+      '<span>' + rateLabel(result.rate90) + ' <small>90d · ' + result.checks90 + ' checks</small></span>' +
+      '<span>' + result.incidents30 + ' / ' + result.incidents90 + ' <small>incidents 30d / 90d</small></span>' +
+      '<small class="reliability-score-baseline">' + historyLabel +
+      (result.penalty ? ' · −' + result.penalty + ' incident points' : '') + '</small></div>';
+  }).join("");
+  const reliabilityScoreMarkup = '<div class="reliability-score-panel">' +
+    '<div class="availability-history-heading"><strong>Source Reliability Score</strong><span>Technical feed reliability · 0–100</span></div>' +
+    '<div class="reliability-score-header"><span>Source</span><span>Score</span><span>Rating</span><span>30-day success</span><span>90-day success</span><span>Incidents 30d / 90d</span></div>' +
+    (reliabilityScoreRows || '<p class="availability-no-checks">No sources available.</p>') +
+    '<p class="availability-note">Score = 30-day response rate, weighted with the 90-day rate when at least 30 checks span 21 days are available; otherwise the 30-day rate is provisional (minimum 14 checks across 7 days). Incident penalties: −8 per critical, −4 per degraded and −2 extra per active incident, capped at −24. This measures feed availability only — not editorial quality, accuracy or trustworthiness.</p>' +
+    '</div>';
+
   const comparisonRows = sources.map(source => {
     const sourceChecks = history.filter(check => check.source_id === source.source_id);
     const weekChecks = sourceChecks.filter(check => {
@@ -709,6 +742,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     incidentsMarkup +
     reliabilityAlertsMarkup +
     alertHistoryMarkup +
+    reliabilityScoreMarkup +
     periodComparisonMarkup +
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
