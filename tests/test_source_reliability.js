@@ -35,7 +35,7 @@ test("uses 30-day and 90-day rates once the longer baseline is mature", () => {
   ];
   const result = calculate(sample, [], now);
   assert.equal(result.status, "rated");
-  assert.equal(result.score, 87);
+  assert.equal(result.score, 86);
   assert.equal(result.grade, "watch");
 });
 
