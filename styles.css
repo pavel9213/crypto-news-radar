@@ -369,3 +369,17 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
   .reliability-score-row>span small{font-size:7px}
   .reliability-score-baseline{grid-column:1/-1}
 }
+
+
+/* Source reliability leaderboard weekly movement */
+.reliability-score-header,.reliability-score-row{grid-template-columns:minmax(125px,1.3fr) 58px 92px minmax(88px,.9fr) minmax(88px,.9fr) minmax(105px,1fr) minmax(100px,.9fr)}
+.reliability-score-movement{font-size:10px;font-weight:800;white-space:nowrap}
+.reliability-score-movement small{white-space:normal}
+.reliability-score-movement.up{color:#16834e}
+.reliability-score-movement.down{color:#c51f2b}
+.reliability-score-movement.flat{color:#777}
+.reliability-score-movement.pending{color:#999}
+@media(max-width:700px){
+  .reliability-score-row{grid-template-columns:minmax(0,1fr) 54px auto}
+  .reliability-score-movement{grid-column:1/-1}
+}
