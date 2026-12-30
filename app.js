@@ -565,19 +565,25 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     const sourceChecks = allHistory.filter(check => check.source_id === source.source_id);
     const sourceIncidents = validAlertIncidents.filter(item => item.source_id === source.source_id);
     const current = globalThis.SourceReliability.calculate(sourceChecks, sourceIncidents, scoreNow);
-    const historicalIncidents = sourceIncidents.map(item => {
+    const incidentsAsOf = timestamp => sourceIncidents.map(item => {
       const started = Date.parse(item.started_at || "");
       const resolved = Date.parse(item.resolved_at || "");
-      const activeAtWeekAgo = Number.isFinite(started) && started <= scoreWeekAgo
-        && (!Number.isFinite(resolved) || resolved > scoreWeekAgo);
-      return { ...item, status: activeAtWeekAgo ? "active" : "resolved" };
+      const activeAtTime = Number.isFinite(started) && started <= timestamp
+        && (!Number.isFinite(resolved) || resolved > timestamp);
+      return { ...item, status: activeAtTime ? "active" : "resolved" };
     });
-    const previous = globalThis.SourceReliability.calculate(sourceChecks, historicalIncidents, scoreWeekAgo);
+    const previous = globalThis.SourceReliability.calculate(sourceChecks, incidentsAsOf(scoreWeekAgo), scoreWeekAgo);
+    const trend = Array.from({ length: 30 }, (_, index) => {
+      const timestamp = scoreNow - (29 - index) * dayMs;
+      const result = globalThis.SourceReliability.calculate(sourceChecks, incidentsAsOf(timestamp), timestamp);
+      return { timestamp, score: result.score };
+    });
     return {
       source_id: source.source_id,
       name: SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " "),
       current,
-      previous
+      previous,
+      trend
     };
   });
   const rankedNow = scoreEntries.filter(item => item.current.score !== null)
@@ -623,7 +629,18 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
       '<span class="reliability-score-movement ' + movementClass + '">' + escapeHtml(movement) +
       ' <small>' + escapeHtml(scoreDeltaLabel) + '</small></span>' +
       '<small class="reliability-score-baseline">' + historyLabel +
-      (result.penalty ? ' · −' + result.penalty + ' incident points' : '') + '</small></div>';
+      (result.penalty ? ' · −' + result.penalty + ' incident points' : '') + '</small>' +
+      '<div class="reliability-score-trend" role="img" aria-label="Daily reliability score over the last 30 days">' +
+      item.trend.map(point => {
+        const dateLabel = new Date(point.timestamp).toISOString().slice(0, 10);
+        const value = point.score === null ? 0 : point.score;
+        const pointClass = point.score === null ? "no-data" : point.score >= 95 ? "excellent"
+          : point.score >= 90 ? "strong" : point.score >= 80 ? "watch" : "poor";
+        return '<span class="reliability-score-trend-point ' + pointClass + '" style="height:' +
+          (point.score === null ? 2 : Math.max(3, value * 0.28)) + 'px" title="' +
+          escapeHtml(dateLabel + " · " + (point.score === null ? "Baseline pending" : value + "/100")) + '"></span>';
+      }).join("") +
+      '</div><div class="reliability-score-trend-label"><span>30 days ago</span><span>Today</span></div></div>';
   }).join("");
   const reliabilityScoreMarkup = '<div class="reliability-score-panel">' +
     '<div class="availability-history-heading"><strong>Source Reliability Leaderboard</strong><span>Ranked by technical feed reliability · 0–100</span></div>' +
