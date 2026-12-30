@@ -383,3 +383,13 @@ footer{border-top:1px solid var(--ink);background:#fafafa}.footer-inner{display:
   .reliability-score-row{grid-template-columns:minmax(0,1fr) 54px auto}
   .reliability-score-movement{grid-column:1/-1}
 }
+
+
+/* 30-day source reliability score trend */
+.reliability-score-trend{grid-column:1/-1;display:flex;align-items:end;gap:3px;height:34px;padding:5px 2px 0;border-top:1px solid #f0f0f0}
+.reliability-score-trend-point{display:block;flex:1;min-width:2px;max-width:12px;border-radius:2px 2px 0 0;background:#16834e;opacity:.78}
+.reliability-score-trend-point.strong{background:#397b58}
+.reliability-score-trend-point.watch{background:#b7791f}
+.reliability-score-trend-point.poor{background:#c51f2b}
+.reliability-score-trend-point.no-data{height:2px!important;background:#ddd;opacity:1}
+.reliability-score-trend-label{grid-column:1/-1;display:flex;justify-content:space-between;color:#aaa;font-size:7px;padding:0 2px 3px}
