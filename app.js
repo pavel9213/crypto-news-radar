@@ -549,6 +549,41 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
       '<div><strong>' + escapeHtml(name) + '</strong><p>' + detail + '</p></div>' +
       '<b>' + stateLabel + '</b></div>';
   }).join("");
+  const sourceIncidentDetails = sources.map(source => {
+    const sourceIncidents = validAlertIncidents
+      .filter(item => item.source_id === source.source_id)
+      .sort((left, right) => Date.parse(left.started_at) - Date.parse(right.started_at));
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    const incidentMarkup = sourceIncidents.length ? sourceIncidents.map(item => {
+      const started = Date.parse(item.started_at || "");
+      const resolved = Date.parse(item.resolved_at || "");
+      const end = Number.isFinite(resolved) ? resolved : Date.now();
+      const checks = allHistory.filter(check => {
+        if (check.source_id !== source.source_id) return false;
+        const timestamp = Date.parse(check.checked_at || "");
+        return Number.isFinite(timestamp) && timestamp >= started && timestamp <= end;
+      }).sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+      const checkMarkup = checks.length ? checks.slice(-30).map(check => {
+        const ok = check.fetch_ok === true;
+        return '<div class="source-incident-check ' + (ok ? 'success' : 'failure') + '">' +
+          '<span>' + (ok ? '✓' : '✕') + ' ' + (ok ? 'Response OK' : 'Fetch / parse failed') + '</span>' +
+          '<time>' + escapeHtml(safeDate(check.checked_at)) + '</time>' +
+          '<small>' + Math.max(0, Number(check.items) || 0) + ' items</small></div>';
+      }).join("") : '<p class="source-incident-empty">No matching check records remain in the 30-day check archive.</p>';
+      const active = item.status === "active";
+      const resolution = active ? "Active" : item.resolution === "recovered" ? "Recovered" : "Cleared";
+      return '<section class="source-incident-record ' + (active ? 'active' : 'resolved') + '">' +
+        '<div class="source-incident-record-head"><strong>' + escapeHtml(item.type.toUpperCase()) + '</strong>' +
+        '<span>' + resolution + '</span></div>' +
+        '<p>Started: ' + escapeHtml(safeDate(item.started_at)) +
+        (item.resolved_at ? ' · Ended: ' + escapeHtml(safeDate(item.resolved_at)) : ' · Not resolved yet') +
+        ' · ' + escapeHtml(formatIncidentDuration(item.started_at, item.resolved_at || item.last_seen_at || item.started_at)) + '</p>' +
+        '<div class="source-incident-checks">' + checkMarkup + '</div></section>';
+    }).join("") : '<p class="source-incident-empty">No recorded reliability incidents for this source.</p>';
+    return '<details class="source-incident-details"><summary><strong>' + escapeHtml(name) + '</strong>' +
+      '<span>' + sourceIncidents.length + ' incidents · last 90 days</span></summary>' +
+      '<div class="source-incident-details-body">' + incidentMarkup + '</div></details>';
+  }).join("");
   const alertHistoryMarkup = '<div class="alert-history-panel">' +
     '<div class="availability-history-heading"><strong>Alert history</strong><span>Incident log · rolling 90 days</span></div>' +
     '<div class="alert-history-table"><div class="alert-history-summary-head"><span>Source</span><span>Active</span><span>30 days</span><span>90 days</span><span>Latest incident</span></div>' +
@@ -556,6 +591,8 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     '<div class="availability-history-heading alert-history-recent-heading"><strong>Recent incidents</strong><span>Latest 12 · ' + validAlertIncidents.length + ' retained</span></div>' +
     (recentAlertIncidents ? '<div class="alert-history-list">' + recentAlertIncidents + '</div>' :
       '<p class="availability-no-checks">No reliability incidents recorded yet.</p>') +
+    '<div class="source-incident-details-heading"><strong>Per-source incident details</strong><span>Expand a source to inspect recorded checks during each incident.</span></div>' +
+    '<div class="source-incident-details-list">' + sourceIncidentDetails + '</div>' +
     '<p class="availability-note">An incident begins when CRITICAL or DEGRADED criteria are met. CRITICAL is marked recovered after three consecutive successful checks following failures. Other incidents are marked cleared when their alert condition no longer applies. Durations are observed between polling timestamps, not exact outage times.</p>' +
     '</div>';
 
