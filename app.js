@@ -384,9 +384,9 @@ function renderSourceHealth(sources, generatedAt, sourceHistory = [], ratingHist
       const status = !dayChecks.length ? "no-data" : failed === 0 ? "success" : ok === 0 ? "failure" : "mixed";
       const label = !dayChecks.length ? `${key}: no check recorded`
         : `${key}: ${ok} successful, ${failed} failed feed checks`;
-      return `<span class="source-history-day ${status}" title="${label}" aria-label="${label}"></span>`;
+      return `<span class="source-history-day ${status}" title="${label}" aria-label="${label}"><b>${date.getUTCDate()}</b></span>`;
     }).join("");
-    const timeline = `<div class="source-history"><div class="source-history-label"><span>30-DAY CHECK TIMELINE</span><span>${checks.length} checks</span></div><div class="source-history-days" role="img" aria-label="Daily feed check history for ${escapeHtml(name)} over the last 30 days">${timelineDays}</div></div>`;
+    const timeline = `<div class="source-history"><div class="source-history-label"><span>30-DAY ACTIVITY CALENDAR</span><span>${checks.length} checks</span></div><div class="source-history-days" role="img" aria-label="Daily feed check calendar for ${escapeHtml(name)} over the last 30 days">${timelineDays}</div><div class="source-history-legend"><span><i class="success"></i>All checks passed</span><span><i class="mixed"></i>Mixed</span><span><i class="failure"></i>All failed</span><span><i class="no-data"></i>No checks</span></div></div>`;
     const profile = `<div class="source-profile"><span>${recent.length} reports · last 30 days*</span><span>${summaryRate === null ? "Summary data n/a" : `${summaryRate}% with summaries`}</span><span>${sourceType}</span><span>${feedReliability}</span>${timeline}</div>`;
     return `<article class="source-health-card">
       <div class="source-health-card-top"><strong>${escapeHtml(name)}</strong><span class="health-dot ${statusClass}" aria-label="${status}"></span></div>
