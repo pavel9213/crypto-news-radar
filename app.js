@@ -831,6 +831,59 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     };
   }).sort((a, b) => b.rate - a.rate || a.failures - b.failures || a.name.localeCompare(b.name))
     .map(row => row.markup).join("");
+  const resilienceRows = sources.map(source => {
+    const checks = history.filter(check => check.source_id === source.source_id)
+      .sort((left, right) => Date.parse(left.checked_at) - Date.parse(right.checked_at));
+    let currentSuccess = 0, longestSuccess = 0, longestFailure = 0, successRun = 0, failureRun = 0;
+    for (const check of checks) {
+      if (check.fetch_ok === true) {
+        successRun += 1;
+        failureRun = 0;
+        longestSuccess = Math.max(longestSuccess, successRun);
+      } else {
+        failureRun += 1;
+        successRun = 0;
+        longestFailure = Math.max(longestFailure, failureRun);
+      }
+    }
+    for (let index = checks.length - 1; index >= 0 && checks[index].fetch_ok === true; index -= 1) currentSuccess += 1;
+    const failures = checks.filter(check => check.fetch_ok !== true).length;
+    const rate = checks.length ? Math.round((checks.length - failures) / checks.length * 100) : null;
+    const incidents = validAlertIncidents.filter(item => item.source_id === source.source_id && item.resolved_at);
+    const durations = incidents.map(item => {
+      const start = Date.parse(item.started_at || "");
+      const end = Date.parse(item.resolved_at || "");
+      return Number.isFinite(start) && Number.isFinite(end) && end >= start ? (end - start) / 3600000 : null;
+    }).filter(value => value !== null);
+    const averageRecovery = durations.length
+      ? (durations.reduce((sum, value) => sum + value, 0) / durations.length)
+      : null;
+    const name = SOURCE_NAMES[source.source_id] || source.source_id.replaceAll("-", " ");
+    const recoveryLabel = averageRecovery === null ? "—"
+      : averageRecovery < 1 ? Math.round(averageRecovery * 60) + "m"
+      : averageRecovery < 48 ? averageRecovery.toFixed(1) + "h"
+      : (averageRecovery / 24).toFixed(1) + "d";
+    return {
+      failures,
+      rate: rate === null ? -1 : rate,
+      markup: '<div class="resilience-comparison-row">' +
+        '<strong>' + escapeHtml(name) + '</strong>' +
+        '<span>' + (rate === null ? "—" : rate + "%") + '</span>' +
+        '<span class="resilience-failure-count">' + failures + '</span>' +
+        '<span>' + currentSuccess + '</span>' +
+        '<span>' + longestSuccess + '</span>' +
+        '<span>' + longestFailure + '</span>' +
+        '<span>' + recoveryLabel + (durations.length ? ' <small>· ' + durations.length + ' incidents</small>' : '') + '</span>' +
+        '</div>'
+    };
+  }).sort((a, b) => a.failures - b.failures || b.rate - a.rate);
+  const resilienceComparisonMarkup = '<div class="resilience-comparison-panel">' +
+    '<div class="availability-history-heading"><strong>Source resilience comparison</strong><span>Rolling 30-day checks · recovery from recorded incidents</span></div>' +
+    '<div class="resilience-comparison-header"><span>Source</span><span>Success rate</span><span>Failed checks</span><span>Current success streak</span><span>Longest success streak</span><span>Longest failure streak</span><span>Avg. incident duration</span></div>' +
+    (resilienceRows.length ? resilienceRows.map(row => row.markup).join("") : '<p class="availability-no-checks">No source checks available.</p>') +
+    '<p class="availability-note">Streaks use the recorded checks in the rolling 30-day window. Average incident duration includes only resolved CRITICAL/DEGRADED incidents retained in the 90-day alert history; it is an observed polling interval, not exact downtime or guaranteed repair time. All metrics measure feed fetch/parse availability, not editorial quality or accuracy.</p>' +
+    '</div>';
+
   target.innerHTML = summary +
     '<div class="availability-history-heading"><strong>Daily response trend</strong><span>All sources · UTC</span></div>' +
     dailyMarkup +
@@ -838,6 +891,7 @@ function renderAvailabilityReport(sources, sourceHistory, cutoff, ratingHistory 
     reliabilityAlertsMarkup +
     alertHistoryMarkup +
     reliabilityScoreMarkup +
+    resilienceComparisonMarkup +
     periodComparisonMarkup +
     ratingHistoryMarkup +
     '<div class="availability-sort-note">Stability rating · sorted by 30-day feed response rate · recent checks shown oldest to newest</div>' +
